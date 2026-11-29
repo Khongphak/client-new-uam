@@ -1,0 +1,722 @@
+[
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-002",
+  "step": "home: 40102",
+  "expected": "heading \"Your session has expired\", single button \"Log in again\", dialogs=1, Esc keeps open, click -> /login, no auth/logout, session cleared ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 212ms: \"Your session has expired Log in again to continue. Changes you haven’t saved are lost. Log in again\" buttons=[Log in again] console-bad=0 | dialogs=1 buttons=[Log in again] Esc-keeps-open=true after-click url=/login logout-calls=0 sessionStorage.uam.session=null non-auth-requests-failed=2",
+  "pass": true,
+  "shot": "err-home-40102.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-003",
+  "step": "home: network",
+  "expected": "dialog \"Can’t reach the server\", \"Check your connection, then try again.\", detail label \"Error\" + value \"Network error\" (as artboard DlgNetwork: <span>Error</span><b>Network error</b>), buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 220ms: \"Can’t reach the server Check your connection, then try again. Error Network error Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=true",
+  "pass": true,
+  "shot": "err-home-network.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-004",
+  "step": "home: 50000",
+  "expected": "dialog \"Something went wrong\" with detail \"50000 · QA mock error 50000\", buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 204ms: \"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 50000 · QA mock error 50000 Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=true",
+  "pass": true,
+  "shot": "err-home-50000.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-004",
+  "step": "home: 50001",
+  "expected": "dialog \"Something went wrong\" with detail \"50001 · QA mock error 50001\", buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 217ms: \"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 50001 · QA mock error 50001 Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=true",
+  "pass": true,
+  "shot": "err-home-50001.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-004",
+  "step": "home: 50002",
+  "expected": "dialog \"Something went wrong\" with detail \"50002 · QA mock error 50002\", buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 209ms: \"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 50002 · QA mock error 50002 Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=true",
+  "pass": true,
+  "shot": "err-home-50002.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-002",
+  "step": "report: 40102",
+  "expected": "heading \"Your session has expired\", single button \"Log in again\", dialogs=1, Esc keeps open, click -> /login, no auth/logout, session cleared ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 220ms: \"Your session has expired Log in again to continue. Changes you haven’t saved are lost. Log in again\" buttons=[Log in again] console-bad=0 | dialogs=1 buttons=[Log in again] Esc-keeps-open=true after-click url=/login logout-calls=0 sessionStorage.uam.session=null non-auth-requests-failed=2",
+  "pass": true,
+  "shot": "err-report-40102.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-003",
+  "step": "report: network",
+  "expected": "dialog \"Can’t reach the server\", \"Check your connection, then try again.\", detail label \"Error\" + value \"Network error\" (as artboard DlgNetwork: <span>Error</span><b>Network error</b>), buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 208ms: \"Can’t reach the server Check your connection, then try again. Error Network error Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=true",
+  "pass": true,
+  "shot": "err-report-network.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-004",
+  "step": "report: 50000",
+  "expected": "dialog \"Something went wrong\" with detail \"50000 · QA mock error 50000\", buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 217ms: \"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 50000 · QA mock error 50000 Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=true",
+  "pass": true,
+  "shot": "err-report-50000.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-004",
+  "step": "report: 50001",
+  "expected": "dialog \"Something went wrong\" with detail \"50001 · QA mock error 50001\", buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 205ms: \"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 50001 · QA mock error 50001 Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=true",
+  "pass": true,
+  "shot": "err-report-50001.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-004",
+  "step": "report: 50002",
+  "expected": "dialog \"Something went wrong\" with detail \"50002 · QA mock error 50002\", buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 232ms: \"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 50002 · QA mock error 50002 Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=true",
+  "pass": true,
+  "shot": "err-report-50002.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-002",
+  "step": "login: 40102",
+  "expected": "heading \"Your session has expired\", single button \"Log in again\", dialogs=1, Esc keeps open, click -> /login, no auth/logout, session cleared ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 144ms: \"Your session has expired Log in again to continue. Changes you haven’t saved are lost. Log in again\" buttons=[Log in again] console-bad=0 | dialogs=1 buttons=[Log in again] Esc-keeps-open=true after-click url=/login logout-calls=0 sessionStorage.uam.session=null non-auth-requests-failed=0",
+  "pass": true,
+  "shot": "err-login-40102.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-003",
+  "step": "login: network",
+  "expected": "dialog \"Can’t reach the server\", \"Check your connection, then try again.\", detail label \"Error\" + value \"Network error\" (as artboard DlgNetwork: <span>Error</span><b>Network error</b>), buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 156ms: \"Can’t reach the server Check your connection, then try again. Error Network error Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=false",
+  "pass": true,
+  "shot": "err-login-network.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-004",
+  "step": "login: 50000",
+  "expected": "dialog \"Something went wrong\" with detail \"50000 · QA mock error 50000\", buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 143ms: \"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 50000 · QA mock error 50000 Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=false",
+  "pass": true,
+  "shot": "err-login-50000.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-004",
+  "step": "login: 50001",
+  "expected": "dialog \"Something went wrong\" with detail \"50001 · QA mock error 50001\", buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 145ms: \"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 50001 · QA mock error 50001 Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=false",
+  "pass": true,
+  "shot": "err-login-50001.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-004",
+  "step": "login: 50002",
+  "expected": "dialog \"Something went wrong\" with detail \"50002 · QA mock error 50002\", buttons Close + Try again ; shown without any user interaction (<=3s); no console \"API error … computation\"",
+  "actual": "dialog after 141ms: \"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 50002 · QA mock error 50002 Close Try again\" buttons=[Close,Try again] console-bad=0 | Try again re-requested=false",
+  "pass": true,
+  "shot": "err-login-50002.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-002",
+  "step": "3 several requests fail at once (System Setting page loads 3 lists in parallel)",
+  "expected": "exactly 1 dialog",
+  "actual": "failed requests=3 [Systems/get-all-systems, Menus/get-all-menuScreens, SystemToSystem/get-all-system-to-system] dialogs=1",
+  "pass": true,
+  "shot": "err-multi-40102.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /home",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fhome",
+  "pass": true,
+  "shot": "prod-desktop1440-aut007-login.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /setting/system-setting",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fsetting%2Fsystem-setting",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /report",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Freport",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /pdpaconsent",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fpdpaconsent",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "2 signed-out open /login (public)",
+  "expected": "/login",
+  "actual": "/login",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "2 signed-out open /notfound (public)",
+  "expected": "/notfound",
+  "actual": "/notfound",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-008",
+  "step": "1 reload at /home while signed in",
+  "expected": "still on /home with shell (not blank)",
+  "actual": "/home shell=1",
+  "pass": true,
+  "shot": "prod-desktop1440-aut008-reload.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-008",
+  "step": "2 open /home in new tab without session",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fhome",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "1 click Logout in shell",
+  "expected": "-> /login; sessionStorage has no uam.session; localStorage only uam.rememberedUsername (if any)",
+  "actual": "from /home -> /login sessionStorage.uam.session=null localStorage keys=[\"uam.rememberedUsername\"]",
+  "pass": true,
+  "shot": "prod-desktop1440-aut010-after-logout.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "2 network on Logout (production+mock)",
+  "expected": "exactly 1 POST v1/auth/logout, body keys {Username, ClientId}",
+  "actual": "count=1 POST /v1/auth/logout body keys=[Username,ClientId] Username=\"admin.user\" ClientId=\"\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "4 after logout open /home, /setting/system-setting, /setting/users-setting, /report",
+  "expected": "each -> /login?returnUrl=…; no data endpoint requests",
+  "actual": "/home -> /login?returnUrl=%2Fhome ; /setting/system-setting -> /login?returnUrl=%2Fsetting%2Fsystem-setting ; /setting/users-setting -> /login?returnUrl=%2Fsetting%2Fusers-setting ; /report -> /login?returnUrl=%2Freport ; data-requests=0",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "5 Back then reload after logout",
+  "expected": "stays at login, app not entered",
+  "actual": "after Back=/login?returnUrl=%2Fsetting%2Fusers-setting ; after reload=/login?returnUrl=%2Fsetting%2Fusers-setting shell=0",
+  "pass": true,
+  "shot": "prod-desktop1440-aut010-back-reload.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "6 login again",
+  "expected": "-> /home",
+  "actual": "/home",
+  "pass": true,
+  "shot": "prod-desktop1440-aut010-relogin.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "3 Logout while the logout request is aborted (network)",
+  "expected": "session still cleared; -> /login (error dialog may or may not show)",
+  "actual": "from /home -> /login sessionStorage.uam.session=null dialogs-visible=1",
+  "pass": true,
+  "shot": "prod-desktop1440-aut010-logout-fail-abort.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "3 Logout while the logout request is RESULT_CODE 50001",
+  "expected": "session still cleared; -> /login (error dialog may or may not show)",
+  "actual": "from /home -> /login sessionStorage.uam.session=null dialogs-visible=1",
+  "pass": true,
+  "shot": "prod-desktop1440-aut010-logout-fail-50001.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /home",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fhome",
+  "pass": true,
+  "shot": "prod-phone390-aut007-login.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /setting/system-setting",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fsetting%2Fsystem-setting",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /report",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Freport",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /pdpaconsent",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fpdpaconsent",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "2 signed-out open /login (public)",
+  "expected": "/login",
+  "actual": "/login",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "2 signed-out open /notfound (public)",
+  "expected": "/notfound",
+  "actual": "/notfound",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-008",
+  "step": "1 reload at /home while signed in",
+  "expected": "still on /home with shell (not blank)",
+  "actual": "/home shell=1",
+  "pass": true,
+  "shot": "prod-phone390-aut008-reload.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-008",
+  "step": "2 open /home in new tab without session",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fhome",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "1 click Logout in shell",
+  "expected": "-> /login; sessionStorage has no uam.session; localStorage only uam.rememberedUsername (if any)",
+  "actual": "from /home -> /login sessionStorage.uam.session=null localStorage keys=[\"uam.rememberedUsername\"]",
+  "pass": true,
+  "shot": "prod-phone390-aut010-after-logout.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "2 network on Logout (production+mock)",
+  "expected": "exactly 1 POST v1/auth/logout, body keys {Username, ClientId}",
+  "actual": "count=1 POST /v1/auth/logout body keys=[Username,ClientId] Username=\"admin.user\" ClientId=\"\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "4 after logout open /home, /setting/system-setting, /setting/users-setting, /report",
+  "expected": "each -> /login?returnUrl=…; no data endpoint requests",
+  "actual": "/home -> /login?returnUrl=%2Fhome ; /setting/system-setting -> /login?returnUrl=%2Fsetting%2Fsystem-setting ; /setting/users-setting -> /login?returnUrl=%2Fsetting%2Fusers-setting ; /report -> /login?returnUrl=%2Freport ; data-requests=0",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "5 Back then reload after logout",
+  "expected": "stays at login, app not entered",
+  "actual": "after Back=/login?returnUrl=%2Fsetting%2Fusers-setting ; after reload=/login?returnUrl=%2Fsetting%2Fusers-setting shell=0",
+  "pass": true,
+  "shot": "prod-phone390-aut010-back-reload.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "6 login again",
+  "expected": "-> /home",
+  "actual": "/home",
+  "pass": true,
+  "shot": "prod-phone390-aut010-relogin.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "3 Logout while the logout request is aborted (network)",
+  "expected": "session still cleared; -> /login (error dialog may or may not show)",
+  "actual": "from /home -> /login sessionStorage.uam.session=null dialogs-visible=1",
+  "pass": true,
+  "shot": "prod-phone390-aut010-logout-fail-abort.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "3 Logout while the logout request is RESULT_CODE 50001",
+  "expected": "session still cleared; -> /login (error dialog may or may not show)",
+  "actual": "from /home -> /login sessionStorage.uam.session=null dialogs-visible=1",
+  "pass": true,
+  "shot": "prod-phone390-aut010-logout-fail-50001.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /home",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fhome",
+  "pass": true,
+  "shot": "demo-desktop1440-aut007-login.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /setting/system-setting",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fsetting%2Fsystem-setting",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /report",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Freport",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /pdpaconsent",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fpdpaconsent",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "2 signed-out open /login (public)",
+  "expected": "/login",
+  "actual": "/login",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-007",
+  "step": "2 signed-out open /notfound (public)",
+  "expected": "/notfound",
+  "actual": "/notfound",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-008",
+  "step": "1 reload at /home while signed in",
+  "expected": "still on /home with shell (not blank)",
+  "actual": "/home shell=1",
+  "pass": true,
+  "shot": "demo-desktop1440-aut008-reload.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-008",
+  "step": "2 open /home in new tab without session",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fhome",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "1 click Logout in shell",
+  "expected": "-> /login; sessionStorage has no uam.session; localStorage only uam.rememberedUsername (if any)",
+  "actual": "from /home -> /login sessionStorage.uam.session=null localStorage keys=[\"uam.rememberedUsername\"]",
+  "pass": true,
+  "shot": "demo-desktop1440-aut010-after-logout.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "2 network on Logout",
+  "expected": "(demo build: interceptor answers in-process, not observable) verified on production+mock",
+  "actual": "n/a",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "4 after logout open /home, /setting/system-setting, /setting/users-setting, /report",
+  "expected": "each -> /login?returnUrl=…; no data endpoint requests",
+  "actual": "/home -> /login?returnUrl=%2Fhome ; /setting/system-setting -> /login?returnUrl=%2Fsetting%2Fsystem-setting ; /setting/users-setting -> /login?returnUrl=%2Fsetting%2Fusers-setting ; /report -> /login?returnUrl=%2Freport ; data-requests=0",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "5 Back then reload after logout",
+  "expected": "stays at login, app not entered",
+  "actual": "after Back=/login?returnUrl=%2Fsetting%2Fusers-setting ; after reload=/login?returnUrl=%2Fsetting%2Fusers-setting shell=0",
+  "pass": true,
+  "shot": "demo-desktop1440-aut010-back-reload.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-AUT-010",
+  "step": "6 login again",
+  "expected": "-> /home",
+  "actual": "/home",
+  "pass": true,
+  "shot": "demo-desktop1440-aut010-relogin.png"
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /home",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fhome",
+  "pass": true,
+  "shot": "demo-phone390-aut007-login.png"
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /setting/system-setting",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fsetting%2Fsystem-setting",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /report",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Freport",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "1 signed-out open /pdpaconsent",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fpdpaconsent",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "2 signed-out open /login (public)",
+  "expected": "/login",
+  "actual": "/login",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-007",
+  "step": "2 signed-out open /notfound (public)",
+  "expected": "/notfound",
+  "actual": "/notfound",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-008",
+  "step": "1 reload at /home while signed in",
+  "expected": "still on /home with shell (not blank)",
+  "actual": "/home shell=1",
+  "pass": true,
+  "shot": "demo-phone390-aut008-reload.png"
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-008",
+  "step": "2 open /home in new tab without session",
+  "expected": "-> /login",
+  "actual": "/login?returnUrl=%2Fhome",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "1 click Logout in shell",
+  "expected": "-> /login; sessionStorage has no uam.session; localStorage only uam.rememberedUsername (if any)",
+  "actual": "from /home -> /login sessionStorage.uam.session=null localStorage keys=[\"uam.rememberedUsername\"]",
+  "pass": true,
+  "shot": "demo-phone390-aut010-after-logout.png"
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "2 network on Logout",
+  "expected": "(demo build: interceptor answers in-process, not observable) verified on production+mock",
+  "actual": "n/a",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "4 after logout open /home, /setting/system-setting, /setting/users-setting, /report",
+  "expected": "each -> /login?returnUrl=…; no data endpoint requests",
+  "actual": "/home -> /login?returnUrl=%2Fhome ; /setting/system-setting -> /login?returnUrl=%2Fsetting%2Fsystem-setting ; /setting/users-setting -> /login?returnUrl=%2Fsetting%2Fusers-setting ; /report -> /login?returnUrl=%2Freport ; data-requests=0",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "5 Back then reload after logout",
+  "expected": "stays at login, app not entered",
+  "actual": "after Back=/login?returnUrl=%2Fsetting%2Fusers-setting ; after reload=/login?returnUrl=%2Fsetting%2Fusers-setting shell=0",
+  "pass": true,
+  "shot": "demo-phone390-aut010-back-reload.png"
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-AUT-010",
+  "step": "6 login again",
+  "expected": "-> /home",
+  "actual": "/home",
+  "pass": true,
+  "shot": "demo-phone390-aut010-relogin.png"
+ }
+]
