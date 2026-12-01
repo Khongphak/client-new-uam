@@ -1,0 +1,28 @@
+{
+ "method": "PUT",
+ "path": "/v1/Users/update-user/2",
+ "body": {
+  "username": "Testuser",
+  "firstname": "Test",
+  "lastname": "User",
+  "fullName": "Test User",
+  "email": "test.user@example.test",
+  "department": "Example Dept",
+  "position": "Tester",
+  "phoneNo": "5743",
+  "uamRoleId": 2,
+  "isSuperAdmin": true,
+  "status": "Active",
+  "manager": "[Manager One,Manager Two]",
+  "systemRoles": [
+   {
+    "userSystemId": 13,
+    "systemId": "00000000-0000-4000-8000-000000000001",
+    "systemName": "Example System A",
+    "roleId": 108,
+    "roleName": "Example Role"
+   }
+  ]
+ },
+ "t": 1795935495318
+}

@@ -1,0 +1,362 @@
+[
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-001",
+  "step": "1 Add role -> p-steps 3 steps (desktop)",
+  "expected": "p-steps shows Role info / Menus & groups / Permissions",
+  "actual": "/setting/users-setting/roles/new steps=\"1 Role info 2 Menus & groups 3 Permissions\" progress-bar-visible=false",
+  "pass": true,
+  "shot": "prod-desktop1440-rol001-step1.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-001",
+  "step": "3 Next with required fields empty",
+  "expected": "stays on step 1, errors shown",
+  "actual": "step-info-visible=true err-system=\"Select a system.\" err-name=\"Enter a role name.\"",
+  "pass": true,
+  "shot": "prod-desktop1440-rol001-errors.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-001",
+  "step": "2 fill + Next -> step 2; Back keeps data",
+  "expected": "step 2 tree visible; after Back: Example System B / QA Role X / qa desc",
+  "actual": "step2=true ; after Back system=\"Example System B\" name=\"QA Role X\" desc=\"qa desc\"",
+  "pass": true,
+  "shot": "prod-desktop1440-rol001-back-kept.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-001",
+  "step": "(info) step 3 reachable (content is UAM-ROL-03 placeholder)",
+  "expected": "step 3 opens",
+  "actual": "permissions-placeholder-visible=true text=\"Permissions Permissions are set in a later backlog item (UAM-ROL-03).\"",
+  "pass": true,
+  "shot": "prod-desktop1440-rol001-step3.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-002",
+  "step": "1 add menu A (Example Screen) to structure",
+  "expected": "A in tree; A disabled/hidden in pool",
+  "actual": "pool before=[Example Screen,Report Screen] after=[Report Screen] tree= -Example Screen pool-text=\"1 of 2 not used yet\" (before \"2 of 2 not used yet\")",
+  "pass": true,
+  "shot": "prod-desktop1440-rol002-added.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-002",
+  "step": "2 remove A from role -> selectable again",
+  "expected": "A back in pool",
+  "actual": "tree=(empty) pool=[Example Screen,Report Screen]",
+  "pass": true,
+  "shot": "prod-desktop1440-rol002-removed.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-003",
+  "step": "1 create group then sub group (level 2)",
+  "expected": "G1 top, G2 nested one level",
+  "actual": "add-sub offered on level-1 group=true; tree= [G]G1 /    [G]G2",
+  "pass": true,
+  "shot": "prod-desktop1440-rol003-level2.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-003",
+  "step": "2 attempt level-3 group",
+  "expected": "\"Add sub group\" not offered on level-2 group (cannot create)",
+  "actual": "add-sub on level-2 group count=0; options=\"Rename | or | change | icon | Move | up | Move | down | Move | to | Top | level | Delete | group\"",
+  "pass": true,
+  "shot": "prod-desktop1440-rol003-no-level3.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-003",
+  "step": "2b Move-to destinations for a group never include a level-2 group",
+  "expected": "G3 can move into G1 at most (not G2, would be level 3)",
+  "actual": "G3 move-to destinations=[G1]",
+  "pass": true,
+  "shot": "prod-desktop1440-rol003-g3-dests.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-003",
+  "step": "3 set group icon from app icon picker",
+  "expected": "icon radio options shown; choosing one marks it selected",
+  "actual": "icon options=3 selected=\"menu-icon-5\"",
+  "pass": true,
+  "shot": "prod-desktop1440-rol003-icon.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-004",
+  "step": "1 drag menu into group",
+  "expected": "Example Screen is under G1 (indented deeper than G1)",
+  "actual": "tree= [G]G1 /    -Example Screen /  -Report Screen",
+  "pass": true,
+  "shot": "prod-desktop1440-rol004-drag-into-group.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-004",
+  "step": "2 Move up/down button changes order",
+  "expected": "order changes (up)",
+  "actual": "top-level order before=[G1,Report Screen] after=[Report Screen,G1]",
+  "pass": true,
+  "shot": "prod-desktop1440-rol004-move.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-004",
+  "step": "3 ⋯ -> Move to... group via keyboard (no drag)",
+  "expected": "Report Screen moves into G1",
+  "actual": "Example Screen move-to options=[Top level]; used keyboard Enter on ⋯ then on \"G1\"; tree= [G]G1 /    -Example Screen /    -Report Screen",
+  "pass": true,
+  "shot": "prod-desktop1440-rol004-moveto.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-004",
+  "step": "4 drop menu at top level (end zone)",
+  "expected": "Report Screen at top level (pad = min)",
+  "actual": "tree= [G]G1 /    -Example Screen /  -Report Screen",
+  "pass": true,
+  "shot": "prod-desktop1440-rol004-toplevel.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-001",
+  "step": "1 Add role -> progress bar on phone",
+  "expected": "progress bar (Step 1 of 3), p-steps hidden",
+  "actual": "steps-visible=false progress=\"Role info Step 1 of 3\" aria-valuenow=1",
+  "pass": true,
+  "shot": "prod-phone390-rol001-step1.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-001",
+  "step": "3 Next with required fields empty",
+  "expected": "stays on step 1, errors shown",
+  "actual": "step-info-visible=true err-system=\"Select a system.\" err-name=\"Enter a role name.\"",
+  "pass": true,
+  "shot": "prod-phone390-rol001-errors.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-001",
+  "step": "2 fill + Next -> step 2; Back keeps data",
+  "expected": "step 2 tree visible; after Back: Example System B / QA Role X / qa desc",
+  "actual": "step2=true ; after Back system=\"Example System B\" name=\"QA Role X\" desc=\"qa desc\"",
+  "pass": true,
+  "shot": "prod-phone390-rol001-back-kept.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-001",
+  "step": "(info) step 3 reachable (content is UAM-ROL-03 placeholder)",
+  "expected": "step 3 opens",
+  "actual": "permissions-placeholder-visible=true text=\"Permissions Permissions are set in a later backlog item (UAM-ROL-03).\"",
+  "pass": true,
+  "shot": "prod-phone390-rol001-step3.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-001",
+  "step": "1 Add role -> p-steps 3 steps (desktop)",
+  "expected": "p-steps shows Role info / Menus & groups / Permissions",
+  "actual": "/setting/users-setting/roles/new steps=\"1 Role info 2 Menus & groups 3 Permissions\" progress-bar-visible=false",
+  "pass": true,
+  "shot": "demo-desktop1440-rol001-step1.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-001",
+  "step": "3 Next with required fields empty",
+  "expected": "stays on step 1, errors shown",
+  "actual": "step-info-visible=true err-system=\"Select a system.\" err-name=\"Enter a role name.\"",
+  "pass": true,
+  "shot": "demo-desktop1440-rol001-errors.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-001",
+  "step": "2 fill + Next -> step 2; Back keeps data",
+  "expected": "step 2 tree visible; after Back: Example System B / QA Role X / qa desc",
+  "actual": "step2=true ; after Back system=\"Example System B\" name=\"QA Role X\" desc=\"qa desc\"",
+  "pass": true,
+  "shot": "demo-desktop1440-rol001-back-kept.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-001",
+  "step": "(info) step 3 reachable (content is UAM-ROL-03 placeholder)",
+  "expected": "step 3 opens",
+  "actual": "permissions-placeholder-visible=true text=\"Permissions Permissions are set in a later backlog item (UAM-ROL-03).\"",
+  "pass": true,
+  "shot": "demo-desktop1440-rol001-step3.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-002",
+  "step": "1 add menu A (Example Screen) to structure",
+  "expected": "A in tree; A disabled/hidden in pool",
+  "actual": "pool before=[Example Screen,Report Screen] after=[Report Screen] tree= -Example Screen pool-text=\"1 of 2 not used yet\" (before \"2 of 2 not used yet\")",
+  "pass": true,
+  "shot": "demo-desktop1440-rol002-added.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-002",
+  "step": "2 remove A from role -> selectable again",
+  "expected": "A back in pool",
+  "actual": "tree=(empty) pool=[Example Screen,Report Screen]",
+  "pass": true,
+  "shot": "demo-desktop1440-rol002-removed.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-003",
+  "step": "1 create group then sub group (level 2)",
+  "expected": "G1 top, G2 nested one level",
+  "actual": "add-sub offered on level-1 group=true; tree= [G]G1 /    [G]G2",
+  "pass": true,
+  "shot": "demo-desktop1440-rol003-level2.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-003",
+  "step": "2 attempt level-3 group",
+  "expected": "\"Add sub group\" not offered on level-2 group (cannot create)",
+  "actual": "add-sub on level-2 group count=0; options=\"Rename | or | change | icon | Move | up | Move | down | Move | to | Top | level | Delete | group\"",
+  "pass": true,
+  "shot": "demo-desktop1440-rol003-no-level3.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-003",
+  "step": "2b Move-to destinations for a group never include a level-2 group",
+  "expected": "G3 can move into G1 at most (not G2, would be level 3)",
+  "actual": "G3 move-to destinations=[G1]",
+  "pass": true,
+  "shot": "demo-desktop1440-rol003-g3-dests.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-003",
+  "step": "3 set group icon from app icon picker",
+  "expected": "icon radio options shown; choosing one marks it selected",
+  "actual": "icon options=0 selected=\"\"",
+  "pass": false,
+  "shot": "demo-desktop1440-rol003-icon.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-004",
+  "step": "1 drag menu into group",
+  "expected": "Example Screen is under G1 (indented deeper than G1)",
+  "actual": "tree= [G]G1 /    -Example Screen /  -Report Screen",
+  "pass": true,
+  "shot": "demo-desktop1440-rol004-drag-into-group.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-004",
+  "step": "2 Move up/down button changes order",
+  "expected": "order changes (up)",
+  "actual": "top-level order before=[G1,Report Screen] after=[Report Screen,G1]",
+  "pass": true,
+  "shot": "demo-desktop1440-rol004-move.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-004",
+  "step": "3 ⋯ -> Move to... group via keyboard (no drag)",
+  "expected": "Report Screen moves into G1",
+  "actual": "Example Screen move-to options=[Top level]; used keyboard Enter on ⋯ then on \"G1\"; tree= [G]G1 /    -Example Screen /    -Report Screen",
+  "pass": true,
+  "shot": "demo-desktop1440-rol004-moveto.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-004",
+  "step": "4 drop menu at top level (end zone)",
+  "expected": "Report Screen at top level (pad = min)",
+  "actual": "tree= [G]G1 /    -Example Screen /  -Report Screen",
+  "pass": true,
+  "shot": "demo-desktop1440-rol004-toplevel.png"
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-ROL-001",
+  "step": "1 Add role -> progress bar on phone",
+  "expected": "progress bar (Step 1 of 3), p-steps hidden",
+  "actual": "steps-visible=false progress=\"Role info Step 1 of 3\" aria-valuenow=1",
+  "pass": true,
+  "shot": "demo-phone390-rol001-step1.png"
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-ROL-001",
+  "step": "3 Next with required fields empty",
+  "expected": "stays on step 1, errors shown",
+  "actual": "step-info-visible=true err-system=\"Select a system.\" err-name=\"Enter a role name.\"",
+  "pass": true,
+  "shot": "demo-phone390-rol001-errors.png"
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-ROL-001",
+  "step": "2 fill + Next -> step 2; Back keeps data",
+  "expected": "step 2 tree visible; after Back: Example System B / QA Role X / qa desc",
+  "actual": "step2=true ; after Back system=\"Example System B\" name=\"QA Role X\" desc=\"qa desc\"",
+  "pass": true,
+  "shot": "demo-phone390-rol001-back-kept.png"
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-ROL-001",
+  "step": "(info) step 3 reachable (content is UAM-ROL-03 placeholder)",
+  "expected": "step 3 opens",
+  "actual": "permissions-placeholder-visible=true text=\"Permissions Permissions are set in a later backlog item (UAM-ROL-03).\"",
+  "pass": true,
+  "shot": "demo-phone390-rol001-step3.png"
+ }
+]

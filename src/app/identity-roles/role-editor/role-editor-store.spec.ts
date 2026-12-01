@@ -98,3 +98,15 @@ describe('RoleEditorStore menu structure (UAM-ROL-02)', () => {
     expect(s.structure().items[ROOT]).toEqual([]);
   });
 });
+
+describe('RoleEditorStore permissions (UAM-ROL-03)', () => {
+  it('keeps the grants while the system stays, drops them when it changes', () => {
+    const s = new RoleEditorStore();
+    s.patchInfo({ systemId: 's1' });
+    s.editPermissions(() => ({ 1: ['view'] }));
+    s.patchInfo({ roleName: 'A', systemId: 's1' });
+    expect(s.permissions()).toEqual({ 1: ['view'] });
+    s.patchInfo({ systemId: 's2' });
+    expect(s.permissions()).toEqual({});
+  });
+});

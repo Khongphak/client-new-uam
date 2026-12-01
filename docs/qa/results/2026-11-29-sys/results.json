@@ -1,0 +1,532 @@
+[
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "1 click View row 1 -> drawer opens, URL has drawer query",
+  "expected": "drawer visible + URL ?drawer=…",
+  "actual": "/setting/system-setting?drawer=system&mode=view&id=00000000-0000-4000-8000-000000000001 visible=true",
+  "pass": true,
+  "shot": "prod-sys003-drawer-view.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "1b drawer shows row 1 details",
+  "expected": "shows System ID/Owner etc.",
+  "actual": "Active | System ID | 00000000-0000-4000-8000-000000000001 | System type | Web Application | Owner | Test Owner | Description | Example | Sys",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "2 reload keeps drawer open",
+  "expected": "same URL + drawer visible",
+  "actual": "/setting/system-setting?drawer=system&mode=view&id=00000000-0000-4000-8000-000000000001 visible=true",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "3 browser Back closes drawer",
+  "expected": "drawer closed, table visible",
+  "actual": "/setting/system-setting drawer=false table=4",
+  "pass": true,
+  "shot": "prod-sys003-after-back.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "4a deep link via direct navigation (same session)",
+  "expected": "drawer opens",
+  "actual": "/setting/system-setting?drawer=system&mode=view&id=00000000-0000-4000-8000-000000000001 visible=true",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "4b deep link in fresh tab (no session) -> login -> returnUrl",
+  "expected": "login?returnUrl then drawer opens",
+  "actual": "login=/login?returnUrl=%2Fsetting%2Fsystem-setting%3Fdrawer%3Dsystem%26mode%3Dview%26id%3D00000000-0000-4000-8000-000000000001 ; after login=/setting/system-setting?drawer=system&mode=view&id=00000000-0000-4000-8000-000000000001 visible=true",
+  "pass": true,
+  "shot": "prod-sys003-deeplink-after-login.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-004",
+  "step": "1 click Add -> drawer add mode",
+  "expected": "drawer add (URL mode=add), empty fields",
+  "actual": "/setting/system-setting?drawer=system&mode=add name=\"\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-004",
+  "step": "1b Save with empty required fields",
+  "expected": "validation errors, no write request",
+  "actual": "errors=7 writes=0",
+  "pass": true,
+  "shot": "prod-sys004-validation.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-004",
+  "step": "2 Save -> success toast, drawer closed, new row, counter +1",
+  "expected": "toast; drawer closed; row QA System Z; counter 4->5",
+  "actual": "toast=[\"System created\\nAccess token: 30 min · Refresh token: 60 min. You can change t drawer=false row=true counter System 4 -> System 5",
+  "pass": true,
+  "shot": "prod-sys004-after-save.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-004",
+  "step": "3 payload keys equal add-system.request fixture",
+  "expected": "keys identical",
+  "actual": "POST /v1/Systems/add-system keys=[accessTokenTime,description,imageId,ownerName,refreshTokenTime,status,systemName,type,url] fixture=[accessTokenTime,description,imageId,ownerName,refreshTokenTime,status,systemName,type,url]",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-005",
+  "step": "1 edit Owner + Save -> table shows new value + Updated changes",
+  "expected": "Owner = QA Owner EDITED; Updated date/by present",
+  "actual": "drawer=false row=\"QA System Z 9b03169b-6cb4-4545-b240-ca43093cb713 QA Owner EDITED Web Application Active 29 Nov 2026 \" (before \"QA System Z 9b03169b-6cb4-4545-b240-ca43093cb713 QA Owner Web Application Active 29 Nov 2026 \")",
+  "pass": true,
+  "shot": "prod-sys005-after-edit.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-005",
+  "step": "1b update payload keys equal update-system.request fixture",
+  "expected": "keys identical",
+  "actual": "PUT /v1/Systems/update-system keys=[accessTokenTime,createdBy,createdDate,description,id,imageId,ownerName,refreshTokenTime,status,systemId,systemName,type,updatedBy,updatedDate,url] fixture=[accessTokenTime,createdBy,createdDate,description,id,imageId,ownerName,refreshTokenTime,status,systemId,systemName,type,updatedBy,updatedDate,url]",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-005",
+  "step": "2 close drawer with unsaved edit (Cancel)",
+  "expected": "Known deviation: closes immediately, no discard dialog, no write request",
+  "actual": "drawer=false dialogs=0 writes=0 owner-unsaved-persisted=false",
+  "pass": true,
+  "shot": "prod-sys005-dirty-cancel.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-005",
+  "step": "2b Esc with unsaved edit",
+  "expected": "same as Cancel (closes, no write)",
+  "actual": "drawer=false dialogs=0",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "1a Menu tab -> Add opens menu drawer w/ functional field",
+  "expected": "menu drawer, functional buttons present",
+  "actual": "/setting/system-setting?drawer=menu&mode=add#menu fn buttons=3",
+  "pass": true,
+  "shot": "prod-sys006-add.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "1b Save empty -> validation",
+  "expected": "errors shown",
+  "actual": "errors=4",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "1c add saves; row appears with functional",
+  "expected": "row QA Menu Z; functional shown",
+  "actual": "selected=add,view row=\"Menu name System Functions Status Updated Actions QA Menu Z Example System A add, view Active 29 Nov 2026 \"",
+  "pass": true,
+  "shot": "prod-sys006-after-add.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "1d add-menu payload keys equal fixture; functional value",
+  "expected": "keys identical",
+  "actual": "/v1/Menus/add-menuScreen keys=[description,functional,imageId,screenName,status,systemId,url] fixture=[description,functional,imageId,screenName,status,systemId,url] functional=\"[add,view]\" fixture.functional=\"[add,view,edit]\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "2 View shows functional (read-only)",
+  "expected": "drawer view mode lists chosen functions",
+  "actual": "/setting/system-setting?drawer=menu&mode=view&id=1002#menu text=\"Active Menu ID 1002 System Example System A Menu URL /qa-z Description d Functions add, view Updated 29 Nov 2026 by demo\"",
+  "pass": true,
+  "shot": "prod-sys006-view.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "3a View -> Edit pre-selects saved functional",
+  "expected": "functional = add,view",
+  "actual": "pre-selected=add,view",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "3b Edit functional + Save -> reopened shows updated functional",
+  "expected": "functional=add,view,edit",
+  "actual": "view=\"Active Menu ID 1002 System Example System A Menu URL /qa-z Description d Functions add, view, edit Updated 29 Nov 2026 by demo\"",
+  "pass": true,
+  "shot": "prod-sys006-after-edit-view.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "3c update-menu payload functional",
+  "expected": "functional matches selection add,view,edit",
+  "actual": "PUT /v1/Menus/update-menuScreen functional=\"[add,view,edit]\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "1a S2S Add opens drawer with accessTokenTime field",
+  "expected": "s2s drawer + access token field",
+  "actual": "/setting/system-setting?drawer=s2s&mode=add#system-to-system text=\"Source system * Select a system Example System A Example System B Example System C Example System D QA System Z Target system * Select a system Example System A Example System B Example System C Examp\"",
+  "pass": true,
+  "shot": "prod-sys007-add.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "1b Save empty -> validation errors",
+  "expected": "err-source/target/accessTokenTime",
+  "actual": "errors=3",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "1b2 (extra) add duplicate pair A->B (already exists)",
+  "expected": "inline error \"already exists\", drawer stays open",
+  "actual": "drawer=true err=\"This connection already exists. Choose a different source or target.\"",
+  "pass": true,
+  "shot": "prod-sys007-duplicate-pair.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "1c Save add -> drawer closes, new row C->D, counter +1",
+  "expected": "drawer closed; 3 rows; counter 3",
+  "actual": "drawer=false rows=3 tab=\"System to System 3\" row=\"Example System C Example System D Active 29 Nov 2026 \"",
+  "pass": true,
+  "shot": "prod-sys007-after-add.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "1d add S2S payload keys equal fixture; accessTokenTime is number",
+  "expected": "keys identical",
+  "actual": "/v1/SystemToSystem/add-system-to-system keys=[accessTokenTime,sourceSystemUUId,status,targetSystemUUId] fixture=[accessTokenTime,sourceSystemUUId,status,targetSystemUUId] accessTokenTime=45 (number); fixture 30 (number)",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "2 View of newly added row shows Token time 45 min",
+  "expected": "Token time 45 min",
+  "actual": "text=\"Active Source system Example System C Target system Example System D Token time 45 min Updated 29 Nov 2026 by demo\"",
+  "pass": true,
+  "shot": "prod-sys007-view.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "3 Edit accessTokenTime -> saved & shown on reopen",
+  "expected": "was 45, now 99",
+  "actual": "view=\"Active Source system Example System C Target system Example System D Token time 99 min Updated 29 Nov 2026 by demo\"",
+  "pass": true,
+  "shot": "prod-sys007-after-edit.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "3b update S2S payload keys equal fixture",
+  "expected": "keys identical",
+  "actual": "PUT /v1/SystemToSystem/update-system-to-system keys=[accessTokenTime,id,sourceSystemUUId,status,targetSystemUUId] fixture=[accessTokenTime,id,sourceSystemUUId,status,targetSystemUUId] atTime=99",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "1 click View row 1 -> drawer opens, URL has drawer query",
+  "expected": "drawer visible + URL ?drawer=…",
+  "actual": "/setting/system-setting?drawer=system&mode=view&id=00000000-0000-4000-8000-000000000001 visible=true",
+  "pass": true,
+  "shot": "demo-sys003-drawer-view.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "1b drawer shows row 1 details",
+  "expected": "shows System ID/Owner etc.",
+  "actual": "Active | System ID | 00000000-0000-4000-8000-000000000001 | System type | Web Application | Owner | Test Owner | Description | Example | Sys",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "2 reload keeps drawer open",
+  "expected": "same URL + drawer visible",
+  "actual": "/setting/system-setting?drawer=system&mode=view&id=00000000-0000-4000-8000-000000000001 visible=true",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "3 browser Back closes drawer",
+  "expected": "drawer closed, table visible",
+  "actual": "/setting/system-setting drawer=false table=4",
+  "pass": true,
+  "shot": "demo-sys003-after-back.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "4a deep link via direct navigation (same session)",
+  "expected": "drawer opens",
+  "actual": "/setting/system-setting?drawer=system&mode=view&id=00000000-0000-4000-8000-000000000001 visible=true",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-003",
+  "step": "4b deep link in fresh tab (no session) -> login -> returnUrl",
+  "expected": "login?returnUrl then drawer opens",
+  "actual": "login=/login?returnUrl=%2Fsetting%2Fsystem-setting%3Fdrawer%3Dsystem%26mode%3Dview%26id%3D00000000-0000-4000-8000-000000000001 ; after login=/setting/system-setting?drawer=system&mode=view&id=00000000-0000-4000-8000-000000000001 visible=true",
+  "pass": true,
+  "shot": "demo-sys003-deeplink-after-login.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-004",
+  "step": "1 click Add -> drawer add mode",
+  "expected": "drawer add (URL mode=add), empty fields",
+  "actual": "/setting/system-setting?drawer=system&mode=add name=\"\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-004",
+  "step": "1b Save with empty required fields",
+  "expected": "validation errors, no write request",
+  "actual": "errors=7 writes=0",
+  "pass": true,
+  "shot": "demo-sys004-validation.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-004",
+  "step": "1c System type dropdown has options",
+  "expected": ">=1 option",
+  "actual": "type options=0, icon options=0 (demo mock has no systemType rows and icons are category 'demo', not 'Systems') -> cannot complete Add in demo build",
+  "pass": false,
+  "shot": "demo-sys004-no-type-options.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-005",
+  "step": "1 edit Owner + Save -> table shows new value + Updated changes",
+  "expected": "Owner = QA Owner EDITED; Updated date/by present",
+  "actual": "drawer=false row=\"Example System B 00000000-0000-4000-8000-000000000002 QA Owner EDITED Web Application Active 29 Nov 2026 \" (before \"Example System B 00000000-0000-4000-8000-000000000002 Test Owner Web Application Active 15 Jan 2025 \")",
+  "pass": true,
+  "shot": "demo-sys005-after-edit.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-005",
+  "step": "2 close drawer with unsaved edit (Cancel)",
+  "expected": "Known deviation: closes immediately, no discard dialog, no write request",
+  "actual": "drawer=false dialogs=0 writes=0 owner-unsaved-persisted=false",
+  "pass": true,
+  "shot": "demo-sys005-dirty-cancel.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-005",
+  "step": "2b Esc with unsaved edit",
+  "expected": "same as Cancel (closes, no write)",
+  "actual": "drawer=false dialogs=0",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "1a Menu tab -> Add opens menu drawer w/ functional field",
+  "expected": "menu drawer, functional buttons present",
+  "actual": "/setting/system-setting?drawer=menu&mode=add#menu fn buttons=3",
+  "pass": true,
+  "shot": "demo-sys006-add.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "1b Save empty -> validation",
+  "expected": "errors shown",
+  "actual": "errors=4",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "1c Menu icon options present",
+  "expected": ">=1 icon",
+  "actual": "icons=0 (demo icons are category 'demo', menu drawer filters 'Menu') -> cannot complete Add in demo build",
+  "pass": false,
+  "shot": "demo-sys006-no-icons.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "2 (demo fallback) View existing menu shows functional",
+  "expected": "functional shown",
+  "actual": "text=\"Active Menu ID 1 System Example System A Menu URL /screen-1 Description Example Functions add, view, edit Updated 11 Feb 2025 by System\"",
+  "pass": true,
+  "shot": "demo-sys006-view-existing.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-006",
+  "step": "3 (demo fallback) Edit functional + save + reopen",
+  "expected": "pre=add,view,edit -> sel=add,view",
+  "actual": "view=\"Active Menu ID 1 System Example System A Menu URL /screen-1 Description Example Functions add, view Updated 29 Nov 2026 by demo\"",
+  "pass": true,
+  "shot": "demo-sys006-edit-existing.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "1a S2S Add opens drawer with accessTokenTime field",
+  "expected": "s2s drawer + access token field",
+  "actual": "/setting/system-setting?drawer=s2s&mode=add#system-to-system text=\"Source system * Select a system Example System A Example System B Example System C Example System D Target system * Select a system Example System A Example System B Example System C Example System D \"",
+  "pass": true,
+  "shot": "demo-sys007-add.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "1b Save empty -> validation errors",
+  "expected": "err-source/target/accessTokenTime",
+  "actual": "errors=3",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "1b2 (extra) add duplicate pair A->B (already exists)",
+  "expected": "inline error \"already exists\", drawer stays open",
+  "actual": "drawer=true err=\"This connection already exists. Choose a different source or target.\"",
+  "pass": true,
+  "shot": "demo-sys007-duplicate-pair.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "1c Save add -> drawer closes, new row C->D, counter +1",
+  "expected": "drawer closed; 3 rows; counter 3",
+  "actual": "drawer=false rows=3 tab=\"System to System 3\" row=\"Example System C Example System D Active 29 Nov 2026 \"",
+  "pass": true,
+  "shot": "demo-sys007-after-add.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "2 View of newly added row shows Token time 45 min",
+  "expected": "Token time 45 min",
+  "actual": "text=\"Active Source system Example System C Target system Example System D Token time 45 min Updated 29 Nov 2026 by demo\"",
+  "pass": true,
+  "shot": "demo-sys007-view.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-SYS-007",
+  "step": "3 Edit accessTokenTime -> saved & shown on reopen",
+  "expected": "was 45, now 99",
+  "actual": "view=\"Active Source system Example System C Target system Example System D Token time 99 min Updated 29 Nov 2026 by demo\"",
+  "pass": true,
+  "shot": "demo-sys007-after-edit.png"
+ }
+]

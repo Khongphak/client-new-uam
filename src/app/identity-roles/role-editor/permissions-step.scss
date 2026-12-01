@@ -1,0 +1,191 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--uam-navy);
+}
+.head .hint {
+  margin: 0.25rem 0 0;
+}
+.hint {
+  font-size: 0.875rem;
+  color: var(--uam-muted);
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--uam-line);
+  border-radius: 0.75rem;
+}
+.empty {
+  margin: 0;
+  padding: 1.25rem;
+  color: var(--uam-muted);
+}
+.tablewrap {
+  overflow-x: auto;
+}
+
+// One table: menus × functions (artboard RoleEditor, step 3).
+.mx {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+.mx th {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #4a5263;
+  padding: 0.625rem 0.5rem;
+  border-bottom: 1px solid var(--uam-line);
+  text-align: center;
+  background: #fafbfc;
+  white-space: nowrap;
+  min-width: 5rem;
+}
+.mx td {
+  padding: 0.625rem 0.5rem;
+  border-bottom: 1px solid var(--uam-rule);
+  text-align: center;
+  background: #fff;
+}
+.mx th:first-child,
+.mx td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  min-width: 14rem;
+  padding-left: 1.25rem;
+  box-shadow: inset -1px 0 0 #e5e7eb;
+}
+.mx thead th:first-child {
+  border-top-left-radius: 0.75rem;
+}
+.mx tr.gh td {
+  background: #eef2ff;
+  color: var(--uam-navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 0.5rem 1.25rem;
+}
+.mx tr:hover td {
+  background: #f8fafc;
+}
+.mx tr.gh:hover td {
+  background: #eef2ff;
+}
+.mx th label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  cursor: pointer;
+}
+.mx .na {
+  color: #8a8f99;
+}
+.gh-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+.gh-in .hint {
+  font-weight: 400;
+}
+.gall {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-weight: 400;
+  color: var(--uam-ink);
+}
+.gh .gall {
+  min-height: 0;
+  margin-left: 0.75rem;
+}
+
+// Phone: one card per group, a button per function.
+.mlist {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.pgrp {
+  overflow: hidden;
+}
+.pgrp.sub {
+  margin-left: 28px;
+}
+.pgrp-h {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #eef2ff;
+  border-bottom: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+}
+.pgrp-h b {
+  flex: 1;
+  min-width: 0;
+  color: var(--uam-navy);
+}
+.prow {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--uam-rule);
+}
+.prow > .hint {
+  margin-left: 0.375rem;
+}
+.prow:last-child {
+  border-bottom: 0;
+}
+.prow-fx {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.fchip {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 1.5rem;
+  border: 1px solid #98a2b3;
+  background: #fff;
+  font: inherit;
+  color: var(--uam-ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.fchip.on {
+  background: var(--uam-navy);
+  border-color: var(--uam-navy);
+  color: #fff;
+}
+.fchip:focus-visible {
+  outline: 2px solid var(--uam-blue);
+  outline-offset: 2px;
+}
+.na-note {
+  font-size: 0.8125rem;
+  color: var(--uam-muted);
+  margin: 0.5rem 0 0;
+}
+
+@media (max-width: 767.98px) {
+  .only-desk {
+    display: none;
+  }
+  .mlist {
+    display: flex;
+  }
+}

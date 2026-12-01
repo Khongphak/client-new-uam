@@ -1,6 +1,6 @@
 import { computed, Injectable, signal } from '@angular/core';
 
-import { emptyStructure, MenuStructure } from './menu-structure';
+import { emptyStructure, MenuStructure, Permissions } from './menu-structure';
 
 export const ROLE_STEPS = ['Role info', 'Menus & groups', 'Permissions'] as const;
 /** The Role info textarea allows 250 characters (artboard RoleEditor). */
@@ -33,6 +33,8 @@ export class RoleEditorStore {
 
   /** The single menu structure of step 2. Menus belong to the chosen system, so it restarts when the system changes. */
   readonly structure = signal<MenuStructure>(emptyStructure());
+  /** Functions granted per menu id (step 3). Kept for a menu taken out of the structure, so putting it back restores them. */
+  readonly permissions = signal<Permissions>({});
 
   /** Errors stay hidden until the user first tries to move on. */
   readonly #attempted = signal(false);
@@ -42,6 +44,7 @@ export class RoleEditorStore {
   patchInfo(patch: Partial<RoleInfo>): void {
     if (patch.systemId !== undefined && patch.systemId !== this.info().systemId) {
       this.structure.set(emptyStructure());
+      this.permissions.set({});
     }
     this.info.update((info) => ({ ...info, ...patch }));
   }
@@ -49,6 +52,11 @@ export class RoleEditorStore {
   /** Apply one pure edit from `menu-structure`. */
   editStructure(edit: (s: MenuStructure) => MenuStructure): void {
     this.structure.update(edit);
+  }
+
+  /** Apply one pure edit from `permission-matrix`. */
+  editPermissions(edit: (p: Permissions) => Permissions): void {
+    this.permissions.update(edit);
   }
 
   /** Next step; false (and errors shown) when Role info is not valid yet, or already on the last step. */

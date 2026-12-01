@@ -1,0 +1,16 @@
+{
+ "method": "POST",
+ "path": "/v1/Systems/add-system",
+ "body": {
+  "type": "Web Application",
+  "systemName": "QA System Z",
+  "description": "qa desc",
+  "url": "https://qa-z.example.test/",
+  "ownerName": "QA Owner",
+  "imageId": 1,
+  "status": "Active",
+  "accessTokenTime": 30,
+  "refreshTokenTime": 60
+ },
+ "t": 1795934890004
+}

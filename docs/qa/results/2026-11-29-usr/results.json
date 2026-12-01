@@ -1,0 +1,532 @@
+[
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-004",
+  "step": "1 click role name -> View page (stats Menus/Groups/Top level + info list + read-only tree)",
+  "expected": "stats strip, info rows, tree read-only (no inputs)",
+  "actual": "/setting/users-setting/roles/108 stats=\"1 Menus 1 Groups 0 Top level\" values=[1,1,0] info has System/Role name/Description/Updated=true tree=\"true\" editable-inputs=0",
+  "pass": true,
+  "shot": "prod-desktop1440-usr004-role-view.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-004",
+  "step": "2 stats match role menu tree (fixture role 108: 1 group \"Group A\" containing 1 menu)",
+  "expected": "Menus 1 / Groups 1 / Top level 0",
+  "actual": "values=[1,1,0] subtitle=\"0 top-level menus · 1 groups · 1 menus in groups.\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-004",
+  "step": "2b stats on richer tree (mock: 1 top-level menu; G1[1 menu + sub-group G2[2 menus]]; G3[1 menu] = 5 menus, 3 groups, 1 top-level)",
+  "expected": "Menus 5 / Groups 3 / Top level 1",
+  "actual": "values=[5,3,1] text=\"Menus and permissions 1 top-level menus · 3 groups · 4 menus in groups. Crossed-out functions exist on the menu but this role doesn’t get them. Top level (no group) 1 menus M-top Add View Edit G1 1 menus M-b Add View Edit G1 › G2 2 menus M-c Add View Edit M-d Add View Edit G3 1 menus M-e Add View Edit\"",
+  "pass": true,
+  "shot": "prod-desktop1440-usr004-role-view-rich.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-005",
+  "step": "1 click user name -> View page: info + Systems/roles",
+  "expected": "info card (Username, Name–Surname, Email, Ext., Position, Department, UAM role, System Admin) + Systems and roles section",
+  "actual": "/setting/users-setting/users/1 hasInfo=true systems=\"Systems and roles (1) Example System A Role: Example Role · 1 menu Group A / Example Screen add view\"",
+  "pass": true,
+  "shot": "prod-desktop1440-usr005-user-view.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-005",
+  "step": "2 Approvers 1-3 shown as names only, no inputs",
+  "expected": "1 Manager One / 2 Manager Two / 3 Not set; no input fields",
+  "actual": "approvers=\"Approvers From Active Directory. To change them, update the manager in AD. 1 Manager One 2 Manager Two 3 Not set \" inputs-in-card=0",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-007",
+  "step": "1 open Edit user",
+  "expected": "3 tabs Profile & access / Systems & roles / Permission preview; Save changes disabled",
+  "actual": "tabs=[Profile & access | Systems & roles 1 | Permission preview] save-disabled=true bar=\"No changes yet\"",
+  "pass": true,
+  "shot": "prod-desktop1440-usr007-open.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-007",
+  "step": "2 toggle Active",
+  "expected": "Save enabled; \"1 unsaved change\"",
+  "actual": "bar=\"1 unsaved change\" save-disabled=false",
+  "pass": true,
+  "shot": "prod-desktop1440-usr007-dirty.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-007",
+  "step": "2b (extra) count is a diff not accumulated: toggle System Admin on then off",
+  "expected": "\"2 unsaved changes\" then back to \"1 unsaved change\"",
+  "actual": "after admin on=\"2 unsaved changes\" ; admin off again=\"1 unsaved change\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-007",
+  "step": "3 toggle Active back to original",
+  "expected": "\"No changes yet\"; Save disabled",
+  "actual": "bar=\"No changes yet\" save-disabled=true",
+  "pass": true,
+  "shot": "prod-desktop1440-usr007-clean.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-007",
+  "step": "4 Permission preview tab",
+  "expected": "table of permissions from selected role(s)",
+  "actual": "rows=1 text=\"Permission preview Permission preview Everything this person gets from the systems and roles above. System Role Group / Menu Functions Example System A Example Role Group A / Example Screen add · view No changes yet Cancel Save ch\"",
+  "pass": true,
+  "shot": "prod-desktop1440-usr007-preview.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-008",
+  "step": "1 type Username + Look up in AD -> AD fields filled and read-only",
+  "expected": "Name/Surname/Position/Department/Email/Ext filled, read-only; Approvers shown",
+  "actual": "found-note=1 fields=[\"Test(ro)\",\"User(ro)\",\"Tester(ro)\",\"Example Dept(ro)\",\"test.user@example.test(ro)\",\"5743(ro)\"] approvers=\"Approvers From Active Directory, in approval order. To change them, update the manager in AD. 1 Manager One 2 Not set 3 Manager Two Access to UAM ADMIN ADMIN (d\"",
+  "pass": true,
+  "shot": "prod-desktop1440-usr008-found.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-008",
+  "step": "2 choose UAM role card + System Admin switch",
+  "expected": "selectable; switch toggles",
+  "actual": "DEVELOPER checked=true admin-switch=",
+  "pass": true,
+  "shot": "prod-desktop1440-usr008-role-admin.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-008",
+  "step": "2b isSuperAdmin bound to System Admin switch; uamRoleId from card; manager trimmed/blank dropped",
+  "expected": "isSuperAdmin=true, uamRoleId=2 (number), manager=\"[Manager One,Manager Two]\"",
+  "actual": "/v1/Users/update-user/2 isSuperAdmin=true uamRoleId=2 manager=\"[Manager One,Manager Two]\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-009",
+  "step": "1a lookup username not in AD (empty result)",
+  "expected": "error shown; filled fields cleared",
+  "actual": "note=\"No user with this username in Active Directory.\" fields=[\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "pass": true,
+  "shot": "prod-desktop1440-usr009-not-found.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-009",
+  "step": "2a Save disabled after not-found",
+  "expected": "Save disabled",
+  "actual": "save-disabled=true",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-009",
+  "step": "1b lookup returns record missing required fields (MSG_INVALID_USER_AD text)",
+  "expected": "MSG_INVALID_USER_AD message \"The user information retrieved from Active Directory is incomplete...\"; fields cleared",
+  "actual": "note=\"The user information retrieved from Active Directory is incomplete. Please update the required details in Active Directory before processing with user registration.\" fields=[\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "pass": true,
+  "shot": "prod-desktop1440-usr009-incomplete.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-009",
+  "step": "2b Save disabled after incomplete",
+  "expected": "Save disabled",
+  "actual": "save-disabled=true",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-010",
+  "step": "1 add a row with the same system as an existing row",
+  "expected": "MSG_INVALID_DUPLICATED_SYSTEM on row + summary on top; Save disabled",
+  "actual": "row-errors=[\"Duplicate system detected. Please check and select a different system.\"] summary=\"Invalid input Row 2: Duplicate system detected. Please check and select a different system.\" save-disabled=true",
+  "pass": true,
+  "shot": "prod-desktop1440-usr010-duplicate.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-010",
+  "step": "2 change row to a different system",
+  "expected": "errors gone; Save enabled",
+  "actual": "row-errors=0 save-disabled=false bar=\"1 unsaved change\"",
+  "pass": true,
+  "shot": "prod-desktop1440-usr010-fixed.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-011",
+  "step": "1a system row with system but no role",
+  "expected": "MSG_REQUIRED message on the row/field + summary; Save disabled",
+  "actual": "row-errors=[\"Select a role.\"] summary=\"Some required information is missing, please correct and try again. Row 3: select a role\" save-disabled=true",
+  "pass": true,
+  "shot": "prod-desktop1440-usr011-required-row.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-011",
+  "step": "1b required profile fields empty (after failed AD lookup)",
+  "expected": "required indication on fields; Save disabled",
+  "actual": "inline \"required\"/\"Missing in AD\" markers present=true save-disabled=true",
+  "pass": true,
+  "shot": "prod-desktop1440-usr011-required-profile.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-011",
+  "step": "2 server answers HTTP 422 with ModelState (3 entries)",
+  "expected": "all ModelState messages listed; stays on page",
+  "actual": "url=/setting/users-setting/users/2/edit summary=\"Invalid input The Email field is not a valid e-mail address. Username is already taken. UAM role is invalid.\"",
+  "pass": true,
+  "shot": "prod-desktop1440-usr011-422.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-012",
+  "step": "1 PUT v1/Users/update-user/{userId}: top-level keys == add-user.request fixture; types",
+  "expected": "same key set (no id); fullName/firstname/lastname; uamRoleId number; status Inactive; manager string",
+  "actual": "PUT /v1/Users/update-user/3 keys=[department,email,firstname,fullName,isSuperAdmin,lastname,manager,phoneNo,position,status,systemRoles,uamRoleId,username] fixture=[department,email,firstname,fullName,isSuperAdmin,lastname,manager,phoneNo,position,status,systemRoles,uamRoleId,username] update-fixture-equal=true uamRoleId=number status=Inactive manager=\"[Manager One,Manager Two]\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-012",
+  "step": "2a systemRoles existing row: 5 keys, original userSystemId",
+  "expected": "5 keys; userSystemId unchanged",
+  "actual": "systemRoles=[{\"userSystemId\":14,\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"systemName\":\"Example System A\",\"roleId\":108,\"roleName\":\"Example Role\"}]",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-012",
+  "step": "3 after successful Save: toast, back to #users, list refetched",
+  "expected": "toast \"Changes saved\"; URL /setting/users-setting#users; GET get-all-users after PUT",
+  "actual": "url=/setting/users-setting#users requests-after-PUT=[PUT /v1/Users/update-user/3, GET /v1/Roles/get-all-roles, GET /v1/Users/get-all-users, GET /v1/UAM/get-all-uam-roles]",
+  "pass": true,
+  "shot": "prod-desktop1440-usr012-after-save.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-012",
+  "step": "2b added row sends userSystemId null; existing keeps id",
+  "expected": "2 rows: [existing id, new null], 5 keys each",
+  "actual": "systemRoles=[{\"userSystemId\":13,\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"systemName\":\"Example System A\",\"roleId\":108,\"roleName\":\"Example Role\"},{\"userSystemId\":null,\"systemId\":\"00000000-0000-4000-8000-000000000002\",\"systemName\":\"Example System B\",\"roleId\":109,\"roleName\":\"Example Role 2\"}]",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-012",
+  "step": "2c remove every row -> systemRoles []",
+  "expected": "[]",
+  "actual": "systemRoles=[]",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-012",
+  "step": "2d removed row not in array; remaining row keeps userSystemId",
+  "expected": "rows kept only",
+  "actual": "systemRoles=[{\"userSystemId\":13,\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"systemName\":\"Example System A\",\"roleId\":108,\"roleName\":\"Example Role\"}]",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-USR-012",
+  "step": "2e incomplete row cannot be sent",
+  "expected": "Save disabled; no PUT",
+  "actual": "save-disabled=true PUTs=0",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-USR-004",
+  "step": "1 click role name -> View page (stats Menus/Groups/Top level + info list + read-only tree)",
+  "expected": "stats strip, info rows, tree read-only (no inputs)",
+  "actual": "/setting/users-setting/roles/108 stats=\"1 Menus 1 Groups 0 Top level\" values=[1,1,0] info has System/Role name/Description/Updated=true tree=\"true\" editable-inputs=0",
+  "pass": true,
+  "shot": "prod-phone390-usr004-role-view.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-USR-004",
+  "step": "2 stats match role menu tree (fixture role 108: 1 group \"Group A\" containing 1 menu)",
+  "expected": "Menus 1 / Groups 1 / Top level 0",
+  "actual": "values=[1,1,0] subtitle=\"0 top-level menus · 1 groups · 1 menus in groups.\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-USR-005",
+  "step": "1 click user name -> View page: info + Systems/roles",
+  "expected": "info card (Username, Name–Surname, Email, Ext., Position, Department, UAM role, System Admin) + Systems and roles section",
+  "actual": "/setting/users-setting/users/1 hasInfo=true systems=\"Systems and roles (1) Example System A Role: Example Role · 1 menu Group A / Example Screen add view\"",
+  "pass": true,
+  "shot": "prod-phone390-usr005-user-view.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-USR-005",
+  "step": "2 Approvers 1-3 shown as names only, no inputs",
+  "expected": "1 Manager One / 2 Manager Two / 3 Not set; no input fields",
+  "actual": "approvers=\"Approvers From Active Directory. To change them, update the manager in AD. 1 Manager One 2 Manager Two 3 Not set \" inputs-in-card=0",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-004",
+  "step": "1 click role name -> View page (stats Menus/Groups/Top level + info list + read-only tree)",
+  "expected": "stats strip, info rows, tree read-only (no inputs)",
+  "actual": "/setting/users-setting/roles/108 stats=\"1 Menus 1 Groups 0 Top level\" values=[1,1,0] info has System/Role name/Description/Updated=true tree=\"true\" editable-inputs=0",
+  "pass": true,
+  "shot": "demo-desktop1440-usr004-role-view.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-004",
+  "step": "2 stats match role menu tree (fixture role 108: 1 group \"Group A\" containing 1 menu)",
+  "expected": "Menus 1 / Groups 1 / Top level 0",
+  "actual": "values=[1,1,0] subtitle=\"0 top-level menus · 1 groups · 1 menus in groups.\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-005",
+  "step": "1 click user name -> View page: info + Systems/roles",
+  "expected": "info card (Username, Name–Surname, Email, Ext., Position, Department, UAM role, System Admin) + Systems and roles section",
+  "actual": "/setting/users-setting/users/1 hasInfo=true systems=\"Systems and roles (1) Example System A Role: Example Role · 1 menu Group A / Example Screen add view DEMO — ข้อมูลสมมติ ไม่เชื่อมต\"",
+  "pass": true,
+  "shot": "demo-desktop1440-usr005-user-view.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-005",
+  "step": "2 Approvers 1-3 shown as names only, no inputs",
+  "expected": "1 Manager One / 2 Manager Two / 3 Not set; no input fields",
+  "actual": "approvers=\"Approvers From Active Directory. To change them, update the manager in AD. 1 Manager One 2 Manager Two 3 Not set \" inputs-in-card=0",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-007",
+  "step": "1 open Edit user",
+  "expected": "3 tabs Profile & access / Systems & roles / Permission preview; Save changes disabled",
+  "actual": "tabs=[Profile & access | Systems & roles 1 | Permission preview] save-disabled=true bar=\"No changes yet\"",
+  "pass": true,
+  "shot": "demo-desktop1440-usr007-open.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-007",
+  "step": "2 toggle Active",
+  "expected": "Save enabled; \"1 unsaved change\"",
+  "actual": "bar=\"1 unsaved change\" save-disabled=false",
+  "pass": true,
+  "shot": "demo-desktop1440-usr007-dirty.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-007",
+  "step": "2b (extra) count is a diff not accumulated: toggle System Admin on then off",
+  "expected": "\"2 unsaved changes\" then back to \"1 unsaved change\"",
+  "actual": "after admin on=\"2 unsaved changes\" ; admin off again=\"1 unsaved change\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-007",
+  "step": "3 toggle Active back to original",
+  "expected": "\"No changes yet\"; Save disabled",
+  "actual": "bar=\"No changes yet\" save-disabled=true",
+  "pass": true,
+  "shot": "demo-desktop1440-usr007-clean.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-007",
+  "step": "4 Permission preview tab",
+  "expected": "table of permissions from selected role(s)",
+  "actual": "rows=1 text=\"Permission preview Permission preview Everything this person gets from the systems and roles above. System Role Group / Menu Functions Example System A Example Role Group A / Example Screen add · view No changes yet Cancel Save ch\"",
+  "pass": true,
+  "shot": "demo-desktop1440-usr007-preview.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-008",
+  "step": "1 type Username + Look up in AD -> AD fields filled and read-only",
+  "expected": "Name/Surname/Position/Department/Email/Ext filled, read-only; Approvers shown",
+  "actual": "found-note=1 fields=[\"Test(ro)\",\"User(ro)\",\"Tester(ro)\",\"Example Dept(ro)\",\"test.user@example.test(ro)\",\"5743(ro)\"] approvers=\"Approvers From Active Directory, in approval order. To change them, update the manager in AD. 1 Manager One 2 Manager Two 3 Not set Access to UAM ADMIN ADMIN (d\"",
+  "pass": true,
+  "shot": "demo-desktop1440-usr008-found.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-008",
+  "step": "2 choose UAM role card + System Admin switch",
+  "expected": "selectable; switch toggles",
+  "actual": "DEVELOPER checked=true admin-switch=",
+  "pass": true,
+  "shot": "demo-desktop1440-usr008-role-admin.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-010",
+  "step": "1 add a row with the same system as an existing row",
+  "expected": "MSG_INVALID_DUPLICATED_SYSTEM on row + summary on top; Save disabled",
+  "actual": "row-errors=[\"Duplicate system detected. Please check and select a different system.\"] summary=\"Invalid input Row 2: Duplicate system detected. Please check and select a different system.\" save-disabled=true",
+  "pass": true,
+  "shot": "demo-desktop1440-usr010-duplicate.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-010",
+  "step": "2 change row to a different system",
+  "expected": "errors gone; Save enabled",
+  "actual": "row-errors=0 save-disabled=false bar=\"1 unsaved change\"",
+  "pass": true,
+  "shot": "demo-desktop1440-usr010-fixed.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-011",
+  "step": "1a system row with system but no role",
+  "expected": "MSG_REQUIRED message on the row/field + summary; Save disabled",
+  "actual": "row-errors=[\"Select a role.\"] summary=\"Some required information is missing, please correct and try again. Row 3: select a role\" save-disabled=true",
+  "pass": true,
+  "shot": "demo-desktop1440-usr011-required-row.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-011",
+  "step": "1b required profile fields empty (after failed AD lookup)",
+  "expected": "required indication on fields; Save disabled",
+  "actual": "inline \"required\"/\"Missing in AD\" markers present=true save-disabled=true",
+  "pass": true,
+  "shot": "demo-desktop1440-usr011-required-profile.png"
+ },
+ {
+  "build": "demo",
+  "vp": "desktop1440",
+  "tc": "TC-USR-012",
+  "step": "(skipped in demo build) payload capture needs real network requests",
+  "expected": "n/a",
+  "actual": "demo interceptor answers in-process; payload verified on production build + mock only",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-USR-004",
+  "step": "1 click role name -> View page (stats Menus/Groups/Top level + info list + read-only tree)",
+  "expected": "stats strip, info rows, tree read-only (no inputs)",
+  "actual": "/setting/users-setting/roles/108 stats=\"1 Menus 1 Groups 0 Top level\" values=[1,1,0] info has System/Role name/Description/Updated=true tree=\"true\" editable-inputs=0",
+  "pass": true,
+  "shot": "demo-phone390-usr004-role-view.png"
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-USR-004",
+  "step": "2 stats match role menu tree (fixture role 108: 1 group \"Group A\" containing 1 menu)",
+  "expected": "Menus 1 / Groups 1 / Top level 0",
+  "actual": "values=[1,1,0] subtitle=\"0 top-level menus · 1 groups · 1 menus in groups.\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-USR-005",
+  "step": "1 click user name -> View page: info + Systems/roles",
+  "expected": "info card (Username, Name–Surname, Email, Ext., Position, Department, UAM role, System Admin) + Systems and roles section",
+  "actual": "/setting/users-setting/users/1 hasInfo=true systems=\"Systems and roles (1) Example System A Role: Example Role · 1 menu Group A / Example Screen add view DEMO — ข้อมูลสมมติ ไม่เชื่อมต\"",
+  "pass": true,
+  "shot": "demo-phone390-usr005-user-view.png"
+ },
+ {
+  "build": "demo",
+  "vp": "phone390",
+  "tc": "TC-USR-005",
+  "step": "2 Approvers 1-3 shown as names only, no inputs",
+  "expected": "1 Manager One / 2 Manager Two / 3 Not set; no input fields",
+  "actual": "approvers=\"Approvers From Active Directory. To change them, update the manager in AD. 1 Manager One 2 Manager Two 3 Not set \" inputs-in-card=0",
+  "pass": true,
+  "shot": null
+ }
+]

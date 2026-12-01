@@ -215,6 +215,12 @@ describe('menu-structure: toTree → payload (existing shape only)', () => {
     ]);
   });
 
+  it('sends the granted functions as the menu permission list string (UAM-ROL-03)', () => {
+    const payload = toMenusPayload(toTree(sample(), menus, { 1: ['add', 'view'], 4: ['delete'] }));
+    expect(payload[0]).toEqual({ sortOrder: 1, imageGroupId: 101, menuId: 1, permission: '[view,add]' });
+    expect(payload[2]).toEqual({ sortOrder: 6, imageGroupId: 104, menuId: 4, permission: '[]' });
+  });
+
   it('skips a menu id that is no longer offered', () => {
     const s = sample();
     expect(toTree(s, menus.filter((x) => x.menuId !== 4))).toHaveLength(2);
