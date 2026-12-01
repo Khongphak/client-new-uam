@@ -73,7 +73,7 @@
 | [UAM-RSP-02](items/UAM-RSP-02.md) | Phone ของหน้าสถานะ (loading/empty/error/403/404/dialog) | ✨ feature | 🟢 **P3** | 48 | 2 | W7 | UAM-DSN-01, UAM-ERR-05, UAM-HOM-02, UAM-ERR-02 |
 | [UAM-ROL-03](items/UAM-ROL-03.md) | Role editor: ขั้น Permissions (ตารางเดียว + เลือกทั้งหมด) | ✨ feature | 🔴 **P0** | 85 | 5 | W8 | UAM-ROL-02 |
 | [UAM-SYS-05](items/UAM-SYS-05.md) | ถอด route action ของ System Setting ทั้ง 10 ตัว + redirect ลิงก์เก่า | 🧹 chore | 🟢 **P3** | 48 | 2 | W8 | UAM-SYS-02, UAM-SYS-03, UAM-SYS-04, UAM-ERR-04 |
-| [UAM-ROL-04](items/UAM-ROL-04.md) | Role editor: บันทึก/แมป payload + ตรวจ regression | 🧪 test | 🟠 **P1** | 77 | 3 | W9 | UAM-ROL-03, UAM-QA-01 |
+| [UAM-ROL-04](items/UAM-ROL-04.md) | Role editor: บันทึก/แมป payload + ตรวจ regression (รวมปุ่ม Save role) | ✨ feature | 🟠 **P1** | 77 | 5 | W9 | UAM-ROL-03, UAM-QA-01 |
 | [UAM-ROL-05](items/UAM-ROL-05.md) | Role editor: โหมดแก้ไข (route roles/:id/edit + ปุ่ม Edit role ที่หน้า Role details) | ✨ feature | 🟡 **P2** | 62 | 5 | W9 | UAM-ROL-03, UAM-USR-02 |
 | [UAM-ROL-06](items/UAM-ROL-06.md) | Role editor: โหลดเมนู/ไอคอนครั้งเดียวต่อ system ใช้ร่วมขั้น 2 และ 3 | 🧹 chore | 🟢 **P3** | 28 | 2 | W9 | UAM-ROL-03 |
 | [UAM-RSP-01](items/UAM-RSP-01.md) | Responsive/phone (390px) ของทุกหน้าหลัก | ✨ feature | 🟡 **P2** | 65 | 5 | W10 | UAM-AUT-01, UAM-AUT-02, UAM-HOM-01, UAM-SYS-05, UAM-USR-06, UAM-ROL-04, UAM-RPT-01 |

@@ -107,7 +107,7 @@
 
 | Code | งาน | Pts | Priority | ต้องเสร็จก่อน |
 |---|---|---|---|---|
-| [UAM-ROL-04](items/UAM-ROL-04.md) | Role editor: บันทึก/แมป payload + ตรวจ regression | 3 | 🟠 P1 | UAM-ROL-03, UAM-QA-01 |
+| [UAM-ROL-04](items/UAM-ROL-04.md) | Role editor: บันทึก/แมป payload + ตรวจ regression (รวมปุ่ม Save role) | 5 | 🟠 P1 | UAM-ROL-03, UAM-QA-01 |
 | [UAM-ROL-05](items/UAM-ROL-05.md) | Role editor: โหมดแก้ไข (route roles/:id/edit + ปุ่ม Edit role ที่หน้า Role details) | 5 | 🟡 P2 | UAM-ROL-03, UAM-USR-02 |
 | [UAM-ROL-06](items/UAM-ROL-06.md) | Role editor: โหลดเมนู/ไอคอนครั้งเดียวต่อ system ใช้ร่วมขั้น 2 และ 3 | 2 | 🟢 P3 | UAM-ROL-03 |
 
