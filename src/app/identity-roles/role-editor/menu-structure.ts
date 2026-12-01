@@ -215,8 +215,15 @@ export function structureRows(s: MenuStructure): StructureRow[] {
   return rows;
 }
 
+/** Functions granted per menu id (step 3, Permissions). */
+export type Permissions = Readonly<Record<number, readonly string[]>>;
+
+/** What a menu sends as `permission`: its granted functions in the menu's own `functional` order, nothing it lacks. */
+export const grantedFor = (p: Permissions, menu: MenuOption): string[] =>
+  menu.functional.filter((f) => (p[menu.menuId] ?? []).includes(f));
+
 /** → the editor tree of `role-menu-tree` (then `toMenusPayload`). Menus no longer offered are skipped. */
-export function toTree(s: MenuStructure, menus: readonly MenuOption[]): MenuTreeNode[] {
+export function toTree(s: MenuStructure, menus: readonly MenuOption[], permissions: Permissions = {}): MenuTreeNode[] {
   const byId = new Map(menus.map((m) => [m.menuId, m]));
   const build = (place: string): MenuTreeNode[] =>
     s.items[place].flatMap((key): MenuTreeNode[] => {
@@ -232,7 +239,7 @@ export function toTree(s: MenuStructure, menus: readonly MenuOption[]): MenuTree
               imageGroupId: menu.imageId,
               menuId: menu.menuId,
               screenName: menu.screenName,
-              permission: [],
+              permission: grantedFor(permissions, menu),
               functional: menu.functional,
             },
           ]

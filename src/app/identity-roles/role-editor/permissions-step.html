@@ -1,0 +1,141 @@
+<div class="head">
+  <h2>Permissions</h2>
+  <p class="hint" data-testid="perm-hint">
+    {{ columns().length }} functions. A menu only offers the ones it has. Tick a header to give that
+    function to every menu.
+  </p>
+</div>
+
+@if (menus.isLoading()) {
+  <p class="card empty">Loading menus…</p>
+} @else if (groups().length === 0) {
+  <p class="card empty" data-testid="perm-empty">
+    This role has no menus yet. Go back to Menus &amp; groups to add some.
+  </p>
+} @else {
+  <div class="card only-desk tablewrap">
+    <table class="mx" data-testid="perm-table">
+      <thead>
+        <tr>
+          <th scope="col">Menu</th>
+          @for (c of columns(); track c.fn) {
+            <th scope="col">
+              <label>
+                {{ c.fn }}
+                <p-checkbox
+                  [attr.data-testid]="'perm-col-' + c.fn"
+                  [binary]="true"
+                  [ariaLabel]="'All ' + c.fn"
+                  [ngModel]="c.state === 'all'"
+                  [indeterminate]="c.state === 'some'"
+                  (onChange)="toggleAll(c.grants)"
+                />
+              </label>
+            </th>
+          }
+        </tr>
+      </thead>
+      @for (g of groups(); track g.place + g.rows[0].menuId) {
+        <tbody>
+          <tr class="gh">
+            <td [attr.colspan]="columns().length + 1">
+              <span class="gh-in">
+                @if (g.iconSrc) {
+                  <img [src]="g.iconSrc" alt="" width="18" height="18" />
+                } @else if (g.place === 'root') {
+                  <i class="pi pi-home" aria-hidden="true"></i>
+                }
+                <span>{{ g.label }}</span>
+                <span class="hint">{{ g.given }} of {{ g.grants.length }} given</span>
+                <label class="gall">
+                  <p-checkbox
+                    [attr.data-testid]="'perm-group-' + g.place"
+                    [binary]="true"
+                    [ariaLabel]="'Select all in ' + g.label"
+                    [disabled]="g.grants.length === 0"
+                    [ngModel]="g.state === 'all'"
+                    [indeterminate]="g.state === 'some'"
+                    (onChange)="toggleAll(g.grants)"
+                  />
+                  Select all
+                </label>
+              </span>
+            </td>
+          </tr>
+          @for (r of g.rows; track r.menuId) {
+            <tr>
+              <td>{{ r.name }}</td>
+              @for (c of r.cells; track c.fn) {
+                <td>
+                  @if (c.ok) {
+                    <p-checkbox
+                      [attr.data-testid]="'perm-cell-' + r.menuId + '-' + c.fn"
+                      [binary]="true"
+                      [ariaLabel]="c.fn + ' ' + r.name"
+                      [ngModel]="c.on"
+                      (onChange)="toggle(c.grant, c.on)"
+                    />
+                  } @else {
+                    <span
+                      class="na"
+                      title="This menu has no such function"
+                      aria-label="Not on this menu"
+                      >–</span
+                    >
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      }
+    </table>
+  </div>
+
+  <div class="only-mob mlist">
+    @for (g of groups(); track g.place + g.rows[0].menuId) {
+      <section class="card pgrp" [class.sub]="g.sub" [attr.aria-label]="g.label">
+        <div class="pgrp-h">
+          <b>{{ g.label }}</b>
+          <label class="gall">
+            <p-checkbox
+              [attr.data-testid]="'perm-mgroup-' + g.place"
+              [binary]="true"
+              [ariaLabel]="'Select all in ' + g.label"
+              [disabled]="g.grants.length === 0"
+              [ngModel]="g.state === 'all'"
+              [indeterminate]="g.state === 'some'"
+              (onChange)="toggleAll(g.grants)"
+            />
+            Select all
+          </label>
+        </div>
+        @for (r of g.rows; track r.menuId) {
+          <div class="prow">
+            <b>{{ r.name }}</b> <span class="hint">{{ r.given }} of {{ r.ok.length }}</span>
+            <div class="prow-fx" role="group" [attr.aria-label]="'Functions for ' + r.name">
+              @for (c of r.ok; track c.fn) {
+                <button
+                  type="button"
+                  class="fchip"
+                  [class.on]="c.on"
+                  [attr.aria-pressed]="c.on"
+                  [attr.data-testid]="'perm-chip-' + r.menuId + '-' + c.fn"
+                  (click)="toggle(c.grant, c.on)"
+                >
+                  @if (c.on) {
+                    <i class="pi pi-check" aria-hidden="true"></i>
+                  }
+                  {{ c.fn }}
+                </button>
+              }
+            </div>
+            @if (r.missing.length) {
+              <p class="na-note">Not on this menu: {{ r.missing.join(', ') }}</p>
+            }
+          </div>
+        }
+      </section>
+    }
+  </div>
+}
