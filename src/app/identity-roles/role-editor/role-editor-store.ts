@@ -1,6 +1,8 @@
 import { computed, Injectable, signal } from '@angular/core';
 
-import { emptyStructure, MenuStructure, Permissions } from './menu-structure';
+import { AddRoleRequest } from '../../shared/interfaces';
+import { toAddRoleRequest } from '../api/role-mapper';
+import { emptyStructure, MenuOption, MenuStructure, Permissions, toTree } from './menu-structure';
 
 export const ROLE_STEPS = ['Role info', 'Menus & groups', 'Permissions'] as const;
 /** The Role info textarea allows 250 characters (artboard RoleEditor). */
@@ -57,6 +59,17 @@ export class RoleEditorStore {
   /** Apply one pure edit from `permission-matrix`. */
   editPermissions(edit: (p: Permissions) => Permissions): void {
     this.permissions.update(edit);
+  }
+
+  /** Body of `add-role` from the current state. `menus` = what the system offers now; any other menu is left out. */
+  addRoleRequest(menus: readonly MenuOption[]): AddRoleRequest {
+    const { systemId, roleName, description } = this.info();
+    return toAddRoleRequest({
+      systemId,
+      roleName,
+      description,
+      menus: toTree(this.structure(), menus, this.permissions()),
+    });
   }
 
   /** Next step; false (and errors shown) when Role info is not valid yet, or already on the last step. */

@@ -122,7 +122,14 @@
           <span class="p-button-label">Cancel</span>
         </a>
       } @else {
-        <button type="button" pButton severity="secondary" data-testid="back" (click)="store.back()">
+        <button
+          type="button"
+          pButton
+          severity="secondary"
+          data-testid="back"
+          [disabled]="saving()"
+          (click)="store.back()"
+        >
           <i class="pi pi-arrow-left" aria-hidden="true"></i>
           <span class="p-button-label">Back</span>
         </button>
@@ -131,6 +138,11 @@
         <button type="button" pButton data-testid="next" (click)="store.next()">
           <span class="p-button-label">Next: {{ nextLabel() }}</span>
           <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </button>
+      } @else {
+        <button type="button" pButton data-testid="save" [disabled]="saving()" (click)="save()">
+          <i class="pi pi-check" aria-hidden="true"></i>
+          <span class="p-button-label">Save role</span>
         </button>
       }
     </div>
