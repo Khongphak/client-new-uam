@@ -52,6 +52,7 @@
 | [UAM-DEMO-03](items/UAM-DEMO-03.md) | Demo จำลอง error ผ่าน interceptor chain เดียวกับของจริง | ✨ feature | 🟡 **P2** | 67 | 3 | W5 | UAM-DEMO-01, UAM-API-02, UAM-ERR-03 |
 | [UAM-AUT-05](items/UAM-AUT-05.md) | ตัดสิน: Logout ที่ API ล้ม ควรแสดง error dialog ทับหน้า login ไหม | 🎨 design | 🟢 **P3** | 28 | 0 | W5 | UAM-AUT-04 |
 | [UAM-DEMO-04](items/UAM-DEMO-04.md) | Demo: เติมข้อมูล systemType และไอคอน category Systems/Menu ใน demo-api | 🧹 chore | 🟢 **P3** | 28 | 2 | W5 | UAM-DEMO-01 |
+| [UAM-FND-08](items/UAM-FND-08.md) | Toast บนจอ phone 390 ล้นขอบซ้าย (u-toast) | 🐞 bug | 🟢 **P3** | 28 | 2 | W5 | UAM-FND-04 |
 | [UAM-ERR-08](items/UAM-ERR-08.md) | ตัดสินใจ: Try again ของ dialog network/server ให้ replay request (รอผู้ใช้/PM ตัดสิน) | 🎨 design | 🟢 **P3** | 37 | 3 | W5 | UAM-ERR-03 |
 | [UAM-RPT-03](items/UAM-RPT-03.md) | Report: เก็บกวาดหลัง RPT-01 (token, tabpanel/ลูกศร, ยืนยัน dateFrom/dateTo) | 🧹 chore | 🟢 **P3** | 28 | 2 | W5 | UAM-RPT-01 |
 | [UAM-SYS-02](items/UAM-SYS-02.md) | Drawer ของ System (ดู/เพิ่ม/แก้ไข/setup) + รูปแบบ URL สำหรับ deep link | ✨ feature | 🔴 **P0** | 95 | 5 | W6 | UAM-SYS-01, UAM-ERR-03, UAM-QA-01 |

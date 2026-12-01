@@ -65,5 +65,6 @@
 | UAM-ROL-05 | #116 | 9 | Role editor: โหมดแก้ไข (route roles/:id/edit + ปุ่ม Edit role ที่หน้า Role details) |
 | UAM-AUT-04 | #114 | 7 | Logout ไม่ล้าง session (regression จาก AUT-03): เรียก logout API + ล้าง session |
 | UAM-ROL-06 | #125 | 9 | Role editor: โหลดเมนู/ไอคอนครั้งเดียวต่อ system ใช้ร่วมขั้น 2 และ 3 |
+| UAM-FND-08 | #130 | 5 | Toast บนจอ phone 390 ล้นขอบซ้าย (u-toast) |
 | UAM-AUT-05 | #127 | 5 | ตัดสิน: Logout ที่ API ล้ม ควรแสดง error dialog ทับหน้า login ไหม |
 | UAM-DEMO-04 | #126 | 5 | Demo: เติมข้อมูล systemType และไอคอน category Systems/Menu ใน demo-api |
