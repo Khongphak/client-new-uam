@@ -11,7 +11,7 @@ import {
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { createTableView, FILTER_ALL, UTableFooter, UTableToolbar } from '../../shared/table';
+import { createTableView, FILTER_ALL, UTableEmpty, UTableFooter, UTableToolbar } from '../../shared/table';
 import type { TableFilterDef, TableView } from '../../shared/table';
 import { UState } from '../../shared/ui/state';
 import { UStatus } from '../../shared/ui/status';
@@ -69,7 +69,7 @@ const name = (row: SettingRow) => row.name;
 /** System Setting: System / Menu / System to System tables, searched and filtered in the browser. */
 @Component({
   selector: 'app-system-setting-page',
-  imports: [UTableToolbar, UTableFooter, UState, UStatus, SystemDrawer, MenuDrawer, S2SDrawer],
+  imports: [UTableToolbar, UTableEmpty, UTableFooter, UState, UStatus, SystemDrawer, MenuDrawer, S2SDrawer],
   templateUrl: './system-setting-page.html',
   styleUrl: './system-setting-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

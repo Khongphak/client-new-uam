@@ -178,5 +178,27 @@ describe('UserPermissionPage', () => {
   it('shows an empty state when there are no roles yet', async () => {
     const { q } = await open('/setting/users-setting', { roles: () => of([]) });
     expect(q('none-yet')).not.toBeNull();
+    expect(q('empty-add-role')!.getAttribute('href')).toBe('/setting/users-setting/roles/new');
+  });
+
+  it('shows no Add role button in the empty Users state (no add-user route)', async () => {
+    const { q } = await open('/setting/users-setting#users', { users: () => of([]) });
+    expect(q('none-yet')).not.toBeNull();
+    expect(q('empty-add-role')).toBeNull();
+  });
+
+  it('replaces the table with an empty state and Reset filters when search hides every user', async () => {
+    const { harness, el, q } = await open('/setting/users-setting#users');
+    const search = el.querySelector('input[type="search"]') as HTMLInputElement;
+    search.value = 'zzz';
+    search.dispatchEvent(new Event('input'));
+    await harness.fixture.whenStable();
+    expect(el.textContent).toContain('No Data Available');
+    expect(el.textContent).toContain('No user matches');
+    expect(el.querySelector('thead')).toBeNull();
+
+    q('empty-reset')!.click();
+    await harness.fixture.whenStable();
+    expect(el.querySelectorAll('tbody tr').length).toBe(3);
   });
 });

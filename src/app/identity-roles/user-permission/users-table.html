@@ -3,9 +3,7 @@
   <u-table-toolbar [view]="v" searchPlaceholder="Search name, username or email" />
 
   @if (v.total() === 0) {
-    <div class="empty" data-testid="no-match">
-      No user matches. Change the search or reset the filters.
-    </div>
+    <u-table-empty [view]="v" noun="user" data-testid="no-match" />
   } @else {
     <div class="desk">
       <p-table [value]="v.pageRows()" [tableStyle]="{ 'min-width': '60rem' }" data-testid="users-table">

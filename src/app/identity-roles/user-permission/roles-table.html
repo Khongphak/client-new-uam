@@ -3,9 +3,7 @@
   <u-table-toolbar [view]="v" searchPlaceholder="Search role name" />
 
   @if (v.total() === 0) {
-    <div class="empty" data-testid="no-match">
-      No role matches. Change the search or reset the filters.
-    </div>
+    <u-table-empty [view]="v" noun="role" data-testid="no-match" />
   } @else {
     <div class="desk">
       <p-table [value]="v.pageRows()" [tableStyle]="{ 'min-width': '52rem' }" data-testid="roles-table">

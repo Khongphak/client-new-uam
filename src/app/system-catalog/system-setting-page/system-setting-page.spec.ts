@@ -229,10 +229,13 @@ describe('SystemSettingPage', () => {
   });
 
   it('explains an empty result and keeps the counters', async () => {
-    const { q, type } = await render();
+    const { q, type, click } = await render();
     await type('zzz');
     expect(q('empty-result')!.textContent).toContain('No result matches');
     expect(q('count-system')!.textContent!.trim()).toBe('4');
+    expect(q('empty-result')!.textContent).toContain('No Data Available');
+    await click('empty-reset');
+    expect(q('empty-result')).toBeNull();
   });
 
   it('offers a retry when the list cannot be loaded', async () => {
