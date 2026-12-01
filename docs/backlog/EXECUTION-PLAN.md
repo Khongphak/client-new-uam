@@ -66,6 +66,7 @@
 | [UAM-DEMO-03](items/UAM-DEMO-03.md) | Demo จำลอง error ผ่าน interceptor chain เดียวกับของจริง | 3 | 🟡 P2 | UAM-DEMO-01, UAM-API-02, UAM-ERR-03 |
 | [UAM-AUT-05](items/UAM-AUT-05.md) | ตัดสิน: Logout ที่ API ล้ม ควรแสดง error dialog ทับหน้า login ไหม | 0 | 🟢 P3 | UAM-AUT-04 |
 | [UAM-DEMO-04](items/UAM-DEMO-04.md) | Demo: เติมข้อมูล systemType และไอคอน category Systems/Menu ใน demo-api | 2 | 🟢 P3 | UAM-DEMO-01 |
+| [UAM-FND-08](items/UAM-FND-08.md) | Toast บนจอ phone 390 ล้นขอบซ้าย (u-toast) | 2 | 🟢 P3 | UAM-FND-04 |
 | [UAM-ERR-08](items/UAM-ERR-08.md) | ตัดสินใจ: Try again ของ dialog network/server ให้ replay request (รอผู้ใช้/PM ตัดสิน) | 3 | 🟢 P3 | UAM-ERR-03 + คำตัดสิน |
 | [UAM-RPT-03](items/UAM-RPT-03.md) | Report: เก็บกวาดหลัง RPT-01 (token, tabpanel/ลูกศร, ยืนยัน dateFrom/dateTo) | 2 | 🟢 P3 | UAM-RPT-01 |
 

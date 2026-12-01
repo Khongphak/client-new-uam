@@ -37,7 +37,7 @@
   "UAM-USR-06": "todo",
   "UAM-ROL-03": "done",
   "UAM-SYS-05": "todo",
-  "UAM-ROL-04": "todo",
+  "UAM-ROL-04": "done",
   "UAM-ERR-06": "todo",
   "UAM-RSP-01": "todo",
   "UAM-A11Y-01": "todo",
@@ -62,5 +62,6 @@
   "UAM-AUT-04": "done",
   "UAM-DEMO-04": "todo",
   "UAM-AUT-05": "todo",
-  "UAM-ROL-06": "todo"
+  "UAM-ROL-06": "todo",
+  "UAM-FND-08": "todo"
 }
