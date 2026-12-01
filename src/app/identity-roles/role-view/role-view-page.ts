@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ButtonDirective } from 'primeng/button';
 import { forkJoin, map } from 'rxjs';
 
@@ -22,10 +22,21 @@ import { buildRoleMenuView } from './role-view-model';
 
 const BACK_LINK = '/setting/users-setting';
 
-/** Role details (read-only): role information, size stats and the menu/permission tree. */
+/** Role details (read-only): role information, size stats and the menu/permission tree; Edit role opens the editor. */
 @Component({
   selector: 'app-role-view-page',
-  imports: [ButtonDirective, UBack, UFacts, UGroupHead, UMetaIco, UPermRow, UState, UStats, UStatus],
+  imports: [
+    ButtonDirective,
+    RouterLink,
+    UBack,
+    UFacts,
+    UGroupHead,
+    UMetaIco,
+    UPermRow,
+    UState,
+    UStats,
+    UStatus,
+  ],
   templateUrl: './role-view-page.html',
   styleUrl: './role-view-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -40,6 +51,8 @@ export class RoleViewPage {
     const id = Number(this.#params()?.get('id'));
     return Number.isInteger(id) && id > 0 ? id : undefined;
   });
+
+  protected readonly editLink = computed(() => [BACK_LINK, 'roles', this.roleId(), 'edit']);
 
   protected readonly data = rxResource({
     params: () => this.roleId(),

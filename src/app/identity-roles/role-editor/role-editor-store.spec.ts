@@ -1,3 +1,4 @@
+import { RoleMenuItem, RoleRecord } from '../../shared/interfaces';
 import { menuKey, place, ROOT } from './menu-structure';
 import { RoleEditorStore, ROLE_DESCRIPTION_MAX, validateRoleInfo } from './role-editor-store';
 
@@ -129,5 +130,83 @@ describe('RoleEditorStore add-role request (UAM-ROL-04)', () => {
       status: 'Active',
       menus: [{ sortOrder: 1, imageGroupId: 2, menuId: 1, permission: '[add,view]' }],
     });
+  });
+});
+
+describe('RoleEditorStore edit mode (UAM-ROL-05)', () => {
+  const role = {
+    id: 108,
+    systemId: 's1',
+    systemName: 'Claim',
+    roleName: 'Claim Officer',
+    description: null,
+    status: 'Inactive',
+  } as RoleRecord;
+  const item = (over: Partial<RoleMenuItem>): RoleMenuItem => ({
+    roleId: 108,
+    roleMenuId: 1,
+    menuId: 1,
+    parentId: 0,
+    groupName: null,
+    screenName: 'Claims',
+    sortOrder: 1,
+    permission: '[view]',
+    functional: '[add,view]',
+    imageGroupId: 2,
+    groupMenus: [],
+    ...over,
+  });
+  const menus = [{ menuId: 1, screenName: 'Claims', functional: ['add', 'view'], imageId: 2 }];
+
+  it('starts in add mode (no role id)', () => {
+    expect(new RoleEditorStore().roleId()).toBeNull();
+  });
+
+  it('load() fills Role info (null description → empty, status → switch) and the tree', () => {
+    const s = new RoleEditorStore();
+    s.load(role, [item({})]);
+    expect(s.roleId()).toBe(108);
+    expect(s.info()).toEqual({
+      systemId: 's1',
+      roleName: 'Claim Officer',
+      description: '',
+      active: false,
+    });
+    expect(s.structure().items[ROOT]).toEqual([menuKey(1)]);
+    expect(s.permissions()).toEqual({ 1: ['view'] });
+    expect(s.step()).toBe(0);
+  });
+
+  it('only the status "Active" turns the switch on', () => {
+    const s = new RoleEditorStore();
+    s.load({ ...role, status: 'Active' }, []);
+    expect(s.info().active).toBe(true);
+  });
+
+  it('updateRoleRequest() = id + the add-role fields, status from the switch, loaded ids echoed', () => {
+    const s = new RoleEditorStore();
+    s.load(role, [item({})]);
+    s.patchInfo({ roleName: ' Claim Lead ', description: 'd', active: true });
+    s.editPermissions((p) => ({ ...p, 1: ['add', 'view'] }));
+    expect(s.updateRoleRequest(menus)).toEqual({
+      id: 108,
+      systemId: 's1',
+      roleName: 'Claim Lead',
+      description: 'd',
+      status: 'Active',
+      menus: [
+        {
+          sortOrder: 1,
+          imageGroupId: 2,
+          roleId: 108,
+          roleMenuId: 1,
+          parentId: 0,
+          menuId: 1,
+          permission: '[add,view]',
+        },
+      ],
+    });
+    s.patchInfo({ active: false });
+    expect(s.updateRoleRequest(menus).status).toBe('Inactive');
   });
 });

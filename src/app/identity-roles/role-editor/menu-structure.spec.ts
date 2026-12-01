@@ -1,4 +1,6 @@
-import { toMenusPayload } from '../api/role-menu-tree';
+import { fixtures } from '../../../testing/fixtures';
+import { RoleMenuItem } from '../../shared/interfaces';
+import { fromRoleMenuItems, toMenusPayload } from '../api/role-menu-tree';
 import {
   addGroup,
   canPlace,
@@ -7,6 +9,7 @@ import {
   destinations,
   dropTarget,
   emptyStructure,
+  fromTree,
   menuCount,
   menuKey,
   MenuOption,
@@ -258,5 +261,79 @@ describe('menu-structure: dropTarget (drag and drop)', () => {
     const o = addGroup(s, ROOT, { name: 'Other', imageGroupId: 1 });
     expect(dropTarget(o.structure, o.key!, rowOf(o.structure, 'g2'), 'bottom')).toBeNull();
     expect(dropTarget(o.structure, o.key!, rowOf(o.structure, m(3)), 'top')).toBeNull(); // m3 sits inside level-2 g2
+  });
+});
+
+describe('menu-structure: fromTree (UAM-ROL-05 edit mode)', () => {
+  const loaded = fromRoleMenuItems(
+    fixtures['get-role-menu-by-role-id.response'].data as unknown as RoleMenuItem[],
+  );
+  const offered: MenuOption[] = [
+    { menuId: 1, screenName: 'Example Screen', functional: ['add', 'view', 'edit'], imageId: 2 },
+  ];
+  const leaf = (menuId: number, permission: string[] = []) =>
+    ({ kind: 'menu', imageGroupId: 1, menuId, screenName: 'M', permission, functional: [] }) as const;
+
+  it('rebuilds groups, menus and granted functions from the loaded tree', () => {
+    const { structure, permissions } = fromTree(loaded);
+    expect(structure.items[ROOT]).toEqual(['g1']);
+    expect(structure.groups['g1']).toEqual({ name: 'Group A', imageGroupId: 69 });
+    expect(structure.items['g1']).toEqual([menuKey(1)]);
+    expect(structure.seq).toBe(2);
+    expect(permissions).toEqual({ 1: ['add', 'view'] });
+  });
+
+  it('keeps nesting and the order of the server tree', () => {
+    const { structure } = fromTree([
+      leaf(7),
+      {
+        kind: 'group',
+        imageGroupId: 3,
+        groupName: 'Outer',
+        children: [{ kind: 'group', imageGroupId: 4, groupName: 'Inner', children: [] }, leaf(8)],
+      },
+    ]);
+    expect(structure.items).toEqual({ [ROOT]: [menuKey(7), 'g1'], g1: ['g2', menuKey(8)], g2: [] });
+    expect(depthOf(structure, 'g2')).toBe(2);
+  });
+
+  it('round-trips: saving the loaded role unchanged echoes the server ids', () => {
+    const { structure, permissions, ids } = fromTree(loaded);
+    expect(toMenusPayload(toTree(structure, offered, permissions, ids))).toEqual([
+      {
+        sortOrder: 1,
+        imageGroupId: 69,
+        roleId: 108,
+        roleMenuId: 2,
+        parentId: 0,
+        groupName: 'Group A',
+        groupMenus: [
+          {
+            sortOrder: 2,
+            imageGroupId: 2,
+            roleId: 108,
+            roleMenuId: 3,
+            parentId: 2,
+            menuId: 1,
+            permission: '[add,view]',
+          },
+        ],
+      },
+    ]);
+  });
+
+  it('a group added in the editor carries no server ids', () => {
+    const { structure, permissions, ids } = fromTree(loaded);
+    const added = addGroup(structure, ROOT, { name: 'New', imageGroupId: 5 }).structure;
+    const s = place(added, menuKey(1), 'g2', 0);
+    const { groupMenus, ...group } = toMenusPayload(toTree(s, offered, permissions, ids))[1];
+    expect(group).toEqual({ sortOrder: 2, imageGroupId: 5, groupName: 'New' });
+    expect(groupMenus?.[0].roleMenuId).toBe(3);
+  });
+
+  it('keeps only the first copy when a menu appears twice', () => {
+    const { structure, permissions } = fromTree([leaf(7, ['view']), leaf(7, ['add'])]);
+    expect(structure.items[ROOT]).toEqual([menuKey(7)]);
+    expect(permissions).toEqual({ 7: ['view'] });
   });
 });

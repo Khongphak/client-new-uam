@@ -1,4 +1,4 @@
-import { MenuTreeNode } from '../api/role-menu-tree';
+import { MenuNode, MenuTreeNode } from '../api/role-menu-tree';
 
 /**
  * Pure domain model of the Role editor's "Menus & groups" step (no Angular).
@@ -222,20 +222,74 @@ export type Permissions = Readonly<Record<number, readonly string[]>>;
 export const grantedFor = (p: Permissions, menu: MenuOption): string[] =>
   menu.functional.filter((f) => (p[menu.menuId] ?? []).includes(f));
 
-/** → the editor tree of `role-menu-tree` (then `toMenusPayload`). Menus no longer offered are skipped. */
-export function toTree(s: MenuStructure, menus: readonly MenuOption[], permissions: Permissions = {}): MenuTreeNode[] {
+/** Server ids of a node loaded for editing (`get-roleMenu-byRoleId`), echoed back by `update-role`. */
+export type ServerIds = Pick<MenuNode, 'roleId' | 'roleMenuId' | 'parentId'>;
+/** Server ids per structure key; a node added in the editor has none. */
+export type ServerIdMap = Readonly<Record<string, ServerIds>>;
+
+/** A loaded role's tree (`fromRoleMenuItems`) → the editor's structure, granted functions and server ids. */
+export function fromTree(tree: readonly MenuTreeNode[]): {
+  structure: MenuStructure;
+  permissions: Permissions;
+  ids: ServerIdMap;
+} {
+  const groups: Record<string, GroupMeta> = {};
+  const items: Record<string, string[]> = { [ROOT]: [] };
+  const permissions: Record<number, readonly string[]> = {};
+  const ids: Record<string, ServerIds> = {};
+  let seq = 1;
+  const walk = (nodes: readonly MenuTreeNode[], into: string): void => {
+    for (const node of nodes) {
+      let key: string;
+      if (node.kind === 'group') {
+        key = `g${seq++}`;
+        groups[key] = { name: node.groupName, imageGroupId: node.imageGroupId };
+        items[key] = [];
+      } else {
+        key = menuKey(node.menuId);
+        if (node.menuId in permissions) continue; // a menu can only be used once
+        permissions[node.menuId] = node.permission;
+      }
+      items[into].push(key);
+      ids[key] = { roleId: node.roleId, roleMenuId: node.roleMenuId, parentId: node.parentId };
+      if (node.kind === 'group') walk(node.children, key);
+    }
+  };
+  walk(tree, ROOT);
+  return { structure: { groups, items, seq }, permissions, ids };
+}
+
+/**
+ * → the editor tree of `role-menu-tree` (then `toMenusPayload`). Menus no longer offered are skipped.
+ * `ids` (edit mode) puts back the server ids of loaded nodes.
+ */
+export function toTree(
+  s: MenuStructure,
+  menus: readonly MenuOption[],
+  permissions: Permissions = {},
+  ids: ServerIdMap = {},
+): MenuTreeNode[] {
   const byId = new Map(menus.map((m) => [m.menuId, m]));
   const build = (place: string): MenuTreeNode[] =>
     s.items[place].flatMap((key): MenuTreeNode[] => {
       if (isGroupKey(key)) {
         const g = s.groups[key];
-        return [{ kind: 'group', imageGroupId: g.imageGroupId, groupName: g.name, children: build(key) }];
+        return [
+          {
+            kind: 'group',
+            ...ids[key],
+            imageGroupId: g.imageGroupId,
+            groupName: g.name,
+            children: build(key),
+          },
+        ];
       }
       const menu = byId.get(menuIdOf(key));
       return menu
         ? [
             {
               kind: 'menu',
+              ...ids[key],
               imageGroupId: menu.imageId,
               menuId: menu.menuId,
               screenName: menu.screenName,
