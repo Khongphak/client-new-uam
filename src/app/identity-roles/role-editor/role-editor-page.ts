@@ -7,7 +7,6 @@ import { map, switchMap } from 'rxjs';
 
 import { parseListString } from '../../shared/list-string';
 import { UBack } from '../../shared/ui';
-import { USwitchRow } from '../../shared/ui/switch-row';
 import { UToastService } from '../../shared/ui/toast';
 import { MenuScreenApi } from '../../system-catalog/api/menu-screen-api';
 import { SystemApi } from '../../system-catalog/api/system-api';
@@ -23,7 +22,7 @@ import { ROLE_DESCRIPTION_MAX, ROLE_STEPS, RoleEditorStore } from './role-editor
  */
 @Component({
   selector: 'app-role-editor-page',
-  imports: [ButtonDirective, MenuStructureStep, PermissionsStep, RouterLink, Steps, UBack, USwitchRow],
+  imports: [ButtonDirective, MenuStructureStep, PermissionsStep, RouterLink, Steps, UBack],
   providers: [RoleEditorStore],
   templateUrl: './role-editor-page.html',
   styleUrl: './role-editor-page.scss',

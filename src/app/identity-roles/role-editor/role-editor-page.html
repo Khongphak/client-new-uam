@@ -97,13 +97,6 @@
               <span class="err" role="alert">{{ err.description }}</span>
             }
           </div>
-          <u-switch-row
-            class="wide"
-            label="Active"
-            hint="An inactive role can’t be given to users. People who have it lose its menus."
-            [checked]="info.active"
-            (checkedChange)="store.patchInfo({ active: $event })"
-          />
         </div>
       </section>
     }
