@@ -3,7 +3,7 @@
     <div class="phead-top">
       <u-back link="/setting/users-setting" fragment="roles" label="Back to User & Permission" />
       <div class="phead-title">
-        <h1>{{ store.info().roleName.trim() || 'New role' }}</h1>
+        <h1>{{ store.info().roleName.trim() || (editing() ? 'Edit role' : 'New role') }}</h1>
         @if (systemName(); as name) {
           <p class="sub">{{ name }}</p>
         }
@@ -38,106 +38,145 @@
 </div>
 
 <div class="content">
-  @switch (store.step()) {
-    @case (0) {
-      @let info = store.info();
-      @let err = store.shownErrors();
-      <section class="card" aria-label="Role information" data-testid="step-info">
-        <div class="form-grid">
-          <div class="field">
-            <label for="role-system">System <span class="req">*</span></label>
-            <select
-              id="role-system"
-              class="p-inputtext p-component"
-              data-testid="role-system"
-              [attr.aria-invalid]="err.systemId ? 'true' : null"
-              [attr.aria-describedby]="err.systemId ? 'role-system-err' : 'role-system-hint'"
-              (change)="store.patchInfo({ systemId: value($event) })"
-            >
-              <option value="" [selected]="!info.systemId">Select a system</option>
-              @for (s of systems.value(); track s.id) {
-                <option [value]="s.id" [selected]="s.id === info.systemId">{{ s.name }}</option>
-              }
-            </select>
-            @if (err.systemId) {
-              <span id="role-system-err" class="err" role="alert" data-testid="err-system">{{ err.systemId }}</span>
-            } @else {
-              <span id="role-system-hint" class="hint">Can’t be changed after the role is saved.</span>
-            }
-          </div>
-          <div class="field">
-            <label for="role-name">Role name <span class="req">*</span></label>
-            <input
-              id="role-name"
-              class="p-inputtext p-component"
-              data-testid="role-name"
-              autocomplete="off"
-              [value]="info.roleName"
-              [attr.aria-invalid]="err.roleName ? 'true' : null"
-              [attr.aria-describedby]="err.roleName ? 'role-name-err' : null"
-              (input)="store.patchInfo({ roleName: value($event) })"
-            />
-            @if (err.roleName) {
-              <span id="role-name-err" class="err" role="alert" data-testid="err-name">{{ err.roleName }}</span>
-            }
-          </div>
-          <div class="field wide">
-            <label for="role-desc">Description</label>
-            <textarea
-              id="role-desc"
-              class="p-inputtext p-component"
-              data-testid="role-description"
-              rows="3"
-              [value]="info.description"
-              [attr.maxlength]="descriptionMax"
-              [attr.aria-invalid]="err.description ? 'true' : null"
-              (input)="store.patchInfo({ description: value($event) })"
-            ></textarea>
-            @if (err.description) {
-              <span class="err" role="alert">{{ err.description }}</span>
-            }
-          </div>
-        </div>
-      </section>
-    }
-    @case (1) {
-      <app-menu-structure-step data-testid="step-menus" />
-    }
-    @default {
-      <app-permissions-step data-testid="step-permissions" />
-    }
-  }
-
-  <div class="savebar">
-    <div class="actions">
-      @if (isFirst()) {
-        <a pButton severity="secondary" routerLink="/setting/users-setting" fragment="roles" data-testid="cancel">
-          <span class="p-button-label">Cancel</span>
-        </a>
-      } @else {
-        <button
-          type="button"
-          pButton
-          severity="secondary"
-          data-testid="back"
-          [disabled]="saving()"
-          (click)="store.back()"
+  @if (!ready()) {
+    @if (notFound()) {
+      <div class="card" data-testid="role-not-found">
+        <u-state
+          kind="empty"
+          icon="pi-id-card"
+          heading="We couldn’t find this role"
+          message="It may have been removed. Go back to the list and pick another role."
+        />
+      </div>
+    } @else if (loadFailed()) {
+      <div class="card" data-testid="load-error">
+        <u-state
+          kind="error"
+          heading="We couldn’t load this role"
+          message="The server didn’t answer. Try again. If it keeps happening, contact IT Support."
         >
-          <i class="pi pi-arrow-left" aria-hidden="true"></i>
-          <span class="p-button-label">Back</span>
-        </button>
+          <button pButton uStateActions type="button" data-testid="retry-btn" (click)="reload()">
+            <i class="pi pi-refresh" aria-hidden="true"></i>
+            <span>Try again</span>
+          </button>
+        </u-state>
+      </div>
+    } @else {
+      <div class="card" data-testid="role-loading"><u-state kind="loading" [rows]="5" /></div>
+    }
+  } @else {
+    @switch (store.step()) {
+      @case (0) {
+        @let info = store.info();
+        @let err = store.shownErrors();
+        <section class="card" aria-label="Role information" data-testid="step-info">
+          <div class="form-grid">
+            <div class="field">
+              <label for="role-system">System <span class="req">*</span></label>
+              <select
+                id="role-system"
+                class="p-inputtext p-component"
+                data-testid="role-system"
+                [disabled]="editing()"
+                [attr.aria-invalid]="err.systemId ? 'true' : null"
+                [attr.aria-describedby]="err.systemId ? 'role-system-err' : 'role-system-hint'"
+                (change)="store.patchInfo({ systemId: value($event) })"
+              >
+                <option value="" [selected]="!info.systemId">Select a system</option>
+                @for (s of systems.value(); track s.id) {
+                  <option [value]="s.id" [selected]="s.id === info.systemId">{{ s.name }}</option>
+                }
+              </select>
+              @if (err.systemId) {
+                <span id="role-system-err" class="err" role="alert" data-testid="err-system">{{ err.systemId }}</span>
+              } @else {
+                <span id="role-system-hint" class="hint">Can’t be changed after the role is saved.</span>
+              }
+            </div>
+            <div class="field">
+              <label for="role-name">Role name <span class="req">*</span></label>
+              <input
+                id="role-name"
+                class="p-inputtext p-component"
+                data-testid="role-name"
+                autocomplete="off"
+                [value]="info.roleName"
+                [attr.aria-invalid]="err.roleName ? 'true' : null"
+                [attr.aria-describedby]="err.roleName ? 'role-name-err' : null"
+                (input)="store.patchInfo({ roleName: value($event) })"
+              />
+              @if (err.roleName) {
+                <span id="role-name-err" class="err" role="alert" data-testid="err-name">{{ err.roleName }}</span>
+              }
+            </div>
+            <div class="field wide">
+              <label for="role-desc">Description</label>
+              <textarea
+                id="role-desc"
+                class="p-inputtext p-component"
+                data-testid="role-description"
+                rows="3"
+                [value]="info.description"
+                [attr.maxlength]="descriptionMax"
+                [attr.aria-invalid]="err.description ? 'true' : null"
+                (input)="store.patchInfo({ description: value($event) })"
+              ></textarea>
+              @if (err.description) {
+                <span class="err" role="alert">{{ err.description }}</span>
+              }
+            </div>
+            @if (editing()) {
+              <u-switch-row
+                class="wide"
+                data-testid="role-active"
+                label="Active"
+                hint="An inactive role can’t be given to users. People who have it lose its menus."
+                [checked]="info.active"
+                (checkedChange)="store.patchInfo({ active: $event })"
+              />
+            }
+          </div>
+        </section>
       }
-      @if (!isLast()) {
-        <button type="button" pButton data-testid="next" (click)="store.next()">
-          <span class="p-button-label">Next: {{ nextLabel() }}</span>
-          <i class="pi pi-arrow-right" aria-hidden="true"></i>
-        </button>
-      } @else {
-        <button type="button" pButton data-testid="save" [disabled]="saving()" (click)="save()">
-          <i class="pi pi-check" aria-hidden="true"></i>
-          <span class="p-button-label">Save role</span>
-        </button>
+      @case (1) {
+        <app-menu-structure-step data-testid="step-menus" />
       }
+      @default {
+        <app-permissions-step data-testid="step-permissions" />
+      }
+    }
+
+    <div class="savebar">
+      <div class="actions">
+        @if (isFirst()) {
+          <a pButton severity="secondary" routerLink="/setting/users-setting" fragment="roles" data-testid="cancel">
+            <span class="p-button-label">Cancel</span>
+          </a>
+        } @else {
+          <button
+            type="button"
+            pButton
+            severity="secondary"
+            data-testid="back"
+            [disabled]="saving()"
+            (click)="store.back()"
+          >
+            <i class="pi pi-arrow-left" aria-hidden="true"></i>
+            <span class="p-button-label">Back</span>
+          </button>
+        }
+        @if (!isLast()) {
+          <button type="button" pButton data-testid="next" (click)="store.next()">
+            <span class="p-button-label">Next: {{ nextLabel() }}</span>
+            <i class="pi pi-arrow-right" aria-hidden="true"></i>
+          </button>
+        } @else {
+          <button type="button" pButton data-testid="save" [disabled]="saving()" (click)="save()">
+            <i class="pi pi-check" aria-hidden="true"></i>
+            <span class="p-button-label">Save role</span>
+          </button>
+        }
+      </div>
     </div>
-  </div>
+  }
 </div>

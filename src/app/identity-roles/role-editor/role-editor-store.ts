@@ -1,8 +1,22 @@
 import { computed, Injectable, signal } from '@angular/core';
 
-import { AddRoleRequest } from '../../shared/interfaces';
-import { toAddRoleRequest } from '../api/role-mapper';
-import { emptyStructure, MenuOption, MenuStructure, Permissions, toTree } from './menu-structure';
+import {
+  AddRoleRequest,
+  RoleMenuItem,
+  RoleRecord,
+  UpdateRoleRequest,
+} from '../../shared/interfaces';
+import { RoleFormValue, toAddRoleRequest, toUpdateRoleRequest } from '../api/role-mapper';
+import { fromRoleMenuItems } from '../api/role-menu-tree';
+import {
+  emptyStructure,
+  fromTree,
+  MenuOption,
+  MenuStructure,
+  Permissions,
+  ServerIdMap,
+  toTree,
+} from './menu-structure';
 
 export const ROLE_STEPS = ['Role info', 'Menus & groups', 'Permissions'] as const;
 /** The Role info textarea allows 250 characters (artboard RoleEditor). */
@@ -31,6 +45,10 @@ export function validateRoleInfo(info: RoleInfo): RoleInfoErrors {
 @Injectable()
 export class RoleEditorStore {
   readonly step = signal(0);
+  /** Id of the role being edited; null = Add role. */
+  readonly roleId = signal<number | null>(null);
+  /** Server ids of the loaded nodes per structure key (edit mode). */
+  readonly #ids = signal<ServerIdMap>({});
   readonly info = signal<RoleInfo>({ systemId: '', roleName: '', description: '', active: true });
 
   /** The single menu structure of step 2. Menus belong to the chosen system, so it restarts when the system changes. */
@@ -61,15 +79,39 @@ export class RoleEditorStore {
     this.permissions.update(edit);
   }
 
+  /** Edit mode: start from a saved role (`get-role`) and its menu tree (`get-roleMenu-byRoleId`). */
+  load(role: RoleRecord, items: readonly RoleMenuItem[]): void {
+    const { structure, permissions, ids } = fromTree(fromRoleMenuItems(items));
+    this.roleId.set(role.id);
+    this.info.set({
+      systemId: role.systemId,
+      roleName: role.roleName,
+      description: role.description ?? '',
+      active: role.status === 'Active',
+    });
+    this.structure.set(structure);
+    this.permissions.set(permissions);
+    this.#ids.set(ids);
+  }
+
   /** Body of `add-role` from the current state. `menus` = what the system offers now; any other menu is left out. */
   addRoleRequest(menus: readonly MenuOption[]): AddRoleRequest {
+    return toAddRoleRequest(this.#form(menus));
+  }
+
+  /** Body of `update-role` (edit mode): the add-role fields + `id`, status from the Active switch. */
+  updateRoleRequest(menus: readonly MenuOption[]): UpdateRoleRequest {
+    return toUpdateRoleRequest(this.roleId() ?? 0, this.#form(menus), this.info().active);
+  }
+
+  #form(menus: readonly MenuOption[]): RoleFormValue {
     const { systemId, roleName, description } = this.info();
-    return toAddRoleRequest({
+    return {
       systemId,
       roleName,
       description,
-      menus: toTree(this.structure(), menus, this.permissions()),
-    });
+      menus: toTree(this.structure(), menus, this.permissions(), this.#ids()),
+    };
   }
 
   /** Next step; false (and errors shown) when Role info is not valid yet, or already on the last step. */

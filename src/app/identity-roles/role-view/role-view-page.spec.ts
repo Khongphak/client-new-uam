@@ -82,13 +82,31 @@ describe('RoleViewPage', () => {
     expect(text()).toContain('Register and update claims');
   });
 
-  it('renders menus read-only with ungranted functions crossed out and no edit control', async () => {
+  it('renders menus read-only with ungranted functions crossed out and no form controls', async () => {
     const { el, text } = await open('/setting/users-setting/roles/7');
     expect(text()).toContain('Top level (no group)');
     expect(text()).toContain('Claims');
     const off = [...el.querySelectorAll('u-chip.is-off')].map((c) => c.textContent?.trim());
     expect(off).toEqual(['Export', 'Edit']);
     expect(el.querySelectorAll('input, button, textarea, select').length).toBe(0);
+  });
+
+  it('Edit role opens the editor of this role (UAM-ROL-05)', async () => {
+    const { el } = await open('/setting/users-setting/roles/7');
+    const edit = el.querySelector<HTMLAnchorElement>('[data-testid="edit-role"]')!;
+    expect(edit.textContent).toContain('Edit role');
+    expect(edit.getAttribute('href')).toBe('/setting/users-setting/roles/7/edit');
+  });
+
+  it('routes roles/:id/edit to the role editor behind the same guard as roles/new', async () => {
+    const shell = routes.find((r) => r.path === '')!;
+    const find = (path: string) => shell.children!.find((r) => r.path === path)!;
+    const edit = find('setting/users-setting/roles/:id/edit');
+    const add = find('setting/users-setting/roles/new');
+    expect(edit.canActivate?.length).toBe(1);
+    expect(await (edit.loadComponent as () => Promise<unknown>)()).toBe(
+      await (add.loadComponent as () => Promise<unknown>)(),
+    );
   });
 
   it('links back to the Roles tab', async () => {
@@ -100,6 +118,7 @@ describe('RoleViewPage', () => {
   it('shows not found for an unknown role or a bad id', async () => {
     const empty = await open('/setting/users-setting/roles/9', { getById: () => of([]) });
     expect(empty.el.querySelector('[data-testid="role-not-found"]')).not.toBeNull();
+    expect(empty.el.querySelector('[data-testid="edit-role"]')).toBeNull();
     TestBed.resetTestingModule();
     const bad = await open('/setting/users-setting/roles/abc');
     expect(bad.el.querySelector('[data-testid="role-not-found"]')).not.toBeNull();

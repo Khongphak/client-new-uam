@@ -12,6 +12,12 @@
         <h1>Role details</h1>
       }
     </div>
+    @if (loaded()) {
+      <a pButton class="edit" data-testid="edit-role" [routerLink]="editLink()">
+        <i class="pi pi-pencil" aria-hidden="true"></i>
+        <span>Edit role</span>
+      </a>
+    }
   </div>
 </div>
 
@@ -54,7 +60,11 @@
           <p class="hint">{{ summary() }}</p>
         </div>
         @for (s of v.menu.sections; track $index) {
-          <div class="card group" [style.margin-left.rem]="s.depth * 1.5" data-testid="menu-section">
+          <div
+            class="card group"
+            [style.margin-left.rem]="s.depth * 1.5"
+            data-testid="menu-section"
+          >
             <u-group-head
               [title]="s.path ?? 'Top level (no group)'"
               [icon]="s.path === null ? 'pi-home' : 'pi-folder-open'"

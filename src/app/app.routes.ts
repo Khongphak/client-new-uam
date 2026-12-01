@@ -60,6 +60,13 @@ export const routes: Routes = [
           import('./identity-roles/role-editor/role-editor-page').then((m) => m.RoleEditorPage),
       },
       {
+        path: 'setting/users-setting/roles/:id/edit',
+        title: 'Edit role · UAM',
+        canActivate: [roleGuard(ACCESS_POLICY['user-permission'])],
+        loadComponent: () =>
+          import('./identity-roles/role-editor/role-editor-page').then((m) => m.RoleEditorPage),
+      },
+      {
         path: 'setting/users-setting/users/:id/edit',
         title: 'Edit user · UAM',
         canActivate: [roleGuard(ACCESS_POLICY['user-permission'])],
