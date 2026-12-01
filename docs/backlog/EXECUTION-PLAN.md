@@ -64,6 +64,8 @@
 | [UAM-SHL-03](items/UAM-SHL-03.md) | กติกาของ route `/setting` (เด้งไปหน้าลูกแรกที่มีสิทธิ์) | 2 | 🟡 P2 | UAM-SHL-02 |
 | [UAM-RPT-02](items/UAM-RPT-02.md) | Report: แจ้งผู้ใช้เมื่อดาวน์โหลดไม่สำเร็จ (toast) | 1 | 🟢 P3 | UAM-RPT-01, UAM-FND-04 |
 | [UAM-DEMO-03](items/UAM-DEMO-03.md) | Demo จำลอง error ผ่าน interceptor chain เดียวกับของจริง | 3 | 🟡 P2 | UAM-DEMO-01, UAM-API-02, UAM-ERR-03 |
+| [UAM-AUT-05](items/UAM-AUT-05.md) | ตัดสิน: Logout ที่ API ล้ม ควรแสดง error dialog ทับหน้า login ไหม | 0 | 🟢 P3 | UAM-AUT-04 |
+| [UAM-DEMO-04](items/UAM-DEMO-04.md) | Demo: เติมข้อมูล systemType และไอคอน category Systems/Menu ใน demo-api | 2 | 🟢 P3 | UAM-DEMO-01 |
 | [UAM-ERR-08](items/UAM-ERR-08.md) | ตัดสินใจ: Try again ของ dialog network/server ให้ replay request (รอผู้ใช้/PM ตัดสิน) | 3 | 🟢 P3 | UAM-ERR-03 + คำตัดสิน |
 | [UAM-RPT-03](items/UAM-RPT-03.md) | Report: เก็บกวาดหลัง RPT-01 (token, tabpanel/ลูกศร, ยืนยัน dateFrom/dateTo) | 2 | 🟢 P3 | UAM-RPT-01 |
 
@@ -107,6 +109,7 @@
 |---|---|---|---|---|
 | [UAM-ROL-04](items/UAM-ROL-04.md) | Role editor: บันทึก/แมป payload + ตรวจ regression | 3 | 🟠 P1 | UAM-ROL-03, UAM-QA-01 |
 | [UAM-ROL-05](items/UAM-ROL-05.md) | Role editor: โหมดแก้ไข (route roles/:id/edit + ปุ่ม Edit role ที่หน้า Role details) | 5 | 🟡 P2 | UAM-ROL-03, UAM-USR-02 |
+| [UAM-ROL-06](items/UAM-ROL-06.md) | Role editor: โหลดเมนู/ไอคอนครั้งเดียวต่อ system ใช้ร่วมขั้น 2 และ 3 | 2 | 🟢 P3 | UAM-ROL-03 |
 
 ## 🌊 Wave 10
 

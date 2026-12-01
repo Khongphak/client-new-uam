@@ -50,6 +50,8 @@
 | [UAM-SHL-03](items/UAM-SHL-03.md) | กติกาของ route `/setting` (เด้งไปหน้าลูกแรกที่มีสิทธิ์) | ✨ feature | 🟡 **P2** | 58 | 2 | W5 | UAM-SHL-02 |
 | [UAM-RPT-02](items/UAM-RPT-02.md) | Report: แจ้งผู้ใช้เมื่อดาวน์โหลดไม่สำเร็จ (toast) | ✨ feature | 🟢 **P3** | 49 | 1 | W5 | UAM-RPT-01, UAM-FND-04 |
 | [UAM-DEMO-03](items/UAM-DEMO-03.md) | Demo จำลอง error ผ่าน interceptor chain เดียวกับของจริง | ✨ feature | 🟡 **P2** | 67 | 3 | W5 | UAM-DEMO-01, UAM-API-02, UAM-ERR-03 |
+| [UAM-AUT-05](items/UAM-AUT-05.md) | ตัดสิน: Logout ที่ API ล้ม ควรแสดง error dialog ทับหน้า login ไหม | 🎨 design | 🟢 **P3** | 28 | 0 | W5 | UAM-AUT-04 |
+| [UAM-DEMO-04](items/UAM-DEMO-04.md) | Demo: เติมข้อมูล systemType และไอคอน category Systems/Menu ใน demo-api | 🧹 chore | 🟢 **P3** | 28 | 2 | W5 | UAM-DEMO-01 |
 | [UAM-ERR-08](items/UAM-ERR-08.md) | ตัดสินใจ: Try again ของ dialog network/server ให้ replay request (รอผู้ใช้/PM ตัดสิน) | 🎨 design | 🟢 **P3** | 37 | 3 | W5 | UAM-ERR-03 |
 | [UAM-RPT-03](items/UAM-RPT-03.md) | Report: เก็บกวาดหลัง RPT-01 (token, tabpanel/ลูกศร, ยืนยัน dateFrom/dateTo) | 🧹 chore | 🟢 **P3** | 28 | 2 | W5 | UAM-RPT-01 |
 | [UAM-SYS-02](items/UAM-SYS-02.md) | Drawer ของ System (ดู/เพิ่ม/แก้ไข/setup) + รูปแบบ URL สำหรับ deep link | ✨ feature | 🔴 **P0** | 95 | 5 | W6 | UAM-SYS-01, UAM-ERR-03, UAM-QA-01 |
@@ -73,6 +75,7 @@
 | [UAM-SYS-05](items/UAM-SYS-05.md) | ถอด route action ของ System Setting ทั้ง 10 ตัว + redirect ลิงก์เก่า | 🧹 chore | 🟢 **P3** | 48 | 2 | W8 | UAM-SYS-02, UAM-SYS-03, UAM-SYS-04, UAM-ERR-04 |
 | [UAM-ROL-04](items/UAM-ROL-04.md) | Role editor: บันทึก/แมป payload + ตรวจ regression | 🧪 test | 🟠 **P1** | 77 | 3 | W9 | UAM-ROL-03, UAM-QA-01 |
 | [UAM-ROL-05](items/UAM-ROL-05.md) | Role editor: โหมดแก้ไข (route roles/:id/edit + ปุ่ม Edit role ที่หน้า Role details) | ✨ feature | 🟡 **P2** | 62 | 5 | W9 | UAM-ROL-03, UAM-USR-02 |
+| [UAM-ROL-06](items/UAM-ROL-06.md) | Role editor: โหลดเมนู/ไอคอนครั้งเดียวต่อ system ใช้ร่วมขั้น 2 และ 3 | 🧹 chore | 🟢 **P3** | 28 | 2 | W9 | UAM-ROL-03 |
 | [UAM-RSP-01](items/UAM-RSP-01.md) | Responsive/phone (390px) ของทุกหน้าหลัก | ✨ feature | 🟡 **P2** | 65 | 5 | W10 | UAM-AUT-01, UAM-AUT-02, UAM-HOM-01, UAM-SYS-05, UAM-USR-06, UAM-ROL-04, UAM-RPT-01 |
 | [UAM-ERR-06](items/UAM-ERR-06.md) | ข้อผิดพลาดชื่อซ้ำ 40301 (ALREADY_EXISTED) ใน System drawer และ Role editor | ✨ feature | 🟢 **P3** | 48 | 2 | W10 | UAM-DSN-01, UAM-SYS-02, UAM-ROL-04 |
 | [UAM-A11Y-01](items/UAM-A11Y-01.md) | Accessibility audit บน Angular จริง (WCAG 2.1 AA) | 🧪 test | 🟡 **P2** | 57 | 3 | W11 | UAM-RSP-01 |
