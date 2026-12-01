@@ -64,3 +64,6 @@
 | UAM-OPS-03 | #103 | 0 | ng test ไม่ออกหลังรันเสร็จเมื่อคอมโพเนนต์มี styles (CI build-test ค้าง) |
 | UAM-ROL-05 | #116 | 9 | Role editor: โหมดแก้ไข (route roles/:id/edit + ปุ่ม Edit role ที่หน้า Role details) |
 | UAM-AUT-04 | #114 | 7 | Logout ไม่ล้าง session (regression จาก AUT-03): เรียก logout API + ล้าง session |
+| UAM-ROL-06 | #125 | 9 | Role editor: โหลดเมนู/ไอคอนครั้งเดียวต่อ system ใช้ร่วมขั้น 2 และ 3 |
+| UAM-AUT-05 | #127 | 5 | ตัดสิน: Logout ที่ API ล้ม ควรแสดง error dialog ทับหน้า login ไหม |
+| UAM-DEMO-04 | #126 | 5 | Demo: เติมข้อมูล systemType และไอคอน category Systems/Menu ใน demo-api |

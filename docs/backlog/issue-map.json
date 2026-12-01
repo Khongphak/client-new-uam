@@ -58,5 +58,8 @@
   "UAM-ERR-09": 106,
   "UAM-OPS-03": 103,
   "UAM-ROL-05": 116,
-  "UAM-AUT-04": 114
+  "UAM-AUT-04": 114,
+  "UAM-DEMO-04": 126,
+  "UAM-AUT-05": 127,
+  "UAM-ROL-06": 125
 }

@@ -1,0 +1,92 @@
+[
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-005",
+  "step": "1 enter Permissions",
+  "expected": "one table; function columns from menus (add,view,edit = 3)",
+  "actual": "tables=1 heads=[\"Menu\",\"add\",\"view\",\"edit\"] hint=\"3 functions. A menu only offers the ones it has. Tick a header to give that function to every menu.\" scrollW=1440/clientW=1440",
+  "pass": true,
+  "shot": "desktop1440-step1-enter.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-005",
+  "step": "2 column header Select all (view)",
+  "expected": "every menu that has view is checked; other functions untouched",
+  "actual": "view cells perm-cell-3-view:true, perm-cell-4-view:true ; others perm-cell-3-add:false, perm-cell-3-edit:false ; header checked=true partial(minus-icon)=false",
+  "pass": true,
+  "shot": "desktop1440-step2-col-view.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-005",
+  "step": "3 group Select all (G1)",
+  "expected": "all cells of G1 menus checked; other group unchanged",
+  "actual": "before group click (view column on): false/true/false/true ; after G1 select all: perm-cell-3-add:true, perm-cell-3-view:true, perm-cell-3-edit:true, perm-cell-4-view:true ; rows: Example Screen | checked=true,true,true // Report Screen – – | checked=true ; group header checked=true partial(minus-icon)=false ; root header checked=true partial(minus-icon)=false",
+  "pass": true,
+  "shot": "desktop1440-step3-group-all.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-005",
+  "step": "4 untick one cell (perm-cell-3-view)",
+  "expected": "group Select all and the column Select all become partial/unchecked",
+  "actual": "group perm-group-g1: checked=false partial(minus-icon)=true ; col view: checked=false partial(minus-icon)=true ; col add: checked=true partial(minus-icon)=false ; col edit: checked=true partial(minus-icon)=false ; root group: checked=true partial(minus-icon)=false",
+  "pass": true,
+  "shot": "desktop1440-step4-partial.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-005",
+  "step": "1 enter Permissions",
+  "expected": "phone: group cards, a button per function per menu",
+  "actual": "visible testids=perm-hint,perm-mgroup-g1,perm-chip-3-add,perm-chip-3-view,perm-chip-3-edit,perm-mgroup-root,perm-chip-4-view hint=\"3 functions. A menu only offers the ones it has. Tick a header to give that function to every menu.\" scrollW=390/clientW=390",
+  "pass": true,
+  "shot": "phone390-step1-enter.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-005",
+  "step": "2 chip toggle (phone has no column header)",
+  "expected": "chip pressed",
+  "actual": "3-add=true 3-view=false 3-edit=false 4-view=false",
+  "pass": true,
+  "shot": "phone390-step2-chip.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-005",
+  "step": "3 group Select all (perm-mgroup-g1)",
+  "expected": "all chips in the group pressed",
+  "actual": "3-add=true 3-view=true 3-edit=true 4-view=false ; group checked=true partial(minus-icon)=false",
+  "pass": true,
+  "shot": "phone390-step3-group-all.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-005",
+  "step": "4 unpress one chip",
+  "expected": "group Select all becomes partial",
+  "actual": "3-add=false 3-view=true 3-edit=true 4-view=false ; group checked=false partial(minus-icon)=true",
+  "pass": true,
+  "shot": "phone390-step4-partial.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-005",
+  "step": "(layout) no horizontal scroll",
+  "expected": "scrollW<=clientW",
+  "actual": "{\"sw\":390,\"cw\":390,\"tw\":0,\"tc\":0}",
+  "pass": true,
+  "shot": null
+ }
+]
