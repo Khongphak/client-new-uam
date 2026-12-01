@@ -1,0 +1,562 @@
+[
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "A0 Role details has Edit role button",
+  "expected": "button \"Edit role\" visible",
+  "actual": "url=/setting/users-setting/roles/108 edit-role count=1 text=\"Edit role\" visible=true",
+  "pass": true,
+  "shot": "desktop1440-A0-role-details.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "A1 Edit role -> roles/:id/edit",
+  "expected": "URL /setting/users-setting/roles/108/edit",
+  "actual": "url=/setting/users-setting/roles/108/edit",
+  "pass": true,
+  "shot": "desktop1440-A1-step1-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "A2 step 1 loaded: role data, System locked, Active switch (edit mode)",
+  "expected": "System = Example System A and disabled; name \"Example Role\"; description \"Example\"; Active switch present and ON (role status Active)",
+  "actual": "system=00000000-0000-4000-8000-000000000001/\"Example System A\" disabled=true name=\"Example Role\" desc=\"Example\" activeSwitch=1 on=true h1=\"Example Role\"",
+  "pass": true,
+  "shot": "desktop1440-A1-step1-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "A3 step 2 loaded: existing menu/group tree",
+  "expected": "[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "actual": "[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "pass": true,
+  "shot": "desktop1440-A2-step2-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "A4 step 3 loaded: existing permissions",
+  "expected": "Example Screen (menuId 1): add, view ticked; edit not",
+  "actual": "{\"1\":[\"add\",\"view\"]}",
+  "pass": true,
+  "shot": "desktop1440-A3-step3-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "A5 add mode (roles/new): no Active switch, System selectable",
+  "expected": "switch count 0; System not disabled",
+  "actual": "activeSwitch=0 systemDisabled=false",
+  "pass": true,
+  "shot": "desktop1440-A5-add-mode-step1.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "B1 edit state before save",
+  "expected": "switch OFF; tree [Group A[Example], Report]; grants Example [view, edit], Report [view]",
+  "actual": "switchOff=true tree=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]},{\"m\":\"Report\"}] grants={\"1\":[\"view\",\"edit\"],\"2\":[\"view\"]}",
+  "pass": true,
+  "shot": "desktop1440-B3-step3-edited.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "B2 PUT update-role body vs update-role.request fixture (top-level fields)",
+  "expected": "exactly 1 PUT update-role; 0 POST add-role; top-level keys/types = fixture (id,systemId,roleName,description,status,menus); id=108; roleName trimmed; description; status \"Inactive\" (switch OFF); systemId unchanged",
+  "actual": "puts=1 method=PUT addRolePOSTs=0 topShapeDiff=[] id=108 systemId=00000000-0000-4000-8000-000000000001 roleName=\"Edited Role\" description=\"Edited description\" status=Inactive",
+  "pass": true,
+  "shot": "payload-desktop1440-B-edit.json"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "B3 PUT menus: existing nodes keep roleId/roleMenuId/parentId; menu nodes shape = fixture",
+  "expected": "Group A roleMenuId 2 parentId 0 roleId 108; Example menuId 1 roleMenuId 3 parentId 2 roleId 108 permission \"[view,edit]\" (function order of the menu); every existing menu node has the fixture key set",
+  "actual": "group={\"roleId\":108,\"roleMenuId\":2,\"parentId\":0,\"imageGroupId\":69,\"keys\":[\"sortOrder\",\"imageGroupId\",\"roleId\",\"roleMenuId\",\"parentId\",\"groupName\",\"groupMenus\"]} example={\"sortOrder\":2,\"imageGroupId\":2,\"roleId\":108,\"roleMenuId\":3,\"parentId\":2,\"menuId\":1,\"permission\":\"[view,edit]\"} menuNodeShapeDiffs=[[],[\"menuId=2.roleId: missing\",\"menuId=2.roleMenuId: missing\",\"menuId=2.parentId: missing\"]]",
+  "pass": true,
+  "shot": "payload-desktop1440-B-edit.json"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "B4 observation: newly added menu (Report) node in PUT body",
+  "expected": "(observation; fixture has roleId/roleMenuId/parentId on every menu node)",
+  "actual": "report={\"sortOrder\":3,\"imageGroupId\":3,\"menuId\":2,\"permission\":\"[view]\"} keys=sortOrder,imageGroupId,menuId,permission shapeDiff=[[\"menuId=2.roleId: missing\",\"menuId=2.roleMenuId: missing\",\"menuId=2.parentId: missing\"]] sortOrders=[1,2,3]",
+  "pass": true,
+  "shot": "payload-desktop1440-B-edit.json"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "B5 success: toast \"Role saved\" + back to roles list with new name",
+  "expected": "toast \"Role saved\"; URL /setting/users-setting#roles; list shows \"Edited Role\"",
+  "actual": "url=/setting/users-setting#roles toast=1 listed(Edited Role)=2 listed(Example Role exact)=0",
+  "pass": true,
+  "shot": "desktop1440-B4-after-save.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "B6 reopen edit after save shows saved values",
+  "expected": "name \"Edited Role\", Active OFF, grants Example [edit,view], Report [view]",
+  "actual": "name=\"Edited Role\" activeOn=false grants={\"1\":[\"view\",\"edit\"],\"2\":[\"view\"]}",
+  "pass": true,
+  "shot": "desktop1440-B5-reopen.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "C1 save without changes: body = loaded data (status Active)",
+  "expected": "PUT body equals the loaded role (ids kept, status Active, permission [add,view])",
+  "actual": "puts=1 body={\"id\":108,\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"roleName\":\"Example Role\",\"description\":\"Example\",\"status\":\"Active\",\"menus\":[{\"sortOrder\":1,\"imageGroupId\":69,\"roleId\":108,\"roleMenuId\":2,\"parentId\":0,\"groupName\":\"Group A\",\"groupMenus\":[{\"sortOrder\":2,\"imageGroupId\":2,\"roleId\":108,\"roleMenuId\":3,\"parentId\":2,\"menuId\":1,\"permission\":\"[add,view]\"}]}]}",
+  "pass": true,
+  "shot": "payload-desktop1440-C-nochange.json"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "S1-to-toplevel (special) move existing menu then Save: parentId sent",
+  "expected": "(fact-finding, not judged) record parentId/roleMenuId the client sends for a moved menu; PUT sent once",
+  "actual": "puts=1 before=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}] after=[{\"g\":\"Group A\",\"kids\":[]},{\"m\":\"Example\"}] | Example(menuId 1) in body: roleMenuId=3 parentId=2 roleId=108; enclosing group in body: top level (no enclosing group) | tree-structure(body)=[{\"g\":\"Group A\",\"roleMenuId\":2,\"parentId\":0,\"kids\":[]},{\"roleMenuId\":3,\"parentId\":2,\"kids\":[]}]",
+  "pass": true,
+  "shot": "payload-desktop1440-S1-to-toplevel.json"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "S2-to-new-group (special) move existing menu then Save: parentId sent",
+  "expected": "(fact-finding, not judged) record parentId/roleMenuId the client sends for a moved menu; PUT sent once",
+  "actual": "puts=1 before=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}] after=[{\"g\":\"Group A\",\"kids\":[]},{\"g\":\"Temp\",\"kids\":[{\"m\":\"Example\"}]}] | Example(menuId 1) in body: roleMenuId=3 parentId=2 roleId=108; enclosing group in body: Temp roleMenuId=undefined | tree-structure(body)=[{\"g\":\"Group A\",\"roleMenuId\":2,\"parentId\":0,\"kids\":[]},{\"g\":\"Temp\",\"kids\":[{\"menuId\":1,\"roleMenuId\":3,\"parentId\":2}]}]",
+  "pass": true,
+  "shot": "payload-desktop1440-S2-to-new-group.json"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "S3-between-existing-groups (special) move existing menu then Save: parentId sent",
+  "expected": "(fact-finding, not judged) record parentId/roleMenuId the client sends for a moved menu; PUT sent once",
+  "actual": "puts=1 before=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]},{\"g\":\"Group B\",\"kids\":[{\"m\":\"Report\"}]}] after=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Report\"}]},{\"g\":\"Group B\",\"kids\":[{\"m\":\"Example\"}]}] | Example(menuId 1) in body: roleMenuId=3 parentId=2 roleId=108; enclosing group in body: Group B roleMenuId=5 | Report(menuId 2): roleMenuId=6 parentId=5 roleId=108 | tree-structure(body)=[{\"g\":\"Group A\",\"roleMenuId\":2,\"parentId\":0,\"kids\":[{\"menuId\":2,\"roleMenuId\":6,\"parentId\":5}]},{\"g\":\"Group B\",\"roleMenuId\":5,\"parentId\":0,\"kids\":[{\"menuId\":1,\"roleMenuId\":3,\"parentId\":2}]}]",
+  "pass": true,
+  "shot": "payload-desktop1440-S3-between-existing-groups.json"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "F1 server failure (500/50001): error dialog, Save re-enabled, stays on editor",
+  "expected": "dialog visible; Save enabled; still step 3 on roles/108/edit; no success toast",
+  "actual": "dialogs=2 text=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 500 · Internal error Close Try again\" saveDisabled=false onStep3=1 successToast=0 url=/setting/users-setting/roles/108/edit puts=1",
+  "pass": true,
+  "shot": "desktop1440-F1-error-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "F2 retry after failure succeeds",
+  "expected": "second PUT succeeds; toast \"Role saved\"; back to roles list; name saved",
+  "actual": "puts=2 url=/setting/users-setting#roles toast=1 listed(Fail Role)=2",
+  "pass": true,
+  "shot": "desktop1440-F2-retry-ok.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "N1-id-9999 roles/9999/edit -> not found state",
+  "expected": "not-found card (\"We couldn’t find this role\"), no editor form, no crash",
+  "actual": "notFound=1 text=\"We couldn’t find this role It may have been removed. Go back to the list and pick another role.\" editorForm=0 url=/setting/users-setting/roles/9999/edit",
+  "pass": true,
+  "shot": "desktop1440-N1-id-9999.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "N2-id-abc roles/abc/edit -> not found state",
+  "expected": "not-found card (\"We couldn’t find this role\"), no editor form, no crash",
+  "actual": "notFound=1 text=\"We couldn’t find this role It may have been removed. Go back to the list and pick another role.\" editorForm=0 url=/setting/users-setting/roles/abc/edit",
+  "pass": true,
+  "shot": "desktop1440-N2-id-abc.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "N3-id-0 roles/0/edit -> not found state",
+  "expected": "not-found card (\"We couldn’t find this role\"), no editor form, no crash",
+  "actual": "notFound=1 text=\"We couldn’t find this role It may have been removed. Go back to the list and pick another role.\" editorForm=0 url=/setting/users-setting/roles/0/edit",
+  "pass": true,
+  "shot": "desktop1440-N3-id-0.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "N4-id-minus1 roles/-1/edit -> not found state",
+  "expected": "not-found card (\"We couldn’t find this role\"), no editor form, no crash",
+  "actual": "notFound=1 text=\"We couldn’t find this role It may have been removed. Go back to the list and pick another role.\" editorForm=0 url=/setting/users-setting/roles/-1/edit",
+  "pass": true,
+  "shot": "desktop1440-N4-id-minus1.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "N5 load failure (get-role 500): error state + Try again",
+  "expected": "load-error card with Try again button; no editor form",
+  "actual": "loadError=1 retryBtn=1 editorForm=0 dialogs=2",
+  "pass": true,
+  "shot": "desktop1440-N5-load-error.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "N6 Try again loads the role",
+  "expected": "editor form with name \"Example Role\"",
+  "actual": "name=Example Role loadError=0",
+  "pass": true,
+  "shot": "desktop1440-N6-retry-ok.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "X1 Cancel (step 1) -> roles list, nothing saved",
+  "expected": "URL /setting/users-setting#roles; no PUT",
+  "actual": "from=/setting/users-setting/roles/108/edit to=/setting/users-setting#roles puts=0 unsavedNameInList=0 (entered from Role details roles/108)",
+  "pass": true,
+  "shot": "desktop1440-X1-cancel.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "X2 header \"Back to User & Permission\" -> roles list, nothing saved",
+  "expected": "URL /setting/users-setting#roles; no PUT",
+  "actual": "text=\"\" to=/setting/users-setting#roles puts=0",
+  "pass": true,
+  "shot": "desktop1440-X2-back-link.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "X3 step Back buttons walk 3 -> 2 -> 1 keeping loaded data",
+  "expected": "step 2 tree intact; step 1 shows name \"Example Role\" and Cancel button; no PUT",
+  "actual": "treeAtStep2=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}] nameAtStep1=\"Example Role\" cancelBtn=1 puts=0",
+  "pass": true,
+  "shot": "desktop1440-X3-back-steps.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-008",
+  "step": "X4 observation: browser back from editor",
+  "expected": "(observation) browser back returns to Role details",
+  "actual": "url=/setting/users-setting/roles/108 puts=0",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "A0 Role details has Edit role button",
+  "expected": "button \"Edit role\" visible",
+  "actual": "url=/setting/users-setting/roles/108 edit-role count=1 text=\"Edit role\" visible=true",
+  "pass": true,
+  "shot": "phone390-A0-role-details.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "A1 Edit role -> roles/:id/edit",
+  "expected": "URL /setting/users-setting/roles/108/edit",
+  "actual": "url=/setting/users-setting/roles/108/edit",
+  "pass": true,
+  "shot": "phone390-A1-step1-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "A2 step 1 loaded: role data, System locked, Active switch (edit mode)",
+  "expected": "System = Example System A and disabled; name \"Example Role\"; description \"Example\"; Active switch present and ON (role status Active)",
+  "actual": "system=00000000-0000-4000-8000-000000000001/\"Example System A\" disabled=true name=\"Example Role\" desc=\"Example\" activeSwitch=1 on=true h1=\"Example Role\"",
+  "pass": true,
+  "shot": "phone390-A1-step1-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "A3 step 2 loaded: existing menu/group tree",
+  "expected": "[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "actual": "[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "pass": true,
+  "shot": "phone390-A2-step2-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "A4 step 3 loaded: existing permissions",
+  "expected": "Example Screen (menuId 1): add, view ticked; edit not",
+  "actual": "{\"1\":[\"add\",\"view\"]}",
+  "pass": true,
+  "shot": "phone390-A3-step3-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "A5 add mode (roles/new): no Active switch, System selectable",
+  "expected": "switch count 0; System not disabled",
+  "actual": "activeSwitch=0 systemDisabled=false",
+  "pass": true,
+  "shot": "phone390-A5-add-mode-step1.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "B1 edit state before save",
+  "expected": "switch OFF; tree [Group A[Example], Report]; grants Example [view, edit], Report [view]",
+  "actual": "switchOff=true tree=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]},{\"m\":\"Report\"}] grants={\"1\":[\"view\",\"edit\"],\"2\":[\"view\"]}",
+  "pass": true,
+  "shot": "phone390-B3-step3-edited.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "B2 PUT update-role body vs update-role.request fixture (top-level fields)",
+  "expected": "exactly 1 PUT update-role; 0 POST add-role; top-level keys/types = fixture (id,systemId,roleName,description,status,menus); id=108; roleName trimmed; description; status \"Inactive\" (switch OFF); systemId unchanged",
+  "actual": "puts=1 method=PUT addRolePOSTs=0 topShapeDiff=[] id=108 systemId=00000000-0000-4000-8000-000000000001 roleName=\"Edited Role\" description=\"Edited description\" status=Inactive",
+  "pass": true,
+  "shot": "payload-phone390-B-edit.json"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "B3 PUT menus: existing nodes keep roleId/roleMenuId/parentId; menu nodes shape = fixture",
+  "expected": "Group A roleMenuId 2 parentId 0 roleId 108; Example menuId 1 roleMenuId 3 parentId 2 roleId 108 permission \"[view,edit]\" (function order of the menu); every existing menu node has the fixture key set",
+  "actual": "group={\"roleId\":108,\"roleMenuId\":2,\"parentId\":0,\"imageGroupId\":69,\"keys\":[\"sortOrder\",\"imageGroupId\",\"roleId\",\"roleMenuId\",\"parentId\",\"groupName\",\"groupMenus\"]} example={\"sortOrder\":2,\"imageGroupId\":2,\"roleId\":108,\"roleMenuId\":3,\"parentId\":2,\"menuId\":1,\"permission\":\"[view,edit]\"} menuNodeShapeDiffs=[[],[\"menuId=2.roleId: missing\",\"menuId=2.roleMenuId: missing\",\"menuId=2.parentId: missing\"]]",
+  "pass": true,
+  "shot": "payload-phone390-B-edit.json"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "B4 observation: newly added menu (Report) node in PUT body",
+  "expected": "(observation; fixture has roleId/roleMenuId/parentId on every menu node)",
+  "actual": "report={\"sortOrder\":3,\"imageGroupId\":3,\"menuId\":2,\"permission\":\"[view]\"} keys=sortOrder,imageGroupId,menuId,permission shapeDiff=[[\"menuId=2.roleId: missing\",\"menuId=2.roleMenuId: missing\",\"menuId=2.parentId: missing\"]] sortOrders=[1,2,3]",
+  "pass": true,
+  "shot": "payload-phone390-B-edit.json"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "B5 success: toast \"Role saved\" + back to roles list with new name",
+  "expected": "toast \"Role saved\"; URL /setting/users-setting#roles; list shows \"Edited Role\"",
+  "actual": "url=/setting/users-setting#roles toast=1 listed(Edited Role)=2 listed(Example Role exact)=0",
+  "pass": true,
+  "shot": "phone390-B4-after-save.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "B6 reopen edit after save shows saved values",
+  "expected": "name \"Edited Role\", Active OFF, grants Example [edit,view], Report [view]",
+  "actual": "name=\"Edited Role\" activeOn=false grants={\"1\":[\"view\",\"edit\"],\"2\":[\"view\"]}",
+  "pass": true,
+  "shot": "phone390-B5-reopen.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "C1 save without changes: body = loaded data (status Active)",
+  "expected": "PUT body equals the loaded role (ids kept, status Active, permission [add,view])",
+  "actual": "puts=1 body={\"id\":108,\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"roleName\":\"Example Role\",\"description\":\"Example\",\"status\":\"Active\",\"menus\":[{\"sortOrder\":1,\"imageGroupId\":69,\"roleId\":108,\"roleMenuId\":2,\"parentId\":0,\"groupName\":\"Group A\",\"groupMenus\":[{\"sortOrder\":2,\"imageGroupId\":2,\"roleId\":108,\"roleMenuId\":3,\"parentId\":2,\"menuId\":1,\"permission\":\"[add,view]\"}]}]}",
+  "pass": true,
+  "shot": "payload-phone390-C-nochange.json"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "S1-to-toplevel (special) move existing menu then Save: parentId sent",
+  "expected": "(fact-finding, not judged) record parentId/roleMenuId the client sends for a moved menu; PUT sent once",
+  "actual": "puts=1 before=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}] after=[{\"g\":\"Group A\",\"kids\":[]},{\"m\":\"Example\"}] | Example(menuId 1) in body: roleMenuId=3 parentId=2 roleId=108; enclosing group in body: top level (no enclosing group) | tree-structure(body)=[{\"g\":\"Group A\",\"roleMenuId\":2,\"parentId\":0,\"kids\":[]},{\"roleMenuId\":3,\"parentId\":2,\"kids\":[]}]",
+  "pass": true,
+  "shot": "payload-phone390-S1-to-toplevel.json"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "S2-to-new-group (special) move existing menu then Save: parentId sent",
+  "expected": "(fact-finding, not judged) record parentId/roleMenuId the client sends for a moved menu; PUT sent once",
+  "actual": "puts=1 before=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}] after=[{\"g\":\"Group A\",\"kids\":[]},{\"g\":\"Temp\",\"kids\":[{\"m\":\"Example\"}]}] | Example(menuId 1) in body: roleMenuId=3 parentId=2 roleId=108; enclosing group in body: Temp roleMenuId=undefined | tree-structure(body)=[{\"g\":\"Group A\",\"roleMenuId\":2,\"parentId\":0,\"kids\":[]},{\"g\":\"Temp\",\"kids\":[{\"menuId\":1,\"roleMenuId\":3,\"parentId\":2}]}]",
+  "pass": true,
+  "shot": "payload-phone390-S2-to-new-group.json"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "S3-between-existing-groups (special) move existing menu then Save: parentId sent",
+  "expected": "(fact-finding, not judged) record parentId/roleMenuId the client sends for a moved menu; PUT sent once",
+  "actual": "puts=1 before=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]},{\"g\":\"Group B\",\"kids\":[{\"m\":\"Report\"}]}] after=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Report\"}]},{\"g\":\"Group B\",\"kids\":[{\"m\":\"Example\"}]}] | Example(menuId 1) in body: roleMenuId=3 parentId=2 roleId=108; enclosing group in body: Group B roleMenuId=5 | Report(menuId 2): roleMenuId=6 parentId=5 roleId=108 | tree-structure(body)=[{\"g\":\"Group A\",\"roleMenuId\":2,\"parentId\":0,\"kids\":[{\"menuId\":2,\"roleMenuId\":6,\"parentId\":5}]},{\"g\":\"Group B\",\"roleMenuId\":5,\"parentId\":0,\"kids\":[{\"menuId\":1,\"roleMenuId\":3,\"parentId\":2}]}]",
+  "pass": true,
+  "shot": "payload-phone390-S3-between-existing-groups.json"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "F1 server failure (500/50001): error dialog, Save re-enabled, stays on editor",
+  "expected": "dialog visible; Save enabled; still step 3 on roles/108/edit; no success toast",
+  "actual": "dialogs=2 text=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 500 · Internal error Close Try again\" saveDisabled=false onStep3=1 successToast=0 url=/setting/users-setting/roles/108/edit puts=1",
+  "pass": true,
+  "shot": "phone390-F1-error-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "F2 retry after failure succeeds",
+  "expected": "second PUT succeeds; toast \"Role saved\"; back to roles list; name saved",
+  "actual": "puts=2 url=/setting/users-setting#roles toast=1 listed(Fail Role)=2",
+  "pass": true,
+  "shot": "phone390-F2-retry-ok.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "N1-id-9999 roles/9999/edit -> not found state",
+  "expected": "not-found card (\"We couldn’t find this role\"), no editor form, no crash",
+  "actual": "notFound=1 text=\"We couldn’t find this role It may have been removed. Go back to the list and pick another role.\" editorForm=0 url=/setting/users-setting/roles/9999/edit",
+  "pass": true,
+  "shot": "phone390-N1-id-9999.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "N2-id-abc roles/abc/edit -> not found state",
+  "expected": "not-found card (\"We couldn’t find this role\"), no editor form, no crash",
+  "actual": "notFound=1 text=\"We couldn’t find this role It may have been removed. Go back to the list and pick another role.\" editorForm=0 url=/setting/users-setting/roles/abc/edit",
+  "pass": true,
+  "shot": "phone390-N2-id-abc.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "N3-id-0 roles/0/edit -> not found state",
+  "expected": "not-found card (\"We couldn’t find this role\"), no editor form, no crash",
+  "actual": "notFound=1 text=\"We couldn’t find this role It may have been removed. Go back to the list and pick another role.\" editorForm=0 url=/setting/users-setting/roles/0/edit",
+  "pass": true,
+  "shot": "phone390-N3-id-0.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "N4-id-minus1 roles/-1/edit -> not found state",
+  "expected": "not-found card (\"We couldn’t find this role\"), no editor form, no crash",
+  "actual": "notFound=1 text=\"We couldn’t find this role It may have been removed. Go back to the list and pick another role.\" editorForm=0 url=/setting/users-setting/roles/-1/edit",
+  "pass": true,
+  "shot": "phone390-N4-id-minus1.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "N5 load failure (get-role 500): error state + Try again",
+  "expected": "load-error card with Try again button; no editor form",
+  "actual": "loadError=1 retryBtn=1 editorForm=0 dialogs=2",
+  "pass": true,
+  "shot": "phone390-N5-load-error.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "N6 Try again loads the role",
+  "expected": "editor form with name \"Example Role\"",
+  "actual": "name=Example Role loadError=0",
+  "pass": true,
+  "shot": "phone390-N6-retry-ok.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "X1 Cancel (step 1) -> roles list, nothing saved",
+  "expected": "URL /setting/users-setting#roles; no PUT",
+  "actual": "from=/setting/users-setting/roles/108/edit to=/setting/users-setting#roles puts=0 unsavedNameInList=0 (entered from Role details roles/108)",
+  "pass": true,
+  "shot": "phone390-X1-cancel.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "X2 header \"Back to User & Permission\" -> roles list, nothing saved",
+  "expected": "URL /setting/users-setting#roles; no PUT",
+  "actual": "text=\"\" to=/setting/users-setting#roles puts=0",
+  "pass": true,
+  "shot": "phone390-X2-back-link.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "X3 step Back buttons walk 3 -> 2 -> 1 keeping loaded data",
+  "expected": "step 2 tree intact; step 1 shows name \"Example Role\" and Cancel button; no PUT",
+  "actual": "treeAtStep2=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}] nameAtStep1=\"Example Role\" cancelBtn=1 puts=0",
+  "pass": true,
+  "shot": "phone390-X3-back-steps.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-008",
+  "step": "X4 observation: browser back from editor",
+  "expected": "(observation) browser back returns to Role details",
+  "actual": "url=/setting/users-setting/roles/108 puts=0",
+  "pass": true,
+  "shot": null
+ }
+]
