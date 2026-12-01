@@ -1,0 +1,27 @@
+{
+  "systemId": "00000000-0000-4000-8000-000000000001",
+  "roleName": "QA Role",
+  "description": "QA description",
+  "status": "Active",
+  "menus": [
+    {
+      "sortOrder": 1,
+      "imageGroupId": 2,
+      "menuId": 1,
+      "permission": "[view,edit]"
+    },
+    {
+      "sortOrder": 2,
+      "imageGroupId": 4,
+      "groupName": "Group A",
+      "groupMenus": [
+        {
+          "sortOrder": 3,
+          "imageGroupId": 3,
+          "menuId": 2,
+          "permission": "[view]"
+        }
+      ]
+    }
+  ]
+}

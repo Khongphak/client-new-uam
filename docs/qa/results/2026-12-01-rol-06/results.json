@@ -1,0 +1,262 @@
+[
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "A1 menu step tree as intended",
+  "expected": "[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "actual": "[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "pass": true,
+  "shot": "desktop1440-A1-tree.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "A2 step 3 shows Save role (no Next)",
+  "expected": "button \"Save role\" present, Next absent",
+  "actual": "save=\"Save role\" next=0",
+  "pass": true,
+  "shot": "desktop1440-A2-step3-before-save.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "A-add: POST add-role body vs fixture",
+  "expected": "exactly 1 POST; keys/key case/types identical to add-role.request fixture; values = intended structure (roleName trimmed, status Active, sortOrder running preorder, permission in menu function order)",
+  "actual": "requests=1 shapeDiff=[] valueEqualsIntended=true body={\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"roleName\":\"QA Role\",\"description\":\"QA description\",\"status\":\"Active\",\"menus\":[{\"sortOrder\":1,\"imageGroupId\":3,\"menuId\":2,\"permission\":\"[view]\"},{\"sortOrder\":2,\"imageGroupId\":4,\"groupName\":\"Group A\",\"groupMenus\":[{\"sortOrder\":3,\"imageGroupId\":2,\"menuId\":1,\"permission\":\"[add,view]\"}]}]}",
+  "pass": true,
+  "shot": "payload-desktop1440-A-add.json"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "A3 success: toast + back to roles list + new role listed",
+  "expected": "toast \"Role created\"; URL /setting/users-setting#roles; role in list",
+  "actual": "url=/setting/users-setting#roles toast(count)=1 roleInList(count)=2",
+  "pass": true,
+  "shot": "desktop1440-A3-after-save.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "B1 moves/reorders shown in the tree",
+  "expected": "end: Example at top level, then Group A[Report]",
+  "actual": "start=[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}] | Example->top=[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[]},{\"m\":\"Example\"}] | Report->Group A=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Report\"}]},{\"m\":\"Example\"}] | group down=[{\"m\":\"Example\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Report\"}]}]",
+  "pass": true,
+  "shot": "desktop1440-B1-tree-moved.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "B-move: POST add-role body vs fixture",
+  "expected": "exactly 1 POST; keys/key case/types identical to add-role.request fixture; values = intended structure (roleName trimmed, status Active, sortOrder running preorder, permission in menu function order)",
+  "actual": "requests=1 shapeDiff=[] valueEqualsIntended=true body={\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"roleName\":\"QA Role\",\"description\":\"QA description\",\"status\":\"Active\",\"menus\":[{\"sortOrder\":1,\"imageGroupId\":2,\"menuId\":1,\"permission\":\"[view,edit]\"},{\"sortOrder\":2,\"imageGroupId\":4,\"groupName\":\"Group A\",\"groupMenus\":[{\"sortOrder\":3,\"imageGroupId\":3,\"menuId\":2,\"permission\":\"[view]\"}]}]}",
+  "pass": true,
+  "shot": "payload-desktop1440-B-move.json"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "C1 remove menu, create Temp group + put Extra in, delete Temp",
+  "expected": "[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "actual": "after remove=[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}] | Temp with Extra=[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]},{\"g\":\"Temp\",\"kids\":[{\"m\":\"Extra\"}]}] | after delete Temp=[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "pass": true,
+  "shot": "desktop1440-C1-tree-after-delete.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "C-delete: POST add-role body vs fixture",
+  "expected": "exactly 1 POST; keys/key case/types identical to add-role.request fixture; values = intended structure (roleName trimmed, status Active, sortOrder running preorder, permission in menu function order)",
+  "actual": "requests=1 shapeDiff=[] valueEqualsIntended=true body={\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"roleName\":\"QA Role\",\"description\":\"QA description\",\"status\":\"Active\",\"menus\":[{\"sortOrder\":1,\"imageGroupId\":3,\"menuId\":2,\"permission\":\"[view]\"},{\"sortOrder\":2,\"imageGroupId\":4,\"groupName\":\"Group A\",\"groupMenus\":[{\"sortOrder\":3,\"imageGroupId\":2,\"menuId\":1,\"permission\":\"[add,view]\"}]}]}",
+  "pass": true,
+  "shot": "payload-desktop1440-C-delete.json"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "D-permissions: POST add-role body vs fixture",
+  "expected": "exactly 1 POST; keys/key case/types identical to add-role.request fixture; values = intended structure (roleName trimmed, status Active, sortOrder running preorder, permission in menu function order)",
+  "actual": "requests=1 shapeDiff=[] valueEqualsIntended=true body={\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"roleName\":\"QA Role\",\"description\":\"QA description\",\"status\":\"Active\",\"menus\":[{\"sortOrder\":1,\"imageGroupId\":2,\"menuId\":1,\"permission\":\"[add]\"},{\"sortOrder\":2,\"imageGroupId\":3,\"menuId\":2,\"permission\":\"[view]\"},{\"sortOrder\":3,\"imageGroupId\":4,\"groupName\":\"Group A\",\"groupMenus\":[{\"sortOrder\":4,\"imageGroupId\":4,\"menuId\":1001,\"permission\":\"[view,edit]\"}]}]}",
+  "pass": true,
+  "shot": "payload-desktop1440-D-permissions.json"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "E1 Save disabled while saving; repeated clicks send once",
+  "expected": "disabled=true during request; Back disabled; exactly 1 POST add-role (programmatic click + Enter + forced dblclick)",
+  "actual": "saveDisabled=true backDisabled=true postsWhileInFlight=1 postsTotal=1 finalUrl=/setting/users-setting#roles",
+  "pass": true,
+  "shot": "desktop1440-E1-saving.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "F1 server failure (500 / 50001): error dialog, button re-enabled, stays on step 3",
+  "expected": "dialog visible; Save enabled; still on Permissions; no success toast; no navigation",
+  "actual": "dialogs=2 text=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 500 · Internal error Close Try again\" saveDisabled=false onStep3=1 successToast=0 url=/setting/users-setting/roles/new",
+  "pass": true,
+  "shot": "desktop1440-F1-error-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "F2 retry after failure succeeds",
+  "expected": "second POST succeeds; back to roles list",
+  "actual": "posts=2 url=/setting/users-setting#roles listed=2",
+  "pass": true,
+  "shot": "desktop1440-F2-retry-ok.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ROL-006",
+  "step": "G1 step 1 hides the Active switch (decided: not a fail)",
+  "expected": "no switch on step 1",
+  "actual": "switches=0 \"active\" text in step 1=0",
+  "pass": true,
+  "shot": "desktop1440-G1-step1.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "A1 menu step tree as intended",
+  "expected": "[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "actual": "[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "pass": true,
+  "shot": "phone390-A1-tree.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "A2 step 3 shows Save role (no Next)",
+  "expected": "button \"Save role\" present, Next absent",
+  "actual": "save=\"Save role\" next=0",
+  "pass": true,
+  "shot": "phone390-A2-step3-before-save.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "A-add: POST add-role body vs fixture",
+  "expected": "exactly 1 POST; keys/key case/types identical to add-role.request fixture; values = intended structure (roleName trimmed, status Active, sortOrder running preorder, permission in menu function order)",
+  "actual": "requests=1 shapeDiff=[] valueEqualsIntended=true body={\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"roleName\":\"QA Role\",\"description\":\"QA description\",\"status\":\"Active\",\"menus\":[{\"sortOrder\":1,\"imageGroupId\":3,\"menuId\":2,\"permission\":\"[view]\"},{\"sortOrder\":2,\"imageGroupId\":4,\"groupName\":\"Group A\",\"groupMenus\":[{\"sortOrder\":3,\"imageGroupId\":2,\"menuId\":1,\"permission\":\"[add,view]\"}]}]}",
+  "pass": true,
+  "shot": "payload-phone390-A-add.json"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "A3 success: toast + back to roles list + new role listed",
+  "expected": "toast \"Role created\"; URL /setting/users-setting#roles; role in list",
+  "actual": "url=/setting/users-setting#roles toast(count)=1 roleInList(count)=2",
+  "pass": true,
+  "shot": "phone390-A3-after-save.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "B1 moves/reorders shown in the tree",
+  "expected": "end: Example at top level, then Group A[Report]",
+  "actual": "start=[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}] | Example->top=[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[]},{\"m\":\"Example\"}] | Report->Group A=[{\"g\":\"Group A\",\"kids\":[{\"m\":\"Report\"}]},{\"m\":\"Example\"}] | group down=[{\"m\":\"Example\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Report\"}]}]",
+  "pass": true,
+  "shot": "phone390-B1-tree-moved.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "B-move: POST add-role body vs fixture",
+  "expected": "exactly 1 POST; keys/key case/types identical to add-role.request fixture; values = intended structure (roleName trimmed, status Active, sortOrder running preorder, permission in menu function order)",
+  "actual": "requests=1 shapeDiff=[] valueEqualsIntended=true body={\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"roleName\":\"QA Role\",\"description\":\"QA description\",\"status\":\"Active\",\"menus\":[{\"sortOrder\":1,\"imageGroupId\":2,\"menuId\":1,\"permission\":\"[view,edit]\"},{\"sortOrder\":2,\"imageGroupId\":4,\"groupName\":\"Group A\",\"groupMenus\":[{\"sortOrder\":3,\"imageGroupId\":3,\"menuId\":2,\"permission\":\"[view]\"}]}]}",
+  "pass": true,
+  "shot": "payload-phone390-B-move.json"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "C1 remove menu, create Temp group + put Extra in, delete Temp",
+  "expected": "[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "actual": "after remove=[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}] | Temp with Extra=[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]},{\"g\":\"Temp\",\"kids\":[{\"m\":\"Extra\"}]}] | after delete Temp=[{\"m\":\"Report\"},{\"g\":\"Group A\",\"kids\":[{\"m\":\"Example\"}]}]",
+  "pass": true,
+  "shot": "phone390-C1-tree-after-delete.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "C-delete: POST add-role body vs fixture",
+  "expected": "exactly 1 POST; keys/key case/types identical to add-role.request fixture; values = intended structure (roleName trimmed, status Active, sortOrder running preorder, permission in menu function order)",
+  "actual": "requests=1 shapeDiff=[] valueEqualsIntended=true body={\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"roleName\":\"QA Role\",\"description\":\"QA description\",\"status\":\"Active\",\"menus\":[{\"sortOrder\":1,\"imageGroupId\":3,\"menuId\":2,\"permission\":\"[view]\"},{\"sortOrder\":2,\"imageGroupId\":4,\"groupName\":\"Group A\",\"groupMenus\":[{\"sortOrder\":3,\"imageGroupId\":2,\"menuId\":1,\"permission\":\"[add,view]\"}]}]}",
+  "pass": true,
+  "shot": "payload-phone390-C-delete.json"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "D-permissions: POST add-role body vs fixture",
+  "expected": "exactly 1 POST; keys/key case/types identical to add-role.request fixture; values = intended structure (roleName trimmed, status Active, sortOrder running preorder, permission in menu function order)",
+  "actual": "requests=1 shapeDiff=[] valueEqualsIntended=true body={\"systemId\":\"00000000-0000-4000-8000-000000000001\",\"roleName\":\"QA Role\",\"description\":\"QA description\",\"status\":\"Active\",\"menus\":[{\"sortOrder\":1,\"imageGroupId\":2,\"menuId\":1,\"permission\":\"[add]\"},{\"sortOrder\":2,\"imageGroupId\":3,\"menuId\":2,\"permission\":\"[view]\"},{\"sortOrder\":3,\"imageGroupId\":4,\"groupName\":\"Group A\",\"groupMenus\":[{\"sortOrder\":4,\"imageGroupId\":4,\"menuId\":1001,\"permission\":\"[view,edit]\"}]}]}",
+  "pass": true,
+  "shot": "payload-phone390-D-permissions.json"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "E1 Save disabled while saving; repeated clicks send once",
+  "expected": "disabled=true during request; Back disabled; exactly 1 POST add-role (programmatic click + Enter + forced dblclick)",
+  "actual": "saveDisabled=true backDisabled=true postsWhileInFlight=1 postsTotal=1 finalUrl=/setting/users-setting#roles",
+  "pass": true,
+  "shot": "phone390-E1-saving.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "F1 server failure (500 / 50001): error dialog, button re-enabled, stays on step 3",
+  "expected": "dialog visible; Save enabled; still on Permissions; no success toast; no navigation",
+  "actual": "dialogs=2 text=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support. Error 500 · Internal error Close Try again\" saveDisabled=false onStep3=1 successToast=0 url=/setting/users-setting/roles/new",
+  "pass": true,
+  "shot": "phone390-F1-error-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "F2 retry after failure succeeds",
+  "expected": "second POST succeeds; back to roles list",
+  "actual": "posts=2 url=/setting/users-setting#roles listed=2",
+  "pass": true,
+  "shot": "phone390-F2-retry-ok.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-ROL-006",
+  "step": "G1 step 1 hides the Active switch (decided: not a fail)",
+  "expected": "no switch on step 1",
+  "actual": "switches=0 \"active\" text in step 1=0",
+  "pass": true,
+  "shot": "phone390-G1-step1.png"
+ }
+]
