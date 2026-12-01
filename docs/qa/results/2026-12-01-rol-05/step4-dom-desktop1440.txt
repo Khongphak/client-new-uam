@@ -1,0 +1,5 @@
+perm-col-add -> checked=true minus=false
+perm-col-view -> checked=false minus=true
+perm-col-edit -> checked=true minus=false
+perm-group-g1 -> checked=false minus=true
+perm-group-root -> checked=true minus=false
