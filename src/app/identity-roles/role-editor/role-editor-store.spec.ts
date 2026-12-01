@@ -110,3 +110,24 @@ describe('RoleEditorStore permissions (UAM-ROL-03)', () => {
     expect(s.permissions()).toEqual({});
   });
 });
+
+describe('RoleEditorStore add-role request (UAM-ROL-04)', () => {
+  const menus = [
+    { menuId: 1, screenName: 'Claims', functional: ['add', 'view', 'edit'], imageId: 2 },
+    { menuId: 2, screenName: 'Gone', functional: ['view'], imageId: 3 },
+  ];
+
+  it('maps info + structure + grants to the add-role body (trimmed name, functional order, offered menus only)', () => {
+    const s = new RoleEditorStore();
+    s.patchInfo({ systemId: 's1', roleName: '  Claim Officer ', description: ' d ' });
+    s.editStructure((st) => place(place(st, menuKey(1), ROOT, 0), menuKey(9), ROOT, 1));
+    s.editPermissions(() => ({ 1: ['view', 'add', 'delete'] }));
+    expect(s.addRoleRequest(menus)).toEqual({
+      systemId: 's1',
+      roleName: 'Claim Officer',
+      description: ' d ',
+      status: 'Active',
+      menus: [{ sortOrder: 1, imageGroupId: 2, menuId: 1, permission: '[add,view]' }],
+    });
+  });
+});
