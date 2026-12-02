@@ -118,9 +118,11 @@
 |---|---|---|---|---|
 | 1 | เปิดหน้ารายการขณะ API ช้า | แสดง skeleton | | ☐ |
 | 2 | API ล้ม | แสดง error + ปุ่ม retry; กด retry เรียก API เดิมซ้ำ | | ☐ |
-| 3 | API ตอบว่าง | แสดง "No Data Available" | | ☐ |
+| 3 | API ตอบว่าง | System/Menu/S2S: แสดง "No Data Available"; Roles: แสดง "No roles yet" + ปุ่ม Add role; Users: แสดง "No users yet" | | ☐ |
+| 4 | ค้นหา/กรองแล้วไม่เจอ | แสดง "No {noun} matches…" + ปุ่ม Reset filters; กดแล้วรายการกลับมา | | ☐ |
 
 > 💡 ทดสอบทั้ง System/Menu/S2S/Roles/Users
+> 📝 แก้ 2026-12-02 (ผู้ใช้ตัดสิน): คงข้อความ empty ของ Roles/Users ตามที่ implement ("No roles yet" / "No users yet") และเพิ่มขั้น 4 ของงาน UAM-ERR-05; ผล QA 2026-12-02 = ผ่านตามข้อความใหม่
 
 ## TC-ERR-007 — Demo build: ค่าจำลอง error ผ่าน interceptor จริง เปิด dialog ของ ERR-03
 
