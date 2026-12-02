@@ -1,0 +1,712 @@
+[
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|0 baseline",
+  "expected": "ตารางมีข้อมูล",
+  "actual": "rows=4",
+  "pass": true,
+  "shot": "desktop1440-system-0-baseline.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|1 slow",
+  "expected": "แสดง skeleton ระหว่างโหลด (ไม่มีแถวข้อมูล)",
+  "actual": "skeleton=1 role=status skelRows=4 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-system-1-skeleton.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|1b slow->loaded",
+  "expected": "พอโหลดเสร็จ skeleton หาย ข้อมูลแสดง",
+  "actual": "skeletonLeft=0 rows=4",
+  "pass": true,
+  "shot": "desktop1440-system-1b-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|2 fail 500",
+  "expected": "แสดง error state + ปุ่ม retry",
+  "actual": "errorState=1 text=\"Could not load the list Check your connection and try again. Try again\" retryBtn=1 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-system-2-500-error-with-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|2 fail 500 fact",
+  "expected": "(ข้อเท็จจริง ERR-03: ไม่นับ fail) dialog กลางซ้อนกับ error state",
+  "actual": "dialog=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|2b retry(still 500)",
+  "expected": "กด retry แล้วเรียก API เดิมซ้ำ (method/URL/body เดิม)",
+  "actual": "newReqs=1 GET http://localhost:4302/v1/Systems/get-all-systems same=true errorStillShown=1 dialogAgain=true",
+  "pass": true,
+  "shot": "desktop1440-system-2b-500-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|2c retry->recovered (500)",
+  "expected": "mock กลับปกติ แล้วกด retry: เรียก API เดิมซ้ำ และข้อมูลแสดง",
+  "actual": "newReqs=1 same=true errorLeft=0 rows=4 dialog=null",
+  "pass": true,
+  "shot": "desktop1440-system-2c-500-recovered.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|2 fail 50001",
+  "expected": "แสดง error state + ปุ่ม retry",
+  "actual": "errorState=1 text=\"Could not load the list Check your connection and try again. Try again\" retryBtn=1 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-system-2-50001-error-with-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|2 fail 50001 fact",
+  "expected": "(ข้อเท็จจริง ERR-03: ไม่นับ fail) dialog กลางซ้อนกับ error state",
+  "actual": "dialog=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|2b retry(still 50001)",
+  "expected": "กด retry แล้วเรียก API เดิมซ้ำ (method/URL/body เดิม)",
+  "actual": "newReqs=1 GET http://localhost:4302/v1/Systems/get-all-systems same=true errorStillShown=1 dialogAgain=true",
+  "pass": true,
+  "shot": "desktop1440-system-2b-50001-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|2c retry->recovered (50001)",
+  "expected": "mock กลับปกติ แล้วกด retry: เรียก API เดิมซ้ำ และข้อมูลแสดง",
+  "actual": "newReqs=1 same=true errorLeft=0 rows=4 dialog=null",
+  "pass": true,
+  "shot": "desktop1440-system-2c-50001-recovered.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|3 empty",
+  "expected": "API ตอบว่าง → \"No Data Available\"",
+  "actual": "NoDataAvailable=true headings=[\"No Data Available\"] box(empty-result)=1 footer=\"Showing 0 to 0 of 0 entries\" paginator=1 addRoleBtn=0 addUserBtn=0 tabCounts=[\"0\",\"8\",\"2\"]",
+  "pass": true,
+  "shot": "desktop1440-system-3-empty.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|4 filter no match",
+  "expected": "ค้นหาไม่เจอ → \"No result matches…\" + ปุ่ม Reset filters",
+  "actual": "msg=\"No Data Available No result matches. Change the search or reset the filters. Reset filters\" noun-ok=true resetBtn=1 rows=0",
+  "pass": true,
+  "shot": "desktop1440-system-4-no-match.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System|4b Reset filters",
+  "expected": "กด Reset filters แล้วรายการกลับมา",
+  "actual": "rows=4 (เดิม 4) search=\"\"",
+  "pass": true,
+  "shot": "desktop1440-system-4b-after-reset.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|0 baseline",
+  "expected": "ตารางมีข้อมูล",
+  "actual": "rows=8",
+  "pass": true,
+  "shot": "desktop1440-menu-0-baseline.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|1 slow",
+  "expected": "แสดง skeleton ระหว่างโหลด (ไม่มีแถวข้อมูล)",
+  "actual": "skeleton=1 role=status skelRows=4 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-menu-1-skeleton.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|1b slow->loaded",
+  "expected": "พอโหลดเสร็จ skeleton หาย ข้อมูลแสดง",
+  "actual": "skeletonLeft=0 rows=8",
+  "pass": true,
+  "shot": "desktop1440-menu-1b-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|2 fail 500",
+  "expected": "แสดง error state + ปุ่ม retry",
+  "actual": "errorState=1 text=\"Could not load the list Check your connection and try again. Try again\" retryBtn=1 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-menu-2-500-error-with-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|2 fail 500 fact",
+  "expected": "(ข้อเท็จจริง ERR-03: ไม่นับ fail) dialog กลางซ้อนกับ error state",
+  "actual": "dialog=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|2b retry(still 500)",
+  "expected": "กด retry แล้วเรียก API เดิมซ้ำ (method/URL/body เดิม)",
+  "actual": "newReqs=1 GET http://localhost:4302/v1/Menus/get-all-menuScreens same=true errorStillShown=1 dialogAgain=true",
+  "pass": true,
+  "shot": "desktop1440-menu-2b-500-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|2c retry->recovered (500)",
+  "expected": "mock กลับปกติ แล้วกด retry: เรียก API เดิมซ้ำ และข้อมูลแสดง",
+  "actual": "newReqs=1 same=true errorLeft=0 rows=8 dialog=null",
+  "pass": true,
+  "shot": "desktop1440-menu-2c-500-recovered.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|2 fail 50001",
+  "expected": "แสดง error state + ปุ่ม retry",
+  "actual": "errorState=1 text=\"Could not load the list Check your connection and try again. Try again\" retryBtn=1 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-menu-2-50001-error-with-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|2 fail 50001 fact",
+  "expected": "(ข้อเท็จจริง ERR-03: ไม่นับ fail) dialog กลางซ้อนกับ error state",
+  "actual": "dialog=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|2b retry(still 50001)",
+  "expected": "กด retry แล้วเรียก API เดิมซ้ำ (method/URL/body เดิม)",
+  "actual": "newReqs=1 GET http://localhost:4302/v1/Menus/get-all-menuScreens same=true errorStillShown=1 dialogAgain=true",
+  "pass": true,
+  "shot": "desktop1440-menu-2b-50001-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|2c retry->recovered (50001)",
+  "expected": "mock กลับปกติ แล้วกด retry: เรียก API เดิมซ้ำ และข้อมูลแสดง",
+  "actual": "newReqs=1 same=true errorLeft=0 rows=8 dialog=null",
+  "pass": true,
+  "shot": "desktop1440-menu-2c-50001-recovered.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|3 empty",
+  "expected": "API ตอบว่าง → \"No Data Available\"",
+  "actual": "NoDataAvailable=true headings=[\"No Data Available\"] box(empty-result)=1 footer=\"Showing 0 to 0 of 0 entries\" paginator=1 addRoleBtn=0 addUserBtn=0 tabCounts=[\"4\",\"0\",\"2\"]",
+  "pass": true,
+  "shot": "desktop1440-menu-3-empty.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|4 filter no match",
+  "expected": "ค้นหาไม่เจอ → \"No result matches…\" + ปุ่ม Reset filters",
+  "actual": "msg=\"No Data Available No result matches. Change the search or reset the filters. Reset filters\" noun-ok=true resetBtn=1 rows=0",
+  "pass": true,
+  "shot": "desktop1440-menu-4-no-match.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Menu|4b Reset filters",
+  "expected": "กด Reset filters แล้วรายการกลับมา",
+  "actual": "rows=8 (เดิม 8) search=\"\"",
+  "pass": true,
+  "shot": "desktop1440-menu-4b-after-reset.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|0 baseline",
+  "expected": "ตารางมีข้อมูล",
+  "actual": "rows=2",
+  "pass": true,
+  "shot": "desktop1440-s2s-0-baseline.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|1 slow",
+  "expected": "แสดง skeleton ระหว่างโหลด (ไม่มีแถวข้อมูล)",
+  "actual": "skeleton=1 role=status skelRows=4 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-s2s-1-skeleton.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|1b slow->loaded",
+  "expected": "พอโหลดเสร็จ skeleton หาย ข้อมูลแสดง",
+  "actual": "skeletonLeft=0 rows=2",
+  "pass": true,
+  "shot": "desktop1440-s2s-1b-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|2 fail 500",
+  "expected": "แสดง error state + ปุ่ม retry",
+  "actual": "errorState=1 text=\"Could not load the list Check your connection and try again. Try again\" retryBtn=1 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-s2s-2-500-error-with-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|2 fail 500 fact",
+  "expected": "(ข้อเท็จจริง ERR-03: ไม่นับ fail) dialog กลางซ้อนกับ error state",
+  "actual": "dialog=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|2b retry(still 500)",
+  "expected": "กด retry แล้วเรียก API เดิมซ้ำ (method/URL/body เดิม)",
+  "actual": "newReqs=1 GET http://localhost:4302/v1/SystemToSystem/get-all-system-to-system same=true errorStillShown=1 dialogAgain=true",
+  "pass": true,
+  "shot": "desktop1440-s2s-2b-500-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|2c retry->recovered (500)",
+  "expected": "mock กลับปกติ แล้วกด retry: เรียก API เดิมซ้ำ และข้อมูลแสดง",
+  "actual": "newReqs=1 same=true errorLeft=0 rows=2 dialog=null",
+  "pass": true,
+  "shot": "desktop1440-s2s-2c-500-recovered.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|2 fail 50001",
+  "expected": "แสดง error state + ปุ่ม retry",
+  "actual": "errorState=1 text=\"Could not load the list Check your connection and try again. Try again\" retryBtn=1 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-s2s-2-50001-error-with-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|2 fail 50001 fact",
+  "expected": "(ข้อเท็จจริง ERR-03: ไม่นับ fail) dialog กลางซ้อนกับ error state",
+  "actual": "dialog=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|2b retry(still 50001)",
+  "expected": "กด retry แล้วเรียก API เดิมซ้ำ (method/URL/body เดิม)",
+  "actual": "newReqs=1 GET http://localhost:4302/v1/SystemToSystem/get-all-system-to-system same=true errorStillShown=1 dialogAgain=true",
+  "pass": true,
+  "shot": "desktop1440-s2s-2b-50001-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|2c retry->recovered (50001)",
+  "expected": "mock กลับปกติ แล้วกด retry: เรียก API เดิมซ้ำ และข้อมูลแสดง",
+  "actual": "newReqs=1 same=true errorLeft=0 rows=2 dialog=null",
+  "pass": true,
+  "shot": "desktop1440-s2s-2c-50001-recovered.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|3 empty",
+  "expected": "API ตอบว่าง → \"No Data Available\"",
+  "actual": "NoDataAvailable=true headings=[\"No Data Available\"] box(empty-result)=1 footer=\"Showing 0 to 0 of 0 entries\" paginator=1 addRoleBtn=0 addUserBtn=0 tabCounts=[\"4\",\"8\",\"0\"]",
+  "pass": true,
+  "shot": "desktop1440-s2s-3-empty.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|4 filter no match",
+  "expected": "ค้นหาไม่เจอ → \"No result matches…\" + ปุ่ม Reset filters",
+  "actual": "msg=\"No Data Available No result matches. Change the search or reset the filters. Reset filters\" noun-ok=true resetBtn=1 rows=0",
+  "pass": true,
+  "shot": "desktop1440-s2s-4-no-match.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "System to System|4b Reset filters",
+  "expected": "กด Reset filters แล้วรายการกลับมา",
+  "actual": "rows=2 (เดิม 2) search=\"\"",
+  "pass": true,
+  "shot": "desktop1440-s2s-4b-after-reset.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|0 baseline",
+  "expected": "ตารางมีข้อมูล",
+  "actual": "rows=4",
+  "pass": true,
+  "shot": "desktop1440-roles-0-baseline.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|1 slow",
+  "expected": "แสดง skeleton ระหว่างโหลด (ไม่มีแถวข้อมูล)",
+  "actual": "skeleton=1 role=status skelRows=6 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-roles-1-skeleton.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|1b slow->loaded",
+  "expected": "พอโหลดเสร็จ skeleton หาย ข้อมูลแสดง",
+  "actual": "skeletonLeft=0 rows=4",
+  "pass": true,
+  "shot": "desktop1440-roles-1b-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|2 fail 500",
+  "expected": "แสดง error state + ปุ่ม retry",
+  "actual": "errorState=1 text=\"We couldn’t load roles The server didn’t answer. Try again. If it keeps happening, contact IT Support. Try again\" retryBtn=1 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-roles-2-500-error-with-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|2 fail 500 fact",
+  "expected": "(ข้อเท็จจริง ERR-03: ไม่นับ fail) dialog กลางซ้อนกับ error state",
+  "actual": "dialog=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|2b retry(still 500)",
+  "expected": "กด retry แล้วเรียก API เดิมซ้ำ (method/URL/body เดิม)",
+  "actual": "newReqs=1 GET http://localhost:4302/v1/Roles/get-all-roles same=true errorStillShown=1 dialogAgain=true",
+  "pass": true,
+  "shot": "desktop1440-roles-2b-500-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|2c retry->recovered (500)",
+  "expected": "mock กลับปกติ แล้วกด retry: เรียก API เดิมซ้ำ และข้อมูลแสดง",
+  "actual": "newReqs=1 same=true errorLeft=0 rows=4 dialog=null",
+  "pass": true,
+  "shot": "desktop1440-roles-2c-500-recovered.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|2 fail 50001",
+  "expected": "แสดง error state + ปุ่ม retry",
+  "actual": "errorState=1 text=\"We couldn’t load roles The server didn’t answer. Try again. If it keeps happening, contact IT Support. Try again\" retryBtn=1 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-roles-2-50001-error-with-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|2 fail 50001 fact",
+  "expected": "(ข้อเท็จจริง ERR-03: ไม่นับ fail) dialog กลางซ้อนกับ error state",
+  "actual": "dialog=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|2b retry(still 50001)",
+  "expected": "กด retry แล้วเรียก API เดิมซ้ำ (method/URL/body เดิม)",
+  "actual": "newReqs=1 GET http://localhost:4302/v1/Roles/get-all-roles same=true errorStillShown=1 dialogAgain=true",
+  "pass": true,
+  "shot": "desktop1440-roles-2b-50001-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|2c retry->recovered (50001)",
+  "expected": "mock กลับปกติ แล้วกด retry: เรียก API เดิมซ้ำ และข้อมูลแสดง",
+  "actual": "newReqs=1 same=true errorLeft=0 rows=4 dialog=null",
+  "pass": true,
+  "shot": "desktop1440-roles-2c-50001-recovered.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|3 empty",
+  "expected": "API ตอบว่าง → \"No Data Available\"",
+  "actual": "NoDataAvailable=false headings=[\"No roles yet\"] box(none-yet)=1 footer=\"null\" paginator=0 addRoleBtn=1 addUserBtn=0 tabCounts=null",
+  "pass": false,
+  "shot": "desktop1440-roles-3-empty.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|3b empty Add role",
+  "expected": "ปุ่ม Add role (empty-add-role) พาไป roles/new",
+  "actual": "url=/setting/users-setting/roles/new",
+  "pass": true,
+  "shot": "desktop1440-roles-3b-add-role-target.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|4 filter no match",
+  "expected": "ค้นหาไม่เจอ → \"No role matches…\" + ปุ่ม Reset filters",
+  "actual": "msg=\"No Data Available No role matches. Change the search or reset the filters. Reset filters\" noun-ok=true resetBtn=1 rows=0",
+  "pass": true,
+  "shot": "desktop1440-roles-4-no-match.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Roles|4b Reset filters",
+  "expected": "กด Reset filters แล้วรายการกลับมา",
+  "actual": "rows=4 (เดิม 4) search=\"\"",
+  "pass": true,
+  "shot": "desktop1440-roles-4b-after-reset.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|0 baseline",
+  "expected": "ตารางมีข้อมูล",
+  "actual": "rows=5",
+  "pass": true,
+  "shot": "desktop1440-users-0-baseline.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|1 slow",
+  "expected": "แสดง skeleton ระหว่างโหลด (ไม่มีแถวข้อมูล)",
+  "actual": "skeleton=1 role=status skelRows=6 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-users-1-skeleton.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|1b slow->loaded",
+  "expected": "พอโหลดเสร็จ skeleton หาย ข้อมูลแสดง",
+  "actual": "skeletonLeft=0 rows=5",
+  "pass": true,
+  "shot": "desktop1440-users-1b-loaded.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|2 fail 500",
+  "expected": "แสดง error state + ปุ่ม retry",
+  "actual": "errorState=1 text=\"We couldn’t load users The server didn’t answer. Try again. If it keeps happening, contact IT Support. Try again\" retryBtn=1 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-users-2-500-error-with-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|2 fail 500 fact",
+  "expected": "(ข้อเท็จจริง ERR-03: ไม่นับ fail) dialog กลางซ้อนกับ error state",
+  "actual": "dialog=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|2b retry(still 500)",
+  "expected": "กด retry แล้วเรียก API เดิมซ้ำ (method/URL/body เดิม)",
+  "actual": "newReqs=1 GET http://localhost:4302/v1/Users/get-all-users same=true errorStillShown=1 dialogAgain=true",
+  "pass": true,
+  "shot": "desktop1440-users-2b-500-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|2c retry->recovered (500)",
+  "expected": "mock กลับปกติ แล้วกด retry: เรียก API เดิมซ้ำ และข้อมูลแสดง",
+  "actual": "newReqs=1 same=true errorLeft=0 rows=5 dialog=null",
+  "pass": true,
+  "shot": "desktop1440-users-2c-500-recovered.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|2 fail 50001",
+  "expected": "แสดง error state + ปุ่ม retry",
+  "actual": "errorState=1 text=\"We couldn’t load users The server didn’t answer. Try again. If it keeps happening, contact IT Support. Try again\" retryBtn=1 dataRows=0 reqs=1",
+  "pass": true,
+  "shot": "desktop1440-users-2-50001-error-with-dialog.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|2 fail 50001 fact",
+  "expected": "(ข้อเท็จจริง ERR-03: ไม่นับ fail) dialog กลางซ้อนกับ error state",
+  "actual": "dialog=\"Something went wrong The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT\"",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|2b retry(still 50001)",
+  "expected": "กด retry แล้วเรียก API เดิมซ้ำ (method/URL/body เดิม)",
+  "actual": "newReqs=1 GET http://localhost:4302/v1/Users/get-all-users same=true errorStillShown=1 dialogAgain=true",
+  "pass": true,
+  "shot": "desktop1440-users-2b-50001-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|2c retry->recovered (50001)",
+  "expected": "mock กลับปกติ แล้วกด retry: เรียก API เดิมซ้ำ และข้อมูลแสดง",
+  "actual": "newReqs=1 same=true errorLeft=0 rows=5 dialog=null",
+  "pass": true,
+  "shot": "desktop1440-users-2c-50001-recovered.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|3 empty",
+  "expected": "API ตอบว่าง → \"No Data Available\"",
+  "actual": "NoDataAvailable=false headings=[\"No users yet\"] box(none-yet)=1 footer=\"null\" paginator=0 addRoleBtn=0 addUserBtn=0 tabCounts=null",
+  "pass": false,
+  "shot": "desktop1440-users-3-empty.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|4 filter no match",
+  "expected": "ค้นหาไม่เจอ → \"No user matches…\" + ปุ่ม Reset filters",
+  "actual": "msg=\"No Data Available No user matches. Change the search or reset the filters. Reset filters\" noun-ok=true resetBtn=1 rows=0",
+  "pass": true,
+  "shot": "desktop1440-users-4-no-match.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-ERR-006",
+  "step": "Users|4b Reset filters",
+  "expected": "กด Reset filters แล้วรายการกลับมา",
+  "actual": "rows=5 (เดิม 5) search=\"\"",
+  "pass": true,
+  "shot": "desktop1440-users-4b-after-reset.png"
+ }
+]
