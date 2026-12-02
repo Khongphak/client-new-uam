@@ -1,3 +1,4 @@
+export { UTableEmpty } from './table-empty';
 export { UTableFooter } from './table-footer';
 export { UTableToolbar } from './table-toolbar';
 export {

@@ -4,14 +4,14 @@ import { Avatar } from 'primeng/avatar';
 import { TableModule } from 'primeng/table';
 
 import { URow, UStatus } from '../../shared/ui';
-import { createTableView, UTableFooter, UTableToolbar } from '../../shared/table';
+import { createTableView, UTableEmpty, UTableFooter, UTableToolbar } from '../../shared/table';
 import { initials, userFilters, UserRow } from './list-rows';
 import { USER_VIEW_LINK } from './links';
 
 /** Users tab: search + Department / UAM role / Status filters, table on desktop, tappable list on phone. */
 @Component({
   selector: 'app-users-table',
-  imports: [Avatar, RouterLink, TableModule, URow, UStatus, UTableFooter, UTableToolbar],
+  imports: [Avatar, RouterLink, TableModule, URow, UStatus, UTableEmpty, UTableFooter, UTableToolbar],
   templateUrl: './users-table.html',
   styleUrl: './list-table.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

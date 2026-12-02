@@ -77,7 +77,14 @@
             ? 'Add the first user to start giving people access to systems.'
             : 'Create a role first. A user can only get access to a system through a role.'
         "
-      />
+      >
+        @if (tab() === 'roles') {
+          <a pButton uStateActions routerLink="/setting/users-setting/roles/new" data-testid="empty-add-role">
+            <i class="pi pi-plus" aria-hidden="true"></i>
+            <span>Add role</span>
+          </a>
+        }
+      </u-state>
     </div>
   } @else if (tab() === 'users') {
     <app-users-table [rows]="users.value()!" />

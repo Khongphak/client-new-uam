@@ -52,13 +52,7 @@
     } @else {
       @let v = view();
       @if (v.total() === 0) {
-        <p class="empty" data-testid="empty-result">
-          @if (v.hasActive()) {
-            No result matches. Change the search or reset the filters.
-          } @else {
-            Nothing here yet.
-          }
-        </p>
+        <u-table-empty [view]="v" noun="result" data-testid="empty-result" />
       } @else {
         <div class="only-desk table-wrap">
           <table class="dt" [attr.data-testid]="'table-' + tab().id">
