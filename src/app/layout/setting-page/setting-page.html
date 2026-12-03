@@ -1,0 +1,19 @@
+<div class="phead">
+  <div class="phead-in">
+    <h1>Setting</h1>
+  </div>
+</div>
+<section class="content" aria-label="Setting">
+  <u-sys-grid data-testid="setting-grid">
+    @for (c of cards(); track c.id) {
+      <a
+        uSysCard
+        [routerLink]="c.route"
+        [name]="c.name"
+        [description]="c.description"
+        [icon]="c.icon"
+        [attr.data-testid]="'setting-card-' + c.id"
+      ></a>
+    }
+  </u-sys-grid>
+</section>

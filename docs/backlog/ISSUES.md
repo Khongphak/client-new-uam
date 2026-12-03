@@ -24,7 +24,7 @@
 | UAM-ERR-05 | #19 | 5 | สถานะ loading / empty / error ของตารางและรายการ ("No Data Available") |
 | UAM-HOM-01 | #20 | 5 | Home: การ์ดระบบ (`u-sys-grid`/`u-sys-card`) |
 | UAM-RPT-02 | #21 | 5 | Report: แจ้งผู้ใช้เมื่อดาวน์โหลดไม่สำเร็จ (toast) |
-| UAM-SHL-03 | #22 | 5 | กติกาของ route `/setting` (เด้งไปหน้าลูกแรกที่มีสิทธิ์) |
+| UAM-SHL-03 | #22 | 5 | กติกาของ route `/setting` (คงหน้าการ์ดเดิม กรองตามสิทธิ์) |
 | UAM-SYS-01 | #23 | 5 | System Setting: ตาราง 3 แท็บ (System / Menu / System to System) + ตัวกรอง |
 | UAM-USR-01 | #24 | 5 | User & Permission: ตาราง Roles/Users (แท็บ Roles ก่อน Users, fragment `#roles`/`#users`) |
 | UAM-HOM-02 | #25 | 6 | Home: สถานะ loading / empty ("Data not found") / error |
