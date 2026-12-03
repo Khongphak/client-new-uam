@@ -1,0 +1,72 @@
+[
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-RBAC-007",
+  "step": "1 DEVELOPER /setting",
+  "expected": "URL=/setting, การ์ด System Setting เท่านั้น",
+  "actual": "url=/setting cards=[{\"tid\":\"setting-card-system-setting\",\"text\":\"System Setting Manage systems, menus and system-to-system links\",\"href\":\"/setting/system-setting\"}] sidebar=[Phillip Life | Home | System Setting]",
+  "pass": true,
+  "shot": "desktop1440-1-developer-setting.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-RBAC-007",
+  "step": "3a DEVELOPER click System Setting card",
+  "expected": "ไปหน้า System Setting",
+  "actual": "url=/setting/system-setting h1=\"System Setting\" table-system=1",
+  "pass": true,
+  "shot": "desktop1440-3a-developer-click-system-setting.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-RBAC-007",
+  "step": "2 ADMIN /setting",
+  "expected": "การ์ด System Setting และ User & Permission",
+  "actual": "url=/setting cards=[{\"tid\":\"setting-card-system-setting\",\"text\":\"System Setting Manage systems, menus and system-to-system links\",\"href\":\"/setting/system-setting\"},{\"tid\":\"setting-card-user-permission\",\"text\":\"User & Permission Manage roles and users\",\"href\":\"/setting/users-setting\"}]",
+  "pass": true,
+  "shot": "desktop1440-2-admin-setting.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-RBAC-007",
+  "step": "3b ADMIN click System Setting card",
+  "expected": "ไปหน้า System Setting",
+  "actual": "url=/setting/system-setting h1=\"System Setting\" table-system=1",
+  "pass": true,
+  "shot": "desktop1440-3b-admin-click-system-setting.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-RBAC-007",
+  "step": "3c (เสริม) ADMIN click User & Permission card",
+  "expected": "(ข้อมูลเสริม ไม่นับ) ไปหน้า users-setting",
+  "actual": "url=/setting/users-setting",
+  "pass": true,
+  "shot": "desktop1440-3c-admin-click-user-permission.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-RBAC-007",
+  "step": "4 AUDIT /setting",
+  "expected": "แสดงหน้า 403",
+  "actual": "url=/forbidden cards=0 body=\"Phillip Life 403 You don’t have access to this page Your UAM role can’t open this page. If you need it, ask a UAM admin to change your role. Back to Home Contact IT Support\"",
+  "pass": true,
+  "shot": "desktop1440-4-audit-setting-403.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-RBAC-007",
+  "step": "4 USER /setting",
+  "expected": "แสดงหน้า 403",
+  "actual": "url=/forbidden cards=0 body=\"Phillip Life 403 You don’t have access to this page Your UAM role can’t open this page. If you need it, ask a UAM admin to change your role. Back to Home Contact IT Support\"",
+  "pass": true,
+  "shot": "desktop1440-4-plain-setting-403.png"
+ }
+]
