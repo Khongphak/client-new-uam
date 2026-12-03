@@ -2,7 +2,7 @@ import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ErrorHandler, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 
 import { HomeApi } from '../../access/api/home-api';
 import { routes } from '../../app.routes';
@@ -131,5 +131,70 @@ describe('HomePage when the systems request fails (UAM-ERR-09)', () => {
       ).toContain('Can’t reach the server'),
     );
     dialogs.destroy();
+  });
+});
+
+describe('HomePage states (UAM-HOM-02)', () => {
+  function setup(getUserSystems: () => unknown) {
+    TestBed.configureTestingModule({
+      providers: [{ provide: HomeApi, useValue: { getUserSystems } }],
+    });
+    sessionStorage.clear();
+    TestBed.inject(Session).signIn('AD', 'sid', profile);
+    const fixture = TestBed.createComponent(HomePage);
+    return { fixture, el: fixture.nativeElement as HTMLElement };
+  }
+  const q = (el: HTMLElement, id: string) => el.querySelector(`[data-testid="${id}"]`);
+
+  it('shows a skeleton card grid while the request is pending, with no cards', async () => {
+    const { fixture, el } = setup(() => new Subject());
+    fixture.detectChanges();
+    TestBed.tick(); // a pending request never stabilises, so flush effects by hand
+    const skeleton = q(el, 'home-skeleton');
+    expect(skeleton?.getAttribute('role')).toBe('status');
+    expect(skeleton?.getAttribute('aria-label')).toBe('Loading your systems');
+    expect(skeleton?.querySelectorAll('u-skel').length).toBeGreaterThan(0);
+    expect(el.querySelectorAll('[uSysCard]').length).toBe(0);
+    expect(q(el, 'home-empty')).toBeNull();
+    expect(q(el, 'home-error')).toBeNull();
+    expect(q(el, 'home-summary')?.textContent).toContain('Loading your systems…');
+  });
+
+  it('shows the empty state with a Contact IT Support link when the user has no systems', async () => {
+    const { fixture, el } = setup(() => of([]));
+    await fixture.whenStable();
+    const empty = q(el, 'home-empty');
+    expect(empty?.textContent).toContain('No systems yet');
+    expect(empty?.textContent).toContain('Ask your manager or IT Support');
+    expect(q(el, 'home-support')?.getAttribute('href')).toBe('mailto:ITSupport@philliplife.com');
+    expect(q(el, 'home-skeleton')).toBeNull();
+    expect(q(el, 'home-error')).toBeNull();
+    expect(q(el, 'home-grid')).toBeNull();
+  });
+
+  it('shows the error state with Try again; retry reloads and then renders the cards', async () => {
+    let fail = true;
+    const getUserSystems = vi.fn(() =>
+      fail ? throwError(() => new Error('boom')) : of([item({})]),
+    );
+    const { fixture, el } = setup(getUserSystems);
+    await fixture.whenStable();
+    expect(q(el, 'home-error')?.textContent).toContain('We couldn’t load your systems');
+    expect(q(el, 'home-empty')).toBeNull();
+    expect(q(el, 'home-grid')).toBeNull();
+
+    fail = false;
+    (q(el, 'home-retry') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(getUserSystems).toHaveBeenCalledTimes(2);
+    expect(q(el, 'home-error')).toBeNull();
+    expect(el.querySelectorAll('[uSysCard]').length).toBe(1);
+  });
+
+  it('keeps the cards (no skeleton flash) when data is present', async () => {
+    const { fixture, el } = setup(() => of([item({})]));
+    await fixture.whenStable();
+    expect(q(el, 'home-skeleton')).toBeNull();
+    expect(q(el, 'home-grid')).not.toBeNull();
   });
 });
