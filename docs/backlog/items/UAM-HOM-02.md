@@ -24,7 +24,7 @@ labels: ["feature", "hom", "P3", "wave-6"]
 - ที่มาของ requirement (ชื่อ path ของระบบเดิม — **อ้างอิงที่มาเท่านั้น ห้ามอ่าน/คัดลอก/ยึดโครงสร้างตาม** ดู CLAUDE.md §1 ข้อ 2): `main/home/home`
 
 ## 🐞 Actual result (ปัจจุบัน)
-spinner + "Data not found"
+(ก่อนทำ) grid ว่างตอน pending/error ไม่มี skeleton/empty/error state
 
 ## ✅ Expected result
 ตรงกับ artboard 19–21

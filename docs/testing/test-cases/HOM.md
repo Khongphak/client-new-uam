@@ -39,8 +39,8 @@
 | # | ขั้นตอน (Action) | ผลที่คาดหวัง (Expected) | ผลจริง | ผ่าน/ไม่ผ่าน |
 |---|---|---|---|---|
 | 1 | API ช้า | skeleton | | ☐ |
-| 2 | ไม่มีระบบ | "Data not found" (หรือ message จาก server) | | ☐ |
-| 3 | API ล้ม | error + retry | | ☐ |
+| 2 | ไม่มีระบบ | แสดง empty "No systems yet" + ข้อความแนะนำ + ปุ่ม Contact IT Support (ตาม artboard HomeEmpty; ไม่มี message จาก server เพราะ API layer ส่งต่อเฉพาะ `data`) | | ☐ |
+| 3 | API ล้ม | error state "We couldn't load your systems" + ปุ่ม Try again (กด retry แล้วโหลดใหม่) — หมายเหตุ: dialog ERR-03 ขึ้นพร้อมกันและ overlay บังปุ่มจนกด Close (ข้อเท็จจริง ไม่นับ fail ติดตามที่ #140) | | ☐ |
 
 ## TC-HOM-003 — Home: ค้นหาและกรองชนิดระบบ
 
