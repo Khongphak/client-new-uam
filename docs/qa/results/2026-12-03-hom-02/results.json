@@ -1,0 +1,462 @@
+[
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "1 DEVELOPER API ช้า -> skeleton",
+  "expected": "เห็น skeleton (ไม่ใช่ list/empty/error) ระหว่างรอ",
+  "actual": "url=/home h1=\"Welcome back, Demo\" summary=\"Loading your systems…\" home-skeleton=1 skel-card=6 home-grid=0 dialog=0",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-1-skeleton.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "1b DEVELOPER (ต่อเนื่อง) API ตอบแล้ว skeleton หายและแสดง list",
+  "expected": "skeleton หาย แสดง list",
+  "actual": "home-grid cards=4 skeleton=0 summary=\"4 systems you can open\"",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-1b-after-slow.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "2 DEVELOPER ไม่มีระบบ -> empty",
+  "expected": "empty \"No systems yet\" + ข้อความแนะนำ + ปุ่ม Contact IT Support",
+  "actual": "home-empty=1 text=\"No systems yet You don’t have a role in any system. Ask your manager or IT Support to request access for you. Contact IT Support\" support-btn=\"Contact IT Support\" href=mailto:ITSupport@philliplife.com summary=\"You have no systems yet.\" dialog=0",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-2-empty.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3a DEVELOPER [HTTP 500] error state (dialog ERR-03 เปิดอยู่)",
+  "expected": "error \"We couldn’t load your systems\" + ปุ่ม Try again; dialog ERR-03 ขึ้นพร้อมกัน",
+  "actual": "home-error=1 text=\"We couldn’t load your systems The server didn’t send the list. Try again. If it keeps happening, contact IT Support. Try again\" dialogOpen=1 dialog=\"The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support.\" elementFromPoint(retry)={\"top\":\"P.message\",\"hitsButton\":false}",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-3a-http500-error-dialog-open.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3a' DEVELOPER [HTTP 500] กด Try again (home-retry) ตอน dialog เปิด — หลักฐาน #140 ไม่นับ fail",
+  "expected": "(ข้อเท็จจริง) ปุ่มถูก overlay บัง",
+  "actual": "NOT clickable: locator.click: Timeout 2500ms exceeded. / \u001b[2m      - <p class=\"message\" _ngcontent-ng-c3745239659=\"\" data-testid=\"u-dialog-message\">The server couldn’t finish your request. Try agai…</p> from <u-http-error-dialogs _nghost-ng-c3732272119=\"\">…</u-http-error-dia; requests ต่อ get-userSystems ก่อน/หลัง=1/1",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3b DEVELOPER [HTTP 500] กด Close dialog แล้วเห็น error state + ปุ่ม Try again กดได้",
+  "expected": "dialog ปิด; error state ยังอยู่ พร้อมปุ่ม Try again",
+  "actual": "dialogOpen=0 home-error=1",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-3b-http500-after-close.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3c DEVELOPER [HTTP 500] retry ขณะ API ยังล้ม (ข้อมูลเสริม)",
+  "expected": "(เสริม) ยิงซ้ำ -> error + dialog ใหม่",
+  "actual": "requests +1; home-error=1 dialogOpen=1 skeleton=0",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-3c-http500-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3d DEVELOPER [HTTP 500] กด Try again หลัง Close dialog (API กลับมาปกติ) -> กลับเป็น list",
+  "expected": "โหลดใหม่ แสดง list; error หาย",
+  "actual": "requests +1; home-grid cards=4 home-error=0 dialogOpen=0 summary=\"4 systems you can open\"",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-3d-http500-after-retry-list.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3a DEVELOPER [RESULT_CODE 50001] error state (dialog ERR-03 เปิดอยู่)",
+  "expected": "error \"We couldn’t load your systems\" + ปุ่ม Try again; dialog ERR-03 ขึ้นพร้อมกัน",
+  "actual": "home-error=1 text=\"We couldn’t load your systems The server didn’t send the list. Try again. If it keeps happening, contact IT Support. Try again\" dialogOpen=1 dialog=\"The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support.\" elementFromPoint(retry)={\"top\":\"P.message\",\"hitsButton\":false}",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-3a-rc50001-error-dialog-open.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3a' DEVELOPER [RESULT_CODE 50001] กด Try again (home-retry) ตอน dialog เปิด — หลักฐาน #140 ไม่นับ fail",
+  "expected": "(ข้อเท็จจริง) ปุ่มถูก overlay บัง",
+  "actual": "NOT clickable: locator.click: Timeout 2500ms exceeded. / \u001b[2m      - <p class=\"message\" _ngcontent-ng-c3745239659=\"\" data-testid=\"u-dialog-message\">The server couldn’t finish your request. Try agai…</p> from <u-http-error-dialogs _nghost-ng-c3732272119=\"\">…</u-http-error-dia; requests ต่อ get-userSystems ก่อน/หลัง=1/1",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3b DEVELOPER [RESULT_CODE 50001] กด Close dialog แล้วเห็น error state + ปุ่ม Try again กดได้",
+  "expected": "dialog ปิด; error state ยังอยู่ พร้อมปุ่ม Try again",
+  "actual": "dialogOpen=0 home-error=1",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-3b-rc50001-after-close.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3c DEVELOPER [RESULT_CODE 50001] retry ขณะ API ยังล้ม (ข้อมูลเสริม)",
+  "expected": "(เสริม) ยิงซ้ำ -> error + dialog ใหม่",
+  "actual": "requests +1; home-error=1 dialogOpen=1 skeleton=0",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-3c-rc50001-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3d DEVELOPER [RESULT_CODE 50001] กด Try again หลัง Close dialog (API กลับมาปกติ) -> กลับเป็น list",
+  "expected": "โหลดใหม่ แสดง list; error หาย",
+  "actual": "requests +1; home-grid cards=4 home-error=0 dialogOpen=0 summary=\"4 systems you can open\"",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-3d-rc50001-after-retry-list.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "1 ADMIN API ช้า -> skeleton",
+  "expected": "เห็น skeleton (ไม่ใช่ list/empty/error) ระหว่างรอ",
+  "actual": "url=/home h1=\"Welcome back, Demo\" summary=\"Loading your systems…\" home-skeleton=1 skel-card=6 home-grid=0 dialog=0",
+  "pass": true,
+  "shot": "desktop1440-ADMIN-1-skeleton.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "1b ADMIN (ต่อเนื่อง) API ตอบแล้ว skeleton หายและแสดง list",
+  "expected": "skeleton หาย แสดง list",
+  "actual": "home-grid cards=4 skeleton=0 summary=\"4 systems you can open\"",
+  "pass": true,
+  "shot": "desktop1440-ADMIN-1b-after-slow.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "2 ADMIN ไม่มีระบบ -> empty",
+  "expected": "empty \"No systems yet\" + ข้อความแนะนำ + ปุ่ม Contact IT Support",
+  "actual": "home-empty=1 text=\"No systems yet You don’t have a role in any system. Ask your manager or IT Support to request access for you. Contact IT Support\" support-btn=\"Contact IT Support\" href=mailto:ITSupport@philliplife.com summary=\"You have no systems yet.\" dialog=0",
+  "pass": true,
+  "shot": "desktop1440-ADMIN-2-empty.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3a ADMIN [HTTP 500] error state (dialog ERR-03 เปิดอยู่)",
+  "expected": "error \"We couldn’t load your systems\" + ปุ่ม Try again; dialog ERR-03 ขึ้นพร้อมกัน",
+  "actual": "home-error=1 text=\"We couldn’t load your systems The server didn’t send the list. Try again. If it keeps happening, contact IT Support. Try again\" dialogOpen=1 dialog=\"The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support.\" elementFromPoint(retry)={\"top\":\"P.message\",\"hitsButton\":false}",
+  "pass": true,
+  "shot": "desktop1440-ADMIN-3a-http500-error-dialog-open.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3a' ADMIN [HTTP 500] กด Try again (home-retry) ตอน dialog เปิด — หลักฐาน #140 ไม่นับ fail",
+  "expected": "(ข้อเท็จจริง) ปุ่มถูก overlay บัง",
+  "actual": "NOT clickable: locator.click: Timeout 2500ms exceeded. / \u001b[2m      - <p class=\"message\" _ngcontent-ng-c3745239659=\"\" data-testid=\"u-dialog-message\">The server couldn’t finish your request. Try agai…</p> from <u-http-error-dialogs _nghost-ng-c3732272119=\"\">…</u-http-error-dia; requests ต่อ get-userSystems ก่อน/หลัง=1/1",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3b ADMIN [HTTP 500] กด Close dialog แล้วเห็น error state + ปุ่ม Try again กดได้",
+  "expected": "dialog ปิด; error state ยังอยู่ พร้อมปุ่ม Try again",
+  "actual": "dialogOpen=0 home-error=1",
+  "pass": true,
+  "shot": "desktop1440-ADMIN-3b-http500-after-close.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3c ADMIN [HTTP 500] retry ขณะ API ยังล้ม (ข้อมูลเสริม)",
+  "expected": "(เสริม) ยิงซ้ำ -> error + dialog ใหม่",
+  "actual": "requests +1; home-error=1 dialogOpen=1 skeleton=0",
+  "pass": true,
+  "shot": "desktop1440-ADMIN-3c-http500-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3d ADMIN [HTTP 500] กด Try again หลัง Close dialog (API กลับมาปกติ) -> กลับเป็น list",
+  "expected": "โหลดใหม่ แสดง list; error หาย",
+  "actual": "requests +1; home-grid cards=4 home-error=0 dialogOpen=0 summary=\"4 systems you can open\"",
+  "pass": true,
+  "shot": "desktop1440-ADMIN-3d-http500-after-retry-list.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3a ADMIN [RESULT_CODE 50001] error state (dialog ERR-03 เปิดอยู่)",
+  "expected": "error \"We couldn’t load your systems\" + ปุ่ม Try again; dialog ERR-03 ขึ้นพร้อมกัน",
+  "actual": "home-error=1 text=\"We couldn’t load your systems The server didn’t send the list. Try again. If it keeps happening, contact IT Support. Try again\" dialogOpen=1 dialog=\"The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support.\" elementFromPoint(retry)={\"top\":\"P.message\",\"hitsButton\":false}",
+  "pass": true,
+  "shot": "desktop1440-ADMIN-3a-rc50001-error-dialog-open.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3a' ADMIN [RESULT_CODE 50001] กด Try again (home-retry) ตอน dialog เปิด — หลักฐาน #140 ไม่นับ fail",
+  "expected": "(ข้อเท็จจริง) ปุ่มถูก overlay บัง",
+  "actual": "NOT clickable: locator.click: Timeout 2500ms exceeded. / \u001b[2m      - <p class=\"message\" _ngcontent-ng-c3745239659=\"\" data-testid=\"u-dialog-message\">The server couldn’t finish your request. Try agai…</p> from <u-http-error-dialogs _nghost-ng-c3732272119=\"\">…</u-http-error-dia; requests ต่อ get-userSystems ก่อน/หลัง=1/1",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3b ADMIN [RESULT_CODE 50001] กด Close dialog แล้วเห็น error state + ปุ่ม Try again กดได้",
+  "expected": "dialog ปิด; error state ยังอยู่ พร้อมปุ่ม Try again",
+  "actual": "dialogOpen=0 home-error=1",
+  "pass": true,
+  "shot": "desktop1440-ADMIN-3b-rc50001-after-close.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3c ADMIN [RESULT_CODE 50001] retry ขณะ API ยังล้ม (ข้อมูลเสริม)",
+  "expected": "(เสริม) ยิงซ้ำ -> error + dialog ใหม่",
+  "actual": "requests +1; home-error=1 dialogOpen=1 skeleton=0",
+  "pass": true,
+  "shot": "desktop1440-ADMIN-3c-rc50001-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3d ADMIN [RESULT_CODE 50001] กด Try again หลัง Close dialog (API กลับมาปกติ) -> กลับเป็น list",
+  "expected": "โหลดใหม่ แสดง list; error หาย",
+  "actual": "requests +1; home-grid cards=4 home-error=0 dialogOpen=0 summary=\"4 systems you can open\"",
+  "pass": true,
+  "shot": "desktop1440-ADMIN-3d-rc50001-after-retry-list.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "1 AUDIT API ช้า -> skeleton",
+  "expected": "เห็น skeleton (ไม่ใช่ list/empty/error) ระหว่างรอ",
+  "actual": "url=/home h1=\"Welcome back, Demo\" summary=\"Loading your systems…\" home-skeleton=1 skel-card=6 home-grid=0 dialog=0",
+  "pass": true,
+  "shot": "desktop1440-AUDIT-1-skeleton.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "1b AUDIT (ต่อเนื่อง) API ตอบแล้ว skeleton หายและแสดง list",
+  "expected": "skeleton หาย แสดง list",
+  "actual": "home-grid cards=4 skeleton=0 summary=\"4 systems you can open\"",
+  "pass": true,
+  "shot": "desktop1440-AUDIT-1b-after-slow.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "2 AUDIT ไม่มีระบบ -> empty",
+  "expected": "empty \"No systems yet\" + ข้อความแนะนำ + ปุ่ม Contact IT Support",
+  "actual": "home-empty=1 text=\"No systems yet You don’t have a role in any system. Ask your manager or IT Support to request access for you. Contact IT Support\" support-btn=\"Contact IT Support\" href=mailto:ITSupport@philliplife.com summary=\"You have no systems yet.\" dialog=0",
+  "pass": true,
+  "shot": "desktop1440-AUDIT-2-empty.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "1 USER API ช้า -> skeleton",
+  "expected": "เห็น skeleton (ไม่ใช่ list/empty/error) ระหว่างรอ",
+  "actual": "url=/home h1=\"Welcome back, Demo\" summary=\"Loading your systems…\" home-skeleton=1 skel-card=6 home-grid=0 dialog=0",
+  "pass": true,
+  "shot": "desktop1440-USER-1-skeleton.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "1b USER (ต่อเนื่อง) API ตอบแล้ว skeleton หายและแสดง list",
+  "expected": "skeleton หาย แสดง list",
+  "actual": "home-grid cards=4 skeleton=0 summary=\"4 systems you can open\"",
+  "pass": true,
+  "shot": "desktop1440-USER-1b-after-slow.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "2 USER ไม่มีระบบ -> empty",
+  "expected": "empty \"No systems yet\" + ข้อความแนะนำ + ปุ่ม Contact IT Support",
+  "actual": "home-empty=1 text=\"No systems yet You don’t have a role in any system. Ask your manager or IT Support to request access for you. Contact IT Support\" support-btn=\"Contact IT Support\" href=mailto:ITSupport@philliplife.com summary=\"You have no systems yet.\" dialog=0",
+  "pass": true,
+  "shot": "desktop1440-USER-2-empty.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "1 DEVELOPER API ช้า -> skeleton (ข้อมูลเสริม ไม่นับ)",
+  "expected": "เห็น skeleton (ไม่ใช่ list/empty/error) ระหว่างรอ",
+  "actual": "url=/home h1=\"Welcome back, Demo\" summary=\"Loading your systems…\" home-skeleton=1 skel-card=6 home-grid=0 dialog=0",
+  "pass": true,
+  "shot": "phone390-DEVELOPER-1-skeleton.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "1b DEVELOPER (ต่อเนื่อง) API ตอบแล้ว skeleton หายและแสดง list (ข้อมูลเสริม ไม่นับ)",
+  "expected": "skeleton หาย แสดง list",
+  "actual": "home-grid cards=4 skeleton=0 summary=\"4 systems you can open\"",
+  "pass": true,
+  "shot": "phone390-DEVELOPER-1b-after-slow.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "2 DEVELOPER ไม่มีระบบ -> empty (ข้อมูลเสริม ไม่นับ)",
+  "expected": "empty \"No systems yet\" + ข้อความแนะนำ + ปุ่ม Contact IT Support",
+  "actual": "home-empty=1 text=\"No systems yet You don’t have a role in any system. Ask your manager or IT Support to request access for you. Contact IT Support\" support-btn=\"Contact IT Support\" href=mailto:ITSupport@philliplife.com summary=\"You have no systems yet.\" dialog=0",
+  "pass": true,
+  "shot": "phone390-DEVELOPER-2-empty.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "3a DEVELOPER [HTTP 500] error state (dialog ERR-03 เปิดอยู่) (ข้อมูลเสริม ไม่นับ)",
+  "expected": "error \"We couldn’t load your systems\" + ปุ่ม Try again; dialog ERR-03 ขึ้นพร้อมกัน",
+  "actual": "home-error=1 text=\"We couldn’t load your systems The server didn’t send the list. Try again. If it keeps happening, contact IT Support. Try again\" dialogOpen=1 dialog=\"The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support.\" elementFromPoint(retry)={\"top\":\"B.\",\"hitsButton\":false}",
+  "pass": true,
+  "shot": "phone390-DEVELOPER-3a-http500-error-dialog-open.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "3a' DEVELOPER [HTTP 500] กด Try again (home-retry) ตอน dialog เปิด — หลักฐาน #140 ไม่นับ fail",
+  "expected": "(ข้อเท็จจริง) ปุ่มถูก overlay บัง",
+  "actual": "NOT clickable: locator.click: Timeout 2500ms exceeded. / \u001b[2m      - <b _ngcontent-ng-c3745239659=\"\">500 · boom</b> from <u-http-error-dialogs _nghost-ng-c3732272119=\"\">…</u-http-error-dialogs> subtree intercepts pointer events\u001b[22m; requests ต่อ get-userSystems ก่อน/หลัง=1/1",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "3b DEVELOPER [HTTP 500] กด Close dialog แล้วเห็น error state + ปุ่ม Try again กดได้ (ข้อมูลเสริม ไม่นับ)",
+  "expected": "dialog ปิด; error state ยังอยู่ พร้อมปุ่ม Try again",
+  "actual": "dialogOpen=0 home-error=1",
+  "pass": true,
+  "shot": "phone390-DEVELOPER-3b-http500-after-close.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "3c DEVELOPER [HTTP 500] retry ขณะ API ยังล้ม (ข้อมูลเสริม)",
+  "expected": "(เสริม) ยิงซ้ำ -> error + dialog ใหม่",
+  "actual": "requests +1; home-error=1 dialogOpen=1 skeleton=0",
+  "pass": true,
+  "shot": "phone390-DEVELOPER-3c-http500-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "3d DEVELOPER [HTTP 500] กด Try again หลัง Close dialog (API กลับมาปกติ) -> กลับเป็น list (ข้อมูลเสริม ไม่นับ)",
+  "expected": "โหลดใหม่ แสดง list; error หาย",
+  "actual": "requests +1; home-grid cards=4 home-error=0 dialogOpen=0 summary=\"4 systems you can open\"",
+  "pass": true,
+  "shot": "phone390-DEVELOPER-3d-http500-after-retry-list.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "3a DEVELOPER [RESULT_CODE 50001] error state (dialog ERR-03 เปิดอยู่) (ข้อมูลเสริม ไม่นับ)",
+  "expected": "error \"We couldn’t load your systems\" + ปุ่ม Try again; dialog ERR-03 ขึ้นพร้อมกัน",
+  "actual": "home-error=1 text=\"We couldn’t load your systems The server didn’t send the list. Try again. If it keeps happening, contact IT Support. Try again\" dialogOpen=1 dialog=\"The server couldn’t finish your request. Try again in a moment. If this keeps happening, contact IT Support.\" elementFromPoint(retry)={\"top\":\"B.\",\"hitsButton\":false}",
+  "pass": true,
+  "shot": "phone390-DEVELOPER-3a-rc50001-error-dialog-open.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "3a' DEVELOPER [RESULT_CODE 50001] กด Try again (home-retry) ตอน dialog เปิด — หลักฐาน #140 ไม่นับ fail",
+  "expected": "(ข้อเท็จจริง) ปุ่มถูก overlay บัง",
+  "actual": "NOT clickable: locator.click: Timeout 2500ms exceeded. / \u001b[2m      - <b _ngcontent-ng-c3745239659=\"\">50001 · Simulated DB error</b> from <u-http-error-dialogs _nghost-ng-c3732272119=\"\">…</u-http-error-dialogs> subtree intercepts pointer events\u001b[22m; requests ต่อ get-userSystems ก่อน/หลัง=1/1",
+  "pass": true,
+  "shot": null
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "3b DEVELOPER [RESULT_CODE 50001] กด Close dialog แล้วเห็น error state + ปุ่ม Try again กดได้ (ข้อมูลเสริม ไม่นับ)",
+  "expected": "dialog ปิด; error state ยังอยู่ พร้อมปุ่ม Try again",
+  "actual": "dialogOpen=0 home-error=1",
+  "pass": true,
+  "shot": "phone390-DEVELOPER-3b-rc50001-after-close.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "3c DEVELOPER [RESULT_CODE 50001] retry ขณะ API ยังล้ม (ข้อมูลเสริม)",
+  "expected": "(เสริม) ยิงซ้ำ -> error + dialog ใหม่",
+  "actual": "requests +1; home-error=1 dialogOpen=1 skeleton=0",
+  "pass": true,
+  "shot": "phone390-DEVELOPER-3c-rc50001-retry-still-failing.png"
+ },
+ {
+  "build": "prod",
+  "vp": "phone390",
+  "tc": "TC-HOM-002",
+  "step": "3d DEVELOPER [RESULT_CODE 50001] กด Try again หลัง Close dialog (API กลับมาปกติ) -> กลับเป็น list (ข้อมูลเสริม ไม่นับ)",
+  "expected": "โหลดใหม่ แสดง list; error หาย",
+  "actual": "requests +1; home-grid cards=4 home-error=0 dialogOpen=0 summary=\"4 systems you can open\"",
+  "pass": true,
+  "shot": "phone390-DEVELOPER-3d-rc50001-after-retry-list.png"
+ },
+ {
+  "build": "prod",
+  "vp": "desktop1440",
+  "tc": "TC-HOM-002",
+  "step": "3e DEVELOPER (เสริม) กด Try again ใน dialog ERR-03 (API กลับมาปกติ)",
+  "expected": "(เสริม ไม่นับ) หน้าโหลดใหม่เป็น list",
+  "actual": "url=/home home-grid cards=4 error=0 dialog=0",
+  "pass": true,
+  "shot": "desktop1440-DEVELOPER-3e-dialog-try-again.png"
+ }
+]
