@@ -143,7 +143,7 @@
 | # | ขั้นตอน (Action) | ผลที่คาดหวัง (Expected) | ผลจริง | ผ่าน/ไม่ผ่าน |
 |---|---|---|---|---|
 | 1 | DEVELOPER เปิด `/setting` | URL ยังเป็น `/setting` (ไม่ redirect) เห็นการ์ด System Setting เท่านั้น | | ☐ |
-| 2 | ADMIN เปิด `/setting` | เห็นการ์ด System Setting และ User & Permissions | | ☐ |
+| 2 | ADMIN เปิด `/setting` | เห็นการ์ด System Setting และ User & Permission | | ☐ |
 | 3 | กดการ์ด System Setting | ไปหน้า System Setting | | ☐ |
 | 4 | ผู้ใช้ที่ไม่มีสิทธิ์ลูกใดเลยเปิด `/setting` | แสดงหน้า 403 | | ☐ |
 

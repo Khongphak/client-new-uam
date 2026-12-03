@@ -19,7 +19,7 @@ labels: ["feature", "shl", "P2", "wave-5"]
 ## 📝 Description
 ดีไซน์ตัดหน้าการ์ด Setting ออก จึงต้องกำหนดว่า `/setting` ทำอะไร
 
-**ผู้ใช้ตัดสินแล้ว (2026-11-11, ยืนยันซ้ำ 2026-12-03):** `/setting` **คงหน้าการ์ดเดิม** ไม่ redirect ไปหน้าลูกแรก; หน้าตาใช้การ์ดแบบหน้า Home เดิม (`u-sys-grid` / `u-sys-card` ใน `uam.css`) ไม่มี artboard ใหม่ — กรองการ์ดตามสิทธิ์ (DEVELOPER เห็น System Setting; ADMIN เห็น System Setting + User & Permissions; super admin เห็นทั้งหมด ตามนโยบายสิทธิ์กลาง/design-spec "สิทธิ์ตาม route")
+**ผู้ใช้ตัดสินแล้ว (2026-11-11, ยืนยันซ้ำ 2026-12-03):** `/setting` **คงหน้าการ์ดเดิม** ไม่ redirect ไปหน้าลูกแรก; หน้าตาใช้การ์ดแบบหน้า Home เดิม (`u-sys-grid` / `u-sys-card` ใน `uam.css`) ไม่มี artboard ใหม่ — กรองการ์ดตามสิทธิ์ (DEVELOPER เห็น System Setting; ADMIN เห็น System Setting + User & Permission; super admin เห็นทั้งหมด ตามนโยบายสิทธิ์กลาง/design-spec "สิทธิ์ตาม route")
 
 ## 🎯 Design reference
 - Artboard: ไม่มี artboard ของหน้านี้ — ใช้การ์ดแบบหน้า Home (`u-sys-grid`/`u-sys-card`); README หัวข้อสิทธิ์ตาม route
