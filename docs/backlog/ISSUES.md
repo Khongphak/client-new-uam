@@ -69,3 +69,5 @@
 | UAM-ERR-10 | #135 | 5 | System Setting empty: ซ่อน footer "Showing 0 to 0" + paginator เมื่อไม่มีข้อมูล |
 | UAM-AUT-05 | #127 | 5 | ตัดสิน: Logout ที่ API ล้ม ควรแสดง error dialog ทับหน้า login ไหม |
 | UAM-DEMO-04 | #126 | 5 | Demo: เติมข้อมูล systemType และไอคอน category Systems/Menu ใน demo-api |
+| UAM-ROL-07 | #139 | 9 | ตัดสิน: parentId ของเมนูที่ย้ายกลุ่มใน update-role (client คงค่าเดิม) |
+| UAM-ERR-11 | #140 | 5 | dialog error (ERR-03) ซ้อนทับ error state ของตาราง — ปุ่ม Try again อาจกดไม่ได้ |
