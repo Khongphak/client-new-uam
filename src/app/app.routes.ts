@@ -37,6 +37,16 @@ export const routes: Routes = [
         loadComponent: () => import('./home/home-page/home-page').then((m) => m.HomePage),
       },
       {
+        path: 'setting',
+        title: 'Setting · UAM',
+        // Open to anyone allowed into at least one child; the page itself lists only the cards they may use.
+        canActivate: [
+          roleGuard([...ACCESS_POLICY['system-setting'], ...ACCESS_POLICY['user-permission']]),
+        ],
+        loadComponent: () =>
+          import('./layout/setting-page/setting-page').then((m) => m.SettingPage),
+      },
+      {
         path: 'report',
         title: 'Report · UAM',
         canActivate: [roleGuard(ACCESS_POLICY.report)],
