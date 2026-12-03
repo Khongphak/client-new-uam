@@ -61,7 +61,7 @@
 | [UAM-ERR-09](items/UAM-ERR-09.md) | dialog error ไม่ขึ้นทันทีเมื่อ rxResource ของหน้า Home/Report ล้ม (BUG-1 จาก QA) | 2 | 🟠 P1 | UAM-ERR-03 |
 | [UAM-ERR-05](items/UAM-ERR-05.md) | สถานะ loading / empty / error ของตารางและรายการ ("No Data Available") | 3 | 🟡 P2 | UAM-FND-04, UAM-FND-05 |
 | [UAM-HOM-01](items/UAM-HOM-01.md) | Home: การ์ดระบบ (`u-sys-grid`/`u-sys-card`) | 3 | 🟡 P2 | UAM-SHL-01, UAM-FND-06 |
-| [UAM-SHL-03](items/UAM-SHL-03.md) | กติกาของ route `/setting` (เด้งไปหน้าลูกแรกที่มีสิทธิ์) | 2 | 🟡 P2 | UAM-SHL-02 |
+| [UAM-SHL-03](items/UAM-SHL-03.md) | กติกาของ route `/setting` (คงหน้าการ์ดเดิม กรองตามสิทธิ์) | 2 | 🟡 P2 | UAM-SHL-02 |
 | [UAM-RPT-02](items/UAM-RPT-02.md) | Report: แจ้งผู้ใช้เมื่อดาวน์โหลดไม่สำเร็จ (toast) | 1 | 🟢 P3 | UAM-RPT-01, UAM-FND-04 |
 | [UAM-DEMO-03](items/UAM-DEMO-03.md) | Demo จำลอง error ผ่าน interceptor chain เดียวกับของจริง | 3 | 🟡 P2 | UAM-DEMO-01, UAM-API-02, UAM-ERR-03 |
 | [UAM-AUT-05](items/UAM-AUT-05.md) | ตัดสิน: Logout ที่ API ล้ม ควรแสดง error dialog ทับหน้า login ไหม | 0 | 🟢 P3 | UAM-AUT-04 |
