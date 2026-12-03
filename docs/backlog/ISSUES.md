@@ -66,5 +66,6 @@
 | UAM-AUT-04 | #114 | 7 | Logout ไม่ล้าง session (regression จาก AUT-03): เรียก logout API + ล้าง session |
 | UAM-ROL-06 | #125 | 9 | Role editor: โหลดเมนู/ไอคอนครั้งเดียวต่อ system ใช้ร่วมขั้น 2 และ 3 |
 | UAM-FND-08 | #130 | 5 | Toast บนจอ phone 390 ล้นขอบซ้าย (u-toast) |
+| UAM-ERR-10 | #135 | 5 | System Setting empty: ซ่อน footer "Showing 0 to 0" + paginator เมื่อไม่มีข้อมูล |
 | UAM-AUT-05 | #127 | 5 | ตัดสิน: Logout ที่ API ล้ม ควรแสดง error dialog ทับหน้า login ไหม |
 | UAM-DEMO-04 | #126 | 5 | Demo: เติมข้อมูล systemType และไอคอน category Systems/Menu ใน demo-api |

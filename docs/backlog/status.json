@@ -17,7 +17,7 @@
   "UAM-FND-06": "done",
   "UAM-RPT-01": "done",
   "UAM-SHL-02": "done",
-  "UAM-ERR-05": "todo",
+  "UAM-ERR-05": "done",
   "UAM-HOM-01": "done",
   "UAM-RPT-02": "todo",
   "UAM-SHL-03": "todo",
@@ -63,5 +63,6 @@
   "UAM-DEMO-04": "todo",
   "UAM-AUT-05": "todo",
   "UAM-ROL-06": "todo",
-  "UAM-FND-08": "todo"
+  "UAM-FND-08": "todo",
+  "UAM-ERR-10": "todo"
 }
