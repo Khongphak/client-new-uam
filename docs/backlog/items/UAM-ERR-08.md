@@ -17,7 +17,8 @@ labels: ["design", "err", "P3", "wave-5"]
 | 🚧 Blocks | — |
 | 👤 Role | `role:pm` (ตัดสินใจ) → `role:senior` ถ้าทำ (แตะ interceptor) |
 
-> ⛔ **ยังเริ่ม implement ไม่ได้** — ติด `status:backlog` จนกว่าผู้ใช้/PM จะตัดสินว่า "ทำ replay" หรือ "คง reload" ห้ามเปลี่ยน logic retry/refresh/logout เดิมก่อนมีคำตัดสิน (UAM-ERR-03: "เปลี่ยนเฉพาะ UI ไม่เปลี่ยน logic การ retry/logout")
+> ✅ **ผู้ใช้ตัดสินแล้ว (2026-12-19): ตัวเลือก A — replay request** (กด Try again ส่ง request ที่ล้มซ้ำแทน reload หน้า) งานเป็น `role:senior` (แตะ interceptor) รอ Senior รีวิวและติด `status:ready`
+> ⚠️ คำถามที่ยังไม่มีคำตอบ — Senior/PM ต้องเสนอและให้ผู้ใช้ยืนยันก่อนลงมือ: (1) หลาย request ล้มพร้อมกัน replay ทั้งหมดหรือเฉพาะตัวล่าสุด (2) request ที่ไม่ idempotent (POST add/update) ควร replay ไหม (เสี่ยงบันทึกซ้ำ) — ห้ามเดา
 
 ## 📝 Description
 พบจากการรีวิว PR #94: ปุ่ม "Try again" ใน dialog network / server ปัจจุบัน**รีโหลดทั้งหน้า** เพราะ interceptor ไม่เก็บ request ที่ล้มไว้ ผลคือข้อมูลที่ผู้ใช้กรอกค้างอยู่หาย (เช่น กำลังกรอกฟอร์มบน `/login`)
