@@ -16,16 +16,16 @@ labels: ["design", "aut", "P3", "wave-5"]
 | 🧪 Test case | TC-AUT-010 (ต้องแก้ตามคำตัดสิน) |
 
 ## 📝 Description
-⛔ ต้องให้ PM/ผู้ใช้ตัดสินก่อนทำ — พบจาก QA รอบ 4 (ไม่กระทบผล AUT-04)
+✅ **ผู้ใช้ตัดสินแล้ว (2026-12-19): ไม่ต้องแสดง error dialog** — Logout ที่ API ล้มให้ล้าง session แล้วไป `/login` เงียบๆ (พบจาก QA รอบ 4 ไม่กระทบผล AUT-04)
 
 ## 🐞 Actual result (ปัจจุบัน)
 Logout ที่ `POST auth/logout` ล้ม: ล้าง session แล้วไป `/login` แต่มี error dialog พร้อม "Try again" ขึ้นทับหน้า login
 
 ## ✅ Expected result
-ตัดสินว่าควรเงียบหรือแสดงต่อ แล้วแก้ TC-AUT-010 ให้ตรง
+Logout ล้ม → ไปหน้า login โดยไม่มี dialog; แก้ TC-AUT-010 ให้ตรง
 
 ## ☑️ Acceptance criteria
-- ☑️ มีคำตัดสินบันทึกใน issue ก่อนเริ่ม
-- ☑️ ถ้าเลือกไม่แสดง dialog: unit test + อัปเดต TC-AUT-010
+- ☑️ unit test: logout API ล้ม → ล้าง session + ไป `/login` ไม่มี dialog
+- ☑️ อัปเดต TC-AUT-010
 - ☑️ ใช้เฉพาะฟิลด์ใน `shared/interfaces/**` ปัจจุบัน และ payload ไม่เปลี่ยน
 - ☑️ ผ่าน lint/build/test ใน CI
